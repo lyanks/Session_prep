@@ -73,7 +73,7 @@
       const list = items.length
         ? `<ul class="items">${items.map((it) => {
             const t = it.type || guessType(it.url);
-            const external = /^https?:/.test(it.url || "");
+            const external = it.url && it.url !== "#";
             return `<li class="item"><a href="${esc(it.url || "#")}" ${external ? 'target="_blank" rel="noopener"' : ""}>
               <span class="icon t-${t}">${LABELS[t] || "↗"}</span>
               <span class="item-body">

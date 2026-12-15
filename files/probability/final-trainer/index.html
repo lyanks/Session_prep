@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P&amp;S final exam trainer</title>
+<meta name="claude:search" content="A study trainer for a Probability and Statistics final exam. Flip through 80 definition flashcards, read outlines for oral exam questions, practise typical problems with hints and full worked solutions, and take timed mock exams with self-grading. Green, white and black flashcard-style layout, like a quiz app or exam revision kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e9f5ee);--mut:light-dark(#4d5752,#9fb8aa);--em:light-dark(#00a86b,#19c787);--emd:light-dark(#007a4e,#5fe0ab);--pk:light-dark(#ffd6e0,#3b1f28);--pki:light-dark(#5c1027,#ffd6e0);--card:light-dark(#f4faf7,#0b2419);--line:light-dark(#d6e6dd,#1d3b2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+button.pri{background:var(--em);border-color:var(--em);color:#fff}
+button.ghost{border-color:var(--line)}
+input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--em);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding-top:28px;padding-bottom:24px;align-items:end}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:10px 0 0;max-width:60ch;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:#fff;color:#0b0b0b;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:#3c4a43}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 14px;border-radius:10px;min-height:44px}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap">
+<div><h1>P&amp;S final exam trainer</h1>
+<p>Built from the oral-exam list, colloquium sheets and seminars 1–15, for the exam format: 8 theory questions (5 basic × 1 pt, 2 intermediate × 3 pts, 1 advanced × 6 pts = 17) and 3 problems (one on module 4 for 8 pts, two on Markov chains and random processes for 5 pts each = 18). Total: 35 points.</p></div>
+<div class="stats">
+<div class="stat"><b id="stDef">0/80</b><span>definitions known</span></div>
+<div class="stat"><b id="stOral">0/43</b><span>oral topics ready</span></div>
+<div class="stat"><b id="stProb">0</b><span>problems solved</span></div>
+</div>
+</div></header>
+<nav><div class="wrap" id="tabs">
+<a href="#defs">Definitions</a><a href="#oral">Oral questions</a><a href="#problems">Problems</a><a href="#mock">Mock exams</a><a href="#formulas">Cheat sheet</a>
+</div></nav>
+
+<style>
+main{padding:24px 0 56px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;background:var(--bg)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:clamp(26px,3.5vw,36px);font-weight:800;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:820px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:22px}
+.card .sec{font-size:13px;color:var(--emd);font-weight:600}
+.card h3{font-size:clamp(22px,3vw,30px);font-weight:800;margin:6px 0 4px}
+.ans{border-top:2px dashed var(--line);margin-top:14px;padding-top:14px}
+.ex{background:var(--pk);color:var(--pki);border-radius:10px;padding:10px 12px;margin-top:10px}
+.ex .katex{color:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--em)}
+.list{display:grid;gap:10px}
+.item{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.item>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start;min-height:28px}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary .n{flex:none;min-width:2.2em;color:var(--emd);font-weight:800}
+.item>summary .tag{margin-left:auto;flex:none;font-size:12px;border-radius:999px;padding:2px 8px;background:var(--pk);color:var(--pki)}
+.item[open]>summary{margin-bottom:8px}
+.ok{background:var(--em)!important;color:#fff!important}
+.body p{margin:.4em 0}.body ul{margin:.4em 0;padding-left:1.2em}.body li{margin:.25em 0}
+.muted{color:var(--mut);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.k{display:inline-block;border:2px solid var(--line);border-radius:8px;padding:0 6px;font-size:13px}
+.box{border-left:4px solid var(--em);padding:6px 0 6px 12px;margin:10px 0}
+.score{font-size:40px;font-weight:800;line-height:1}
+.part{margin:22px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.part h3{font-size:22px;font-weight:800}
+.pts{font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 10px}
+.grade{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.grade button{min-height:40px;padding:6px 10px;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-size:28px;font-weight:800}
+.empty{color:var(--mut);padding:20px;border:2px dashed var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+<main><div class="wrap">
+
+<section data-view="defs" id="v-defs">
+<h2>Definitions</h2>
+<p class="lead">All 80 notions for part 1 (5 questions, 1 pt each). A clear definition plus an example or counter-example is enough. Say the answer out loud first, then flip the card and mark yourself honestly.</p>
+<div class="bar" id="defSecs"></div>
+<div class="bar">
+<button class="ghost" id="defModeBtn">Show as list</button>
+<button class="ghost" id="defShuf">Shuffle</button>
+<label class="chip"><input type="checkbox" id="defUnknown" style="min-height:0;margin-right:6px">Only cards I don't know yet</label>
+<button class="ghost" id="defReset">Reset marks</button>
+</div>
+<div id="defArea"></div>
+</section>
+
+<section data-view="oral" id="v-oral">
+<h2>Oral questions</h2>
+<p class="lead">Theory parts 2 and 3. Try to talk through a question before opening its outline.</p>
+<div class="bar"><span class="chip on" data-o="mid">Intermediate · 25 · 3 pts</span><span class="chip" data-o="adv">Advanced · 18 · 6 pts</span></div>
+<div class="card" id="oralHow" style="margin:0 0 16px;padding:16px"></div>
+<div class="list" id="oralList"></div>
+</section>
+
+<section data-view="problems" id="v-problems">
+<h2>Problems with worked solutions</h2>
+<p class="lead">Typical problems from seminars 1–15 and colloquia I–III. The first three groups match the exam's practical part; earlier topics are good for examples in theory answers. Try each on paper, use the hint only if you're stuck, then compare with the solution.</p>
+<div class="bar" id="probBlk"></div>
+<div class="bar"><select id="probTopic" aria-label="Topic"></select><input id="probSearch" placeholder="Search problems" aria-label="Search problems"><button class="ghost" id="probRand">Random problem</button><label class="chip"><input type="checkbox" id="probTodo" style="min-height:0;margin-right:6px">Hide solved</label></div>
+<div class="list" id="probList"></div>
+</section>
+
+<section data-view="mock" id="v-mock">
+<h2>Mock exams</h2>
+<p class="lead">Eight fixed variants plus unlimited random ones, in the exam's structure: 8 theory questions (17 pts), then problem 1 on module 4 — hypothesis testing and regression (8 pts), problem 2 on Markov chains (5 pts) and problem 3 on random processes (5 pts). Answer, reveal the model answer, then grade yourself.</p>
+<div class="bar" id="mockPick"></div>
+<div class="grid2" style="align-items:start">
+<div class="card" style="padding:16px"><div class="muted">Timer</div><div class="timer" id="tmr">60:00</div><div class="row" style="margin-top:8px"><button class="pri" id="tmrGo">Start</button><button class="ghost" id="tmrReset">Reset</button><select id="tmrLen" aria-label="Timer length"><option value="1800">30 min</option><option value="3600" selected>60 min</option><option value="5400">90 min</option><option value="7200">120 min</option></select></div></div>
+<div class="card" style="padding:16px"><div class="muted">Your score</div><div><span class="score" id="mTot">0</span> <span class="muted">/ 35</span></div><div class="muted">theory <b id="mScore">0</b>/17 · problems <b id="mProb">0</b>/18</div><div class="prog" style="margin-top:10px"><i id="mBar" style="width:0"></i></div></div>
+</div>
+<div id="mockArea"></div>
+</section>
+
+<section data-view="formulas" id="v-formulas">
+<h2>Cheat sheet: distributions and quantiles</h2>
+<p class="lead">The table you should be able to write from memory, plus the quantiles used in the problems.</p>
+<div class="scroll"><table id="distTab"><thead><tr><th>Distribution</th><th>p.m.f. / p.d.f.</th><th>Mean</th><th>Variance</th><th>p.g.f. / m.g.f.</th></tr></thead><tbody></tbody></table></div>
+<div class="grid2" style="margin-top:20px" id="qBox"></div>
+</section>
+
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="defs.js"></script>
+<script src="oral.js"></script>
+<script src="probs1.js"></script>
+<script src="probs2.js"></script>
+<script src="probs3.js"></script>
+<script src="probs4.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const KEY='ps-trainer-v1';
+let st={def:{},oral:{},prob:{},mock:{}};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}stats();};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function fmt(t){
+  const lines=esc(t).split('\n');let out='',ul=false;
+  for(let l of lines){
+    l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    if(/^\s*- /.test(l)){if(!ul){out+='<ul>';ul=true;}out+='<li>'+l.replace(/^\s*- /,'')+'</li>';}
+    else{if(ul){out+='</ul>';ul=false;}if(l.trim())out+='<p>'+l+'</p>';}
+  }
+  if(ul)out+='</ul>';return out;
+}
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});};
+const DEFS=window.DEFS,MID=window.MID,ADV=window.ADV,PROBS=window.PROBS;
+DEFS.forEach((d,i)=>d.id='d'+i);MID.forEach((d,i)=>d.id='m'+i);ADV.forEach((d,i)=>d.id='a'+i);PROBS.forEach((p,i)=>p.id='p'+i);
+
+function stats(){
+  $('#stDef').textContent=DEFS.filter(d=>st.def[d.id]===1).length+'/80';
+  $('#stOral').textContent=[...MID,...ADV].filter(d=>st.oral[d.id]).length+'/43';
+  $('#stProb').textContent=PROBS.filter(p=>st.prob[p.id]).length+'/'+PROBS.length;
+}
+
+/* ---------- routing ---------- */
+const views=['defs','oral','problems','mock','formulas'];
+function route(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'defs';
+  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+}
+addEventListener('hashchange',route);
+
+/* ---------- definitions ---------- */
+const SECS=[...new Set(DEFS.map(d=>d.s))];
+let dSec='All',dMode='cards',dOrder=DEFS.map((_,i)=>i),dPos=0,dFlip=false;
+function dPool(){return dOrder.map(i=>DEFS[i]).filter(d=>(dSec==='All'||d.s===dSec)&&(!$('#defUnknown').checked||st.def[d.id]!==1));}
+function renderSecs(){
+  $('#defSecs').innerHTML=['All',...SECS].map(s=>`<button class="chip ${s===dSec?'on':''}" data-s="${esc(s)}">${esc(s)}${s==='All'?' · 80':' · '+DEFS.filter(d=>d.s===s).length}</button>`).join('');
+}
+function renderDefs(){
+  const pool=dPool();const A=$('#defArea');
+  if(!pool.length){A.innerHTML='<div class="empty">Nothing here: every card in this filter is marked as known. Untick the filter or reset marks.</div>';return;}
+  if(dMode==='list'){
+    A.innerHTML='<div class="list">'+pool.map(d=>`<details class="item"><summary><span class="n">${DEFS.indexOf(d)+1}</span><span>${esc(d.t)}</span>${st.def[d.id]===1?'<span class="tag">known</span>':''}</summary><div class="body">${fmt(d.d)}<div class="ex"><b>Example.</b> ${fmt(d.e)}</div></div></details>`).join('')+'</div>';
+    math(A);return;
+  }
+  if(dPos>=pool.length)dPos=0;const d=pool[dPos];
+  const known=pool.filter(x=>st.def[x.id]===1).length;
+  A.innerHTML=`<div class="fc"><div class="row" style="justify-content:space-between;align-items:center"><span class="muted">Card ${dPos+1} of ${pool.length} · ${known} known in this set</span><span class="muted"><span class="k">Space</span> flip · <span class="k">←</span><span class="k">→</span> move</span></div>
+  <div class="prog"><i style="width:${Math.round(100*(dPos+1)/pool.length)}%"></i></div>
+  <div class="card"><div class="sec">${esc(d.s)} · no. ${DEFS.indexOf(d)+1}</div><h3>${esc(d.t)}</h3>
+  ${dFlip?`<div class="ans body">${fmt(d.d)}<div class="ex"><b>Example.</b> ${fmt(d.e)}</div></div>`:'<p class="muted">Define it and give an example, then flip.</p>'}</div>
+  <div class="row"><button class="ghost" id="dPrev">← Previous</button>${dFlip?'<button id="dNo">Didn\'t know</button><button class="pri" id="dYes">Knew it</button>':'<button class="pri" id="dFlip">Flip card</button>'}<button class="ghost" id="dNext">Next →</button></div></div>`;
+  math(A);
+}
+function dMove(k){const n=dPool().length;if(!n)return;dPos=(dPos+k+n)%n;dFlip=false;renderDefs();}
+function dMark(v){const d=dPool()[dPos];st.def[d.id]=v;save();if($('#defUnknown').checked&&v===1){dFlip=false;renderDefs();}else dMove(1);}
+$('#defSecs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;dSec=b.dataset.s;dPos=0;dFlip=false;renderSecs();renderDefs();});
+$('#defArea').addEventListener('click',e=>{const id=e.target.id;if(id==='dFlip'){dFlip=true;renderDefs();}else if(id==='dPrev')dMove(-1);else if(id==='dNext')dMove(1);else if(id==='dYes')dMark(1);else if(id==='dNo')dMark(0);});
+$('#defModeBtn').addEventListener('click',()=>{dMode=dMode==='cards'?'list':'cards';$('#defModeBtn').textContent=dMode==='cards'?'Show as list':'Show as flashcards';renderDefs();});
+$('#defShuf').addEventListener('click',()=>{for(let i=dOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[dOrder[i],dOrder[j]]=[dOrder[j],dOrder[i]];}dPos=0;dFlip=false;renderDefs();});
+$('#defUnknown').addEventListener('change',()=>{dPos=0;dFlip=false;renderDefs();});
+$('#defReset').addEventListener('click',()=>{st.def={};save();renderDefs();});
+addEventListener('keydown',e=>{if(location.hash&&location.hash!=='#defs')return;if(dMode!=='cards'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key===' '){e.preventDefault();dFlip=!dFlip;renderDefs();}else if(e.key==='ArrowRight')dMove(1);else if(e.key==='ArrowLeft')dMove(-1);});
+
+/* ---------- oral ---------- */
+let oSet='mid';
+const HOW={mid:String.raw`**What is expected (3 pts).** A detailed explanation, not just a definition. Use this plan:
+- the task: what question we answer and a real situation where it arises;
+- the setting: model assumptions (independence, normality, known/unknown parameters);
+- the method: which tools or tests apply and **why** (which statistic, its distribution under $H_0$);
+- the result: formula, rejection region / interval / conclusion;
+- an example or counter-example with numbers.`,
+adv:String.raw`**What is expected (6 pts).** Show a strong understanding of a broader concept. Use this plan:
+- start from the definitions of every object involved, with a small example;
+- state precisely in what sense the result holds (e.g. pointwise vs uniform, in probability vs with probability 1);
+- name the theorems that guarantee it (SLLN, CLT, Glivenko–Cantelli, Neyman–Pearson...) and sketch the derivation;
+- say where the fact is applied (tests, intervals, algorithms) with a meaningful example.`};
+function renderOral(){
+  const L=oSet==='mid'?MID:ADV;
+  $('#oralHow').innerHTML='<div class="body">'+fmt(HOW[oSet])+'</div>';math($('#oralHow'));
+  $('#oralList').innerHTML=L.map((q,i)=>`<details class="item" data-id="${q.id}"><summary><span class="n">${i+1}</span><span>${esc(q.t)}</span>${st.oral[q.id]?'<span class="tag">ready</span>':''}</summary><div class="body">${fmt(q.a)}<div class="row" style="margin-top:10px"><button class="${st.oral[q.id]?'ok':'ghost'}" data-ready="${q.id}">${st.oral[q.id]?'Marked as ready':'I can answer this'}</button></div></div></details>`).join('');
+}
+document.querySelectorAll('[data-o]').forEach(c=>c.addEventListener('click',()=>{oSet=c.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===c));renderOral();}));
+$('#oralList').addEventListener('toggle',e=>{if(e.target.open)math(e.target);},true);
+$('#oralList').addEventListener('click',e=>{const b=e.target.closest('[data-ready]');if(!b)return;const id=b.dataset.ready;st.oral[id]=!st.oral[id];save();const det=b.closest('details');renderOral();const n=$(`#oralList [data-id="${id}"]`);if(n){n.open=true;math(n);}});
+
+/* ---------- problems ---------- */
+const TOP=[...new Set(PROBS.map(p=>p.tp))];
+$('#probTopic').innerHTML='<option value="">All topics · '+PROBS.length+'</option>'+TOP.map(t=>`<option>${esc(t)}</option>`).join('');
+function probHTML(p,i,opts={}){
+  return `<div class="item" data-p="${p.id}"><div class="row" style="justify-content:space-between;gap:6px"><b>${opts.num?opts.num+'. ':''}${esc(p.t)}</b><span class="muted">${esc(p.tp)} · ${esc(p.src)}</span></div>
+  <div class="body">${fmt(p.q)}</div>
+  <div class="row" style="margin-top:8px"><button class="ghost" data-act="hint">Hint</button><button class="ghost" data-act="sol">Solution</button>${opts.noSolved?'':`<button class="${st.prob[p.id]?'ok':'ghost'}" data-act="done">${st.prob[p.id]?'Solved ✓':'Mark solved'}</button>`}</div>
+  <div class="hint body box" hidden><b>Hint.</b> ${fmt(p.h)}</div>
+  <div class="sol body box" hidden>${fmt(p.s)}<div class="ex"><b>Answer.</b> ${fmt(p.a)}</div></div>${opts.extra||''}</div>`;
+}
+const BLK=[
+ {k:'m4',l:'Exam problem 1 · module 4 · 8 pts',tp:["Hypothesis testing","Kolmogorov & K–S tests","Linear regression"]},
+ {k:'mc',l:'Exam problem 2 · Markov chains · 5 pts',tp:["Markov chains"]},
+ {k:'rp',l:'Exam problem 3 · random processes · 5 pts',tp:["Poisson & Bernoulli processes"]},
+ {k:'early',l:'Earlier topics',tp:TOP.filter(t=>!["Hypothesis testing","Kolmogorov & K–S tests","Linear regression","Markov chains","Poisson & Bernoulli processes"].includes(t))}];
+let pBlk='';
+function renderBlk(){$('#probBlk').innerHTML=[{k:'',l:'All'},...BLK].map(b=>`<button class="chip ${pBlk===b.k?'on':''}" data-b="${b.k}">${b.l} · ${b.k?PROBS.filter(p=>b.tp.includes(p.tp)).length:PROBS.length}</button>`).join('');}
+$('#probBlk').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;pBlk=b.dataset.b;$('#probTopic').value='';renderBlk();renderProbs();});
+function renderProbs(){
+  const t=$('#probTopic').value,q=$('#probSearch').value.trim().toLowerCase(),todo=$('#probTodo').checked;
+  const bt=pBlk?BLK.find(b=>b.k===pBlk).tp:null;
+  const L=PROBS.filter(p=>(!bt||bt.includes(p.tp))&&(!t||p.tp===t)&&(!q||(p.t+' '+p.q+' '+p.src).toLowerCase().includes(q))&&(!todo||!st.prob[p.id]));
+  $('#probList').innerHTML=L.length?L.map((p,i)=>probHTML(p,i,{num:i+1})).join(''):'<div class="empty">No problems match this filter.</div>';
+  math($('#probList'));
+}
+function probClick(e){
+  const b=e.target.closest('[data-act]');if(!b)return;const it=b.closest('[data-p]');const id=it.dataset.p;
+  if(b.dataset.act==='hint'){const h=it.querySelector('.hint');h.hidden=!h.hidden;}
+  else if(b.dataset.act==='sol'){const s=it.querySelector('.sol');s.hidden=!s.hidden;}
+  else{st.prob[id]=!st.prob[id];save();b.className=st.prob[id]?'ok':'ghost';b.textContent=st.prob[id]?'Solved ✓':'Mark solved';}
+}
+$('#probList').addEventListener('click',probClick);
+['#probTopic','#probSearch','#probTodo'].forEach(s=>$(s).addEventListener('input',renderProbs));
+$('#probRand').addEventListener('click',()=>{const t=$('#probTopic').value;const bt=pBlk?BLK.find(b=>b.k===pBlk).tp:null;const L=PROBS.filter(p=>(!t||p.tp===t)&&(!bt||bt.includes(p.tp)));const p=L[Math.floor(Math.random()*L.length)];$('#probSearch').value='';$('#probTodo').checked=false;renderProbs();const n=$(`#probList [data-p="${p.id}"]`);n.scrollIntoView({behavior:'smooth',block:'start'});n.style.borderColor='var(--em)';});
+
+/* ---------- mock exams ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function pick(arr,r){return arr[Math.floor(r()*arr.length)];}
+const PSLOT=[{tp:BLK[0].tp,pts:8,l:'Module 4: hypothesis testing & regression'},{tp:BLK[1].tp,pts:5,l:'Markov chains'},{tp:BLK[2].tp,pts:5,l:'Random processes'}];
+function makeExam(seed){
+  const r=rng(seed*7919+13);
+  const defs=SECS.map(s=>pick(DEFS.filter(d=>d.s===s),r));
+  const h=Math.floor(MID.length/2);const mid=[pick(MID.slice(0,h),r),pick(MID.slice(h),r)];
+  const adv=[pick(ADV,r)];
+  const probs=PSLOT.map(s=>pick(PROBS.filter(p=>s.tp.includes(p.tp)),r));
+  return {defs,mid,adv,probs};
+}
+let mSeed=1;
+function renderPick(){
+  $('#mockPick').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<button class="chip ${mSeed===i?'on':''}" data-v="${i}">Variant ${i}</button>`).join('')+`<button class="chip ${mSeed>8?'on':''}" data-v="rnd">${mSeed>8?'Random #'+(mSeed-8):'New random variant'}</button>`;
+}
+function g(key){return (st.mock[mSeed]||{})[key];}
+function oralItem(kind,q,pts,i){
+  const key=kind+q.id;const v=g(key);
+  const ans=kind==='d'?fmt(q.d)+`<div class="ex"><b>Example.</b> ${fmt(q.e)}</div>`:fmt(q.a);
+  return `<div class="item" data-k="${key}"><div class="row" style="justify-content:space-between"><b>${i}. ${esc(q.t)}</b><span class="pts">${pts} pt${pts>1?'s':''}</span></div>
+  <p class="muted" style="margin:.3em 0 0">${kind==='d'?'Give a clear definition and an example or counter-example.':kind==='m'?'Explain the task, the setting, the methods and why they work, the result, and give an example.':'Define the objects, state in what sense the result holds and which theorems guarantee it, sketch the derivation, and name applications.'}</p>
+  <div class="row" style="margin-top:8px"><button class="ghost" data-show>Show model answer</button></div>
+  <div class="sol body box" hidden>${ans}</div>
+  <div class="grade" data-max="${pts}"><span class="muted" style="align-self:center">My answer:</span>${[[0,'missed'],[pts/2,'partly'],[pts,'full']].map(([x,l])=>`<button class="${v===x?'ok':'ghost'}" data-g="${x}">${l} · ${x}</button>`).join('')}</div></div>`;
+}
+function renderMock(){
+  const E=makeExam(mSeed);
+  let h=`<div class="part"><h3>Theory part 1. Basic notions</h3><span class="pts">5 × 1 pt</span></div><div class="list">${E.defs.map((d,i)=>oralItem('d',d,1,i+1)).join('')}</div>`;
+  h+=`<div class="part"><h3>Theory part 2. Intermediate</h3><span class="pts">2 × 3 pts</span></div><div class="list">${E.mid.map((d,i)=>oralItem('m',d,3,i+1)).join('')}</div>`;
+  h+=`<div class="part"><h3>Theory part 3. Advanced</h3><span class="pts">6 pts</span></div><div class="list">${E.adv.map((d,i)=>oralItem('a',d,6,1)).join('')}</div>`;
+  h+=`<div class="part"><h3>Practical part. Problems</h3><span class="pts">8 + 5 + 5 pts</span><span class="muted">write full solutions on paper</span></div><div class="list" id="mProbs">${E.probs.map((p,i)=>{const pts=PSLOT[i].pts;const k='q'+p.id;
+    return `<div class="muted" style="margin-top:6px"><b>Problem ${i+1}</b> · ${PSLOT[i].l} · <span class="pts">${pts} pts</span></div>`+probHTML(p,i,{noSolved:true,extra:`<div class="grade" data-k="${k}"><span class="muted" style="align-self:center">My solution:</span>${[0,Math.round(pts/4),pts/2,Math.round(3*pts/4),pts].map(x=>`<button class="${g(k)===x?'ok':'ghost'}" data-g="${x}">${x}</button>`).join('')}</div>`});}).join('')}</div>`;
+  h+=`<div class="row" style="margin-top:18px"><button class="ghost" id="mClear">Clear grades for this variant</button></div>`;
+  $('#mockArea').innerHTML=h;math($('#mockArea'));mScore();
+}
+function mScore(){
+  const m=st.mock[mSeed]||{};let o=0,p=0;for(const k in m){if(k[0]==='q')p+=m[k];else if('dma'.includes(k[0]))o+=m[k];}
+  const f=x=>x%1?x.toFixed(1):x;
+  $('#mScore').textContent=f(o);$('#mProb').textContent=f(p);$('#mTot').textContent=f(o+p);$('#mBar').style.width=Math.round(100*(o+p)/35)+'%';
+}
+$('#mockPick').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;mSeed=b.dataset.v==='rnd'?(mSeed>8?mSeed+1:9+Math.floor(Math.random()*500)):+b.dataset.v;renderPick();renderMock();tReset();});
+$('#mockArea').addEventListener('click',e=>{
+  if(e.target.closest('[data-show]')){const s=e.target.closest('.item').querySelector('.sol');s.hidden=!s.hidden;return;}
+  if(e.target.id==='mClear'){delete st.mock[mSeed];save();renderMock();return;}
+  const gb=e.target.closest('[data-g]');
+  if(gb){const host=gb.closest('[data-k]');const k=host.dataset.k;st.mock[mSeed]=st.mock[mSeed]||{};st.mock[mSeed][k]=+gb.dataset.g;save();host.querySelectorAll('[data-g]').forEach(x=>x.className=x===gb?'ok':'ghost');mScore();return;}
+  if(e.target.closest('[data-act]'))probClick(e);
+});
+let tLeft=3600,tId=null;
+const tShow=()=>{$('#tmr').textContent=String(Math.floor(tLeft/60)).padStart(2,'0')+':'+String(tLeft%60).padStart(2,'0');};
+function tReset(){clearInterval(tId);tId=null;tLeft=+$('#tmrLen').value;tShow();$('#tmrGo').textContent='Start';}
+$('#tmrLen').addEventListener('change',tReset);
+$('#tmrGo').addEventListener('click',()=>{if(tId){clearInterval(tId);tId=null;$('#tmrGo').textContent='Resume';return;}$('#tmrGo').textContent='Pause';tId=setInterval(()=>{tLeft=Math.max(0,tLeft-1);tShow();if(!tLeft){clearInterval(tId);tId=null;$('#tmr').textContent='Time!';}},1000);});
+$('#tmrReset').addEventListener('click',tReset);
+
+/* ---------- cheat sheet ---------- */
+const DIST=[
+["Bernoulli $B(1,p)$",String.raw`$p^k q^{1-k}$, $k=0,1$`,"$p$","$pq$",String.raw`$q+ps$`],
+["Binomial $B(n,p)$",String.raw`$\binom nk p^kq^{n-k}$`,"$np$","$npq$",String.raw`$(q+ps)^n$`],
+["Geometric $G(p)$",String.raw`$q^{k-1}p$, $k\ge1$`,"$1/p$","$q/p^2$",String.raw`$\frac{ps}{1-qs}$`],
+["Poisson $\mathcal P(\lambda)$",String.raw`$e^{-\lambda}\lambda^k/k!$`,String.raw`$\lambda$`,String.raw`$\lambda$`,String.raw`$e^{\lambda(s-1)}$`],
+["Uniform $U(a,b)$",String.raw`$\frac1{b-a}$ on $(a,b)$`,String.raw`$\frac{a+b}2$`,String.raw`$\frac{(b-a)^2}{12}$`,String.raw`$\frac{e^{tb}-e^{ta}}{t(b-a)}$`],
+["Exponential $\mathcal E(\lambda)$",String.raw`$\lambda e^{-\lambda x}$, $x>0$`,String.raw`$1/\lambda$`,String.raw`$1/\lambda^2$`,String.raw`$\frac{\lambda}{\lambda-t}$`],
+["Gamma $\Gamma(p,\lambda)$",String.raw`$\frac{\lambda^p}{\Gamma(p)}x^{p-1}e^{-\lambda x}$`,String.raw`$p/\lambda$`,String.raw`$p/\lambda^2$`,String.raw`$\big(\frac{\lambda}{\lambda-t}\big)^p$`],
+["Normal $N(\mu,\sigma^2)$",String.raw`$\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$`,String.raw`$\mu$`,String.raw`$\sigma^2$`,String.raw`$e^{\mu t+\sigma^2t^2/2}$`],
+["Chi-square $\chi^2_k$",String.raw`$\Gamma(\frac k2,\frac12)$`,"$k$","$2k$",String.raw`$(1-2t)^{-k/2}$`],
+["Beta $\mathrm{Beta}(r,s)$",String.raw`$\frac{x^{r-1}(1-x)^{s-1}}{B(r,s)}$`,String.raw`$\frac r{r+s}$`,String.raw`$\frac{rs}{(r+s)^2(r+s+1)}$`,"—"]];
+$('#distTab tbody').innerHTML=DIST.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+$('#qBox').innerHTML=`<div class="card body">${fmt(String.raw`**Normal quantiles**
+- $z_{0.90}=1.282$, $z_{0.95}=1.645$, $z_{0.975}=1.960$, $z_{0.99}=2.326$, $z_{0.995}=2.576$
+- $\Phi(1)=0.841$, $\Phi(2)=0.977$, $\Phi(3)=0.9987$
+**Inequalities**
+- Markov: $\mathbb P(X\ge a)\le\mathbb EX/a$, $X\ge0$
+- Chebyshev: $\mathbb P(|X-\mu|\ge a)\le\sigma^2/a^2$
+- One-sided: $\mathbb P(X-\mu\ge a)\le\frac{\sigma^2}{\sigma^2+a^2}$
+- Chernoff: $\mathbb P(X\ge a)\le e^{-ta}M(t)$, $t\ge0$`)}</div>
+<div class="card body">${fmt(String.raw`**Pivots for intervals and tests**
+- $\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$; $\frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}$
+- $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$; $\frac{S_X^2/\sigma_X^2}{S_Y^2/\sigma_Y^2}\sim F_{n-1,m-1}$
+- Exponential: $2\lambda\sum X_i\sim\chi^2_{2n}$
+- Regression: $\frac{\hat b-b}{S/\sqrt{S_{xx}}}\sim t_{n-2}$
+**Useful identities**
+- $\mathbb EX=\mathbb E[\mathbb E(X\mid Y)]$, $\operatorname{Var}X=\mathbb E\operatorname{Var}(X\mid Y)+\operatorname{Var}\mathbb E(X\mid Y)$
+- $\mathbb EX=\sum_{k\ge1}\mathbb P(X\ge k)$ for $X\in\mathbb Z_+$`)}</div>`;
+
+/* ---------- init ---------- */
+renderSecs();renderDefs();renderOral();renderBlk();renderProbs();renderPick();renderMock();stats();route();
+const later=()=>{math(document.body);renderDefs();};
+if(window.renderMathInElement)later();else addEventListener('load',later);
+}
+</script>
+</body>
+</html>

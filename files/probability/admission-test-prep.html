@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probability admission test prep</title>
+<meta name="claude:search" content="A study page for a probability and statistics admission test: all twelve theory definitions written out, the worked admission problems from the lecture video, five practice variants with hidden solutions, and a flashcard and quiz trainer for memorising definitions. Looks like a printed scientific plate with crimson and prussian blue ink. Also known as exam prep notes, cheat sheet, flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: calm exam notes, precise, nothing extra
+   IDEA: a printed scientific plate / lecture handout with margin numbers
+   PICTURE: the trainer card and the definition sheets themselves
+   COLOUR and TYPE: white, ink, carmine for "definition", prussian for formulas; Literata
+   LAYOUT: tab row, one reading column up to 860px, boxed definitions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ee);--mut:light-dark(#5b6170,#9aa1b1);--car:light-dark(#c1121f,#ff6b74);--pru:light-dark(#0b4f8a,#7db7ee);--line:light-dark(#dfe2e8,#2a303b);--box:light-dark(#f6f7f9,#161b23);--ok:light-dark(#1d7a3a,#6fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+.katex{font-size:1.04em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:2px solid var(--ink);padding:28px 0 0}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:600}
+header p{color:var(--mut);margin:0 0 18px;max-width:62ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:10px 16px;min-height:44px;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0}
+nav a[aria-current=true]{color:var(--ink);background:var(--box);border-color:var(--line);font-weight:600}
+</style>
+<header><div class="wrap">
+<h1>Probability &amp; Statistics: admission test</h1>
+<p>Definitions in the lecturer's wording, the worked video problems, five practice variants and a trainer. The test needs a perfect score, so learn the definitions word for word.</p>
+<nav id="nav">
+<a href="#definitions">1. Definitions</a>
+<a href="#video-task">2. Video task</a>
+<a href="#practice">3. Practice variants</a>
+<a href="#trainer">4. Trainer</a>
+</nav>
+</div></header>
+
+<style>
+section.view{display:none;padding:28px 0 64px}section.view.on{display:block}
+.topic{border-top:1px solid var(--line);padding:22px 0 8px}
+.topic h2{font-size:24px;font-weight:600}
+.topic h2 span{color:var(--car);margin-right:.35em}
+.def{background:var(--box);border-left:4px solid var(--car);padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+.def b.l{color:var(--car);display:block;font-size:14px;letter-spacing:.02em}
+.thm{border-left-color:var(--pru)}.thm b.l{color:var(--pru)}
+.note{color:var(--mut);font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin-bottom:8px}
+.toc a{color:var(--pru)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:1.3em}ol.steps li{margin:4px 0}
+</style>
+<main class="wrap">
+<section class="view" id="v-definitions">
+<div class="toc">
+<a href="#d1">Probability</a><a href="#d2">Total probability</a><a href="#d3">Bayes</a><a href="#d4">Continuous r.v.</a><a href="#d5">E and Var</a><a href="#d6">LLN</a><a href="#d7">CLT</a><a href="#d8">Estimators</a><a href="#d9">Conf. intervals</a><a href="#d10">Errors I/II</a><a href="#d11">p-value</a><a href="#d12">z- and t-test</a>
+</div>
+<p class="note">Red boxes are what the lecturer wrote in the admission prep video. Blue boxes are the extra facts from the slides that you may need to explain or use them.</p>
+
+<div class="topic" id="d1"><h2><span>1</span>Probability and its properties</h2>
+<div class="def"><b class="l">Definition (probability space, Kolmogorov)</b>
+A probability space is the triple \((\Omega,\mathcal F,P)\): \(\Omega\) is the sample space (set of all elementary outcomes), \(\mathcal F\) is the family of events (subsets of \(\Omega\)), and \(P:\mathcal F\to\mathbb R\) is the probability, which satisfies the axioms
+<ol>
+<li>\(P(A)\ge 0\) for all \(A\in\mathcal F\) (non-negativity);</li>
+<li>\(P(\Omega)=1\) (norming);</li>
+<li>\(P\big(\bigcup_{n=1}^{\infty}A_n\big)=\sum_{n=1}^{\infty}P(A_n)\), where \(A_1,A_2,\dots\) is a sequence of mutually disjoint events, \(A_i\cap A_j=\varnothing\) for \(i\ne j\) (σ-additivity).</li>
+</ol></div>
+<div class="def thm"><b class="l">Family of events \(\mathcal F\) (σ-algebra)</b>
+(F1) \(\Omega\in\mathcal F\); (F2) \(A\in\mathcal F\Rightarrow A^c\in\mathcal F\); (F3) \(A_1,A_2,\dots\in\mathcal F\Rightarrow\bigcup_j A_j\in\mathcal F\).</div>
+<div class="def thm"><b class="l">Theorem (properties of P)</b>
+(i) \(P(\varnothing)=0\);
+(ii) \(P(A^c)=1-P(A)\);
+(iii) if \(A\subset B\) then \(P(A)\le P(B)\) (monotonicity);
+(iv) \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\) (sum rule);
+(v) if \(A_1\subseteq A_2\subseteq\dots\) then \(P\big(\bigcup_n A_n\big)=\lim_{n\to\infty}P(A_n)\) (continuity from below);
+(vi) if \(A_1\supseteq A_2\supseteq\dots\) then \(P\big(\bigcap_n A_n\big)=\lim_{n\to\infty}P(A_n)\) (continuity from above).</div>
+<div class="def thm"><b class="l">Independence</b>
+\(A,B\) are independent if \(P(A\cap B)=P(A)P(B)\). Events \(A_1,\dots,A_n\) are independent if for every \(k=2,\dots,n\) and every choice \(i_1\lt\dots\lt i_k\): \(P(A_{i_1}\cap\dots\cap A_{i_k})=P(A_{i_1})\cdots P(A_{i_k})\). Pairwise independence is not enough.</div>
+</div>
+
+<div class="topic" id="d2"><h2><span>2</span>Total probability rule</h2>
+<div class="def thm"><b class="l">Conditional probability and partition</b>
+\(P(A\mid B):=\dfrac{P(A\cap B)}{P(B)}\), \(P(B)>0\). Product rule: \(P(A\cap B)=P(A\mid B)P(B)\).<br>
+Events \(B_1,\dots,B_n\) form a partition of \(\Omega\) if they are pairwise disjoint and their union is the whole \(\Omega\).</div>
+<div class="def"><b class="l">Total probability rule</b>
+Let \(B_1,\dots,B_n\) be a partition of \(\Omega\) with \(P(B_i)>0\). Then for every event \(A\in\mathcal F\)
+\[P(A)=\sum_{i=1}^{n}P(A\mid B_i)\,P(B_i).\]</div>
+</div>
+
+<div class="topic" id="d3"><h2><span>3</span>Bayes formula</h2>
+<div class="def"><b class="l">Bayes formula</b>
+Let \(B_1,\dots,B_n\) be a partition of \(\Omega\) with \(P(B_i)>0\), and \(P(A)>0\). Then
+\[P(B_k\mid A)=\frac{P(A\mid B_k)\,P(B_k)}{\sum_{i=1}^{n}P(A\mid B_i)\,P(B_i)}.\]
+<span class="note">Numerator \(=P(A\cap B_k)\) by the definition of conditional probability; denominator \(=P(A)\) by the total probability rule.</span></div>
+</div>
+
+<div class="topic" id="d4"><h2><span>4</span>Continuous random variables</h2>
+<div class="def thm"><b class="l">C.d.f.</b> For a random variable \(X:\Omega\to\mathbb R\), \(F_X(t)=P(X\le t)\).</div>
+<div class="def"><b class="l">Definition (continuous r.v., p.d.f.)</b>
+A random variable \(X:\Omega\to\mathbb R\) is continuous if there exists the derivative \(F_X'(t)=f_X(t)\) (save finitely many points); \(f_X\) is called the probability density function (p.d.f.). Then
+\[F_X(t)=\int_{-\infty}^{t}f_X(s)\,ds.\]</div>
+<div class="def thm"><b class="l">Properties of the p.d.f.</b>
+\(f_X(x)\ge 0\); \(P(a\lt X\le b)=\int_a^b f_X(t)\,dt\); \(\int_{\mathbb R}f_X(t)\,dt=1\); \(P(X=a)=0\).</div>
+<div class="def thm"><b class="l">Main distributions (the table on the quiz sheet)</b>
+<div class="scroll"><table>
+<tr><th>Distribution</th><th>p.m.f. / p.d.f.</th><th>\(E X\)</th><th>\(\operatorname{Var}X\)</th></tr>
+<tr><td>Binomial \(B(n,p)\)</td><td>\(C_n^x p^x(1-p)^{n-x},\ x=0,\dots,n\)</td><td>\(np\)</td><td>\(np(1-p)\)</td></tr>
+<tr><td>Poisson \(\mathcal P(\lambda)\)</td><td>\(e^{-\lambda}\lambda^x/x!,\ x\in\mathbb Z_+\)</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr>
+<tr><td>Geometric</td><td>\(p(1-p)^{x-1},\ x\in\mathbb N\)</td><td>\(1/p\)</td><td>\((1-p)/p^2\)</td></tr>
+<tr><td>Uniform \(U(a,b)\)</td><td>\(1/(b-a),\ x\in(a,b)\)</td><td>\((a+b)/2\)</td><td>\((b-a)^2/12\)</td></tr>
+<tr><td>Exponential \(\mathcal E(\lambda)\)</td><td>\(\lambda e^{-\lambda x},\ x\ge 0\)</td><td>\(1/\lambda\)</td><td>\(1/\lambda^2\)</td></tr>
+<tr><td>Normal \(\mathcal N(\mu,\sigma^2)\)</td><td>\(\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2},\ x\in\mathbb R\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+</table></div></div>
+</div>
+
+<div class="topic" id="d5"><h2><span>5</span>Expected values and variance</h2>
+<div class="def"><b class="l">Definition (expectation)</b>
+If \(X\) is a discrete r.v. with values \(x_k\) and \(\sum_k|x_k|\,p_X(x_k)\lt\infty\), then \(E(X)=\sum_k x_k\,p_X(x_k)\).<br>
+If \(X\) is continuous and \(\int_{-\infty}^{+\infty}|x|\,f_X(x)\,dx\lt\infty\), then \(E(X)=\int_{-\infty}^{+\infty}x\,f_X(x)\,dx\).</div>
+<div class="def"><b class="l">Definition (variance)</b>
+\[\operatorname{Var}(X)=E\big((X-E(X))^2\big)=E(X^2)-\big(E(X)\big)^2.\]</div>
+<div class="def thm"><b class="l">Properties</b>
+\(E(g(X))=\sum_k g(x_k)p_X(x_k)\) or \(\int g(x)f_X(x)dx\);
+\(E(aX+bY)=aE(X)+bE(Y)\);
+\(\operatorname{Var}(aX+b)=a^2\operatorname{Var}X\);
+\(\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)\);
+\(\operatorname{Var}(X+Y)=\operatorname{Var}X+2\operatorname{Cov}(X,Y)+\operatorname{Var}Y\);
+if \(X,Y\) are independent: \(E(XY)=E(X)E(Y)\) and \(\operatorname{Var}(aX+bY)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y\).</div>
+</div>
+
+<div class="topic" id="d6"><h2><span>6</span>Law of Large Numbers</h2>
+<div class="def"><b class="l">Weak LLN</b>
+Let \(X_1,X_2,\dots\) be i.i.d. r.v. with \(E(X_1)=\mu\). Then
+\[\frac{X_1+\dots+X_n}{n}\xrightarrow{P}\mu,\quad\text{i.e. }\ \forall\varepsilon>0:\ P\Big(\Big|\frac{X_1+\dots+X_n}{n}-\mu\Big|\ge\varepsilon\Big)\to 0,\ n\to\infty.\]</div>
+<div class="def"><b class="l">Strong LLN</b>
+Same assumptions; then \(\dfrac{X_1+\dots+X_n}{n}\to\mu\) almost surely (with probability 1): \(P\big(\lim_{n}\frac{X_1+\dots+X_n}{n}=\mu\big)=1\).</div>
+<div class="def thm"><b class="l">Types of convergence</b>
+In probability: \(X_n\xrightarrow{P}Y\) if \(\forall\varepsilon>0\), \(P(|X_n-Y|\ge\varepsilon)\to0\).
+Almost surely: \(P\{\omega: X_n(\omega)\to X(\omega)\}=1\). A.s. convergence implies convergence in probability.</div>
+</div>
+
+<div class="topic" id="d7"><h2><span>7</span>Central Limit Theorem</h2>
+<div class="def"><b class="l">CLT</b>
+Let \(X_1,X_2,\dots\) be i.i.d. r.v. with \(E(X_1)=\mu\), \(\operatorname{Var}(X_1)=\sigma^2\) (\(0\lt\sigma^2\lt\infty\)). Then for every \(t\in\mathbb R\)
+\[P\Big(\frac{X_1+\dots+X_n-n\mu}{\sqrt n\,\sigma}\le t\Big)\to\Phi(t),\quad n\to\infty,\]
+i.e. \(\dfrac{X_1+\dots+X_n-n\mu}{\sqrt n\,\sigma}\) converges in law to \(Z\sim\mathcal N(0,1)\).</div>
+<div class="def thm"><b class="l">Convergence in law</b>
+\(X_n\to X\) in law if \(F_{X_n}(t)\to F_X(t)\) at all points of continuity of \(F_X\). Equivalent form of the CLT: \(\sqrt n(\bar X-\mu)/\sigma\to Z\).</div>
+</div>
+
+<div class="topic" id="d8"><h2><span>8</span>Parameter estimators and estimates</h2>
+<div class="def"><b class="l">Definitions</b>
+Let \((X_1,\dots,X_n)\) be i.i.d. r.v., \(X_i\sim X\) (a sample).<br>
+A <b>statistic</b> is a r.v. \(f(X_1,\dots,X_n)\), a function of the sample.<br>
+Let \(X\sim\mathcal F(\theta)\). The statistic \(f(X_1,\dots,X_n)\) is an <b>estimator</b> of \(\theta\) if we use it to find \(\theta\).<br>
+\(f(x_1,\dots,x_n)\) is an <b>estimate</b>: this is the value of our estimator at some data \(x_1,\dots,x_n\).</div>
+<div class="def thm"><b class="l">Properties and methods</b>
+Unbiased: \(E(\hat\Theta)=\theta\). Example: \(\bar X\) is unbiased for \(\mu\); \(S^2=\frac{1}{n-1}\sum(X_i-\bar X)^2\) is unbiased for \(\sigma^2\), while \(\frac1n\sum(X_i-\bar X)^2\) is biased.<br>
+Method of moments: equate \(E X^k\) to sample moments \(\hat m_k=\frac1n\sum X_i^k\).<br>
+MLE: \(\hat\theta\) maximises the likelihood \(\operatorname{lik}(\theta)=\prod_{k}f(x_k\mid\theta)\) (in practice, maximise \(\log\operatorname{lik}\)). For Poisson: \(\hat\lambda=\bar X\).</div>
+</div>
+
+<div class="topic" id="d9"><h2><span>9</span>Confidence intervals</h2>
+<div class="def"><b class="l">Definition</b>
+Let \(a(X_1,\dots,X_n)\le b(X_1,\dots,X_n)\) be statistics. Then \([a(X_1,\dots,X_n),\,b(X_1,\dots,X_n)]\) is called a confidence interval of \(\theta\) of confidence level \(\gamma\) if
+\[P\big(\theta\in[a(X_1,\dots,X_n),\,b(X_1,\dots,X_n)]\big)\ge\gamma,\]
+where \(\gamma\) does not depend on \(\theta\). Usually \(\gamma=1-\alpha=0.95\) or \(0.99\).</div>
+<div class="def thm"><b class="l">Standard intervals for the mean (normal data)</b>
+\(\sigma\) known: \(\Big[\bar X-\frac{\sigma}{\sqrt n}z_{1-\alpha/2},\ \bar X+\frac{\sigma}{\sqrt n}z_{1-\alpha/2}\Big]\).
+\(\sigma\) unknown: \(\Big[\bar X-\frac{S}{\sqrt n}t^{(n-1)}_{1-\alpha/2},\ \bar X+\frac{S}{\sqrt n}t^{(n-1)}_{1-\alpha/2}\Big]\).
+Higher confidence gives a longer interval; larger \(n\) gives a shorter one. For non-normal data these are approximate, by the CLT.</div>
+</div>
+
+<div class="topic" id="d10"><h2><span>10</span>Errors of first and second type</h2>
+<div class="def"><b class="l">Definition</b>
+Consider a test of \(H_0\) vs \(H_1\) with rejection (critical) region \(C\): \(H_0\) is rejected if \(X\in C\). Then
+\[\alpha=\text{type I error}=P(X\in C\mid H_0),\qquad \beta=\text{type II error}=P(X\notin C\mid H_1).\]
+Type I = \(H_0\) is true but gets rejected (false positive). Type II = \(H_0\) is false but is accepted (false negative).</div>
+<div class="def thm"><b class="l">Size and power</b>
+\(\alpha\) is the size, or significance level, of the test (composite \(H_0\): \(\alpha=\sup_{\theta\in\Theta_0}P(X\in C\mid\theta)\)).
+Power function: \(\beta(\theta)=P(X\in C\mid\theta)\). Power of the test \(=\inf_{\theta\in\Theta_1}\beta(\theta)=1-\beta\).
+Strategy (Neyman–Pearson): fix the level \(\alpha\) of the type I error, then minimise the type II error.</div>
+</div>
+
+<div class="topic" id="d11"><h2><span>11</span>p-value</h2>
+<div class="def"><b class="l">Definition</b>
+The p-value of the test is the smallest size \(\alpha\) at which \(H_0\) can be rejected for the given observation \((x_1,\dots,x_n)\):
+\[p(x_1,\dots,x_n)=\min\{\alpha:\ (x_1,\dots,x_n)\in C_\alpha\}.\]
+Rule: if \(p\le\alpha\), reject \(H_0\); if \(p>\alpha\), do not reject.</div>
+<div class="def thm"><b class="l">For the z-test</b>
+\(H_1:\mu>\mu_0\): \(p=1-\Phi(z)\); \(H_1:\mu\lt\mu_0\): \(p=\Phi(z)\); \(H_1:\mu\ne\mu_0\): \(p=2(1-\Phi(|z|))=2\Phi(-|z|)\).</div>
+</div>
+
+<div class="topic" id="d12"><h2><span>12</span>z-test and t-test</h2>
+<div class="def"><b class="l">z-test (σ² known)</b>
+<ol class="steps">
+<li>Sample \(X_1,\dots,X_n\sim\mathcal N(\mu,\sigma^2)\), \(\sigma^2=\operatorname{Var}(X)\) known.</li>
+<li>\(H_0:\mu=\mu_0\) vs \(H_1:\mu\ne\mu_0\).</li>
+<li>Test statistic: \(z(x_1,\dots,x_n)=\dfrac{x_1+\dots+x_n-n\mu_0}{\sqrt n\,\sigma}=\dfrac{\sqrt n(\bar x-\mu_0)}{\sigma}\); under \(H_0\), \(Z\sim\mathcal N(0,1)\).</li>
+<li>Rejection region: \(C_\alpha=\{(x_1,\dots,x_n):\ |z(x_1,\dots,x_n)|\ge z_{1-\alpha/2}\}\).</li>
+<li>p-value: \(p(x_1,\dots,x_n)=2\big(1-\Phi(|z(x_1,\dots,x_n)|)\big)\).</li>
+</ol></div>
+<div class="def"><b class="l">t-test (σ² unknown)</b>
+<ol class="steps">
+<li>Sample \(X_1,\dots,X_n\sim\mathcal N(\mu,\sigma^2)\), \(\sigma^2\) unknown.</li>
+<li>\(H_0:\mu=\mu_0\) vs \(H_1:\mu\ne\mu_0\).</li>
+<li>Test statistic: \(T(x_1,\dots,x_n)=\dfrac{x_1+\dots+x_n-n\mu_0}{\sqrt n\,\sqrt{\frac{\sum_{i}(x_i-\bar x)^2}{n-1}}}=\dfrac{\sqrt n(\bar x-\mu_0)}{S}\); under \(H_0\), \(T\sim T_{n-1}\) (Student, \(n-1\) degrees of freedom).</li>
+<li>Rejection region: \(C_\alpha=\{(x_1,\dots,x_n):\ |T(x_1,\dots,x_n)|\ge t^{(n-1)}_{1-\alpha/2}\}\).</li>
+<li>p-value: \(p=2\big(1-F_{T_{n-1}}(|T|)\big)\).</li>
+</ol></div>
+<div class="def thm"><b class="l">One-sided versions</b>
+<div class="scroll"><table>
+<tr><th>\(H_1\)</th><th>z-test region</th><th>z p-value</th><th>t-test region</th><th>t p-value</th></tr>
+<tr><td>\(\mu>\mu_0\)</td><td>\(z\ge z_{1-\alpha}\)</td><td>\(1-\Phi(z)\)</td><td>\(t\ge t^{(n-1)}_{1-\alpha}\)</td><td>\(1-F_{T_{n-1}}(t)\)</td></tr>
+<tr><td>\(\mu\lt\mu_0\)</td><td>\(z\le z_{\alpha}\)</td><td>\(\Phi(z)\)</td><td>\(t\le t^{(n-1)}_{\alpha}\)</td><td>\(F_{T_{n-1}}(t)\)</td></tr>
+<tr><td>\(\mu\ne\mu_0\)</td><td>\(|z|\ge z_{1-\alpha/2}\)</td><td>\(2\Phi(-|z|)\)</td><td>\(|t|\ge t^{(n-1)}_{1-\alpha/2}\)</td><td>\(2F_{T_{n-1}}(-|t|)\)</td></tr>
+</table></div>
+The one-sided z-test is uniformly most powerful; the two-sided test cannot be.</div>
+</div>
+</section>
+
+<style>
+.prob{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.prob h3{font-size:20px}
+.step{margin:12px 0}
+.step b{color:var(--pru)}
+.ans{background:var(--box);border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:600}
+.warn{border-left:4px solid var(--car);padding:8px 12px;background:var(--box);border-radius:0 8px 8px 0;font-size:15px}
+details{border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:600;color:var(--pru)}
+details[open]{padding-bottom:12px}
+.recipe{columns:2 300px;font-size:15px}
+</style>
+<section class="view" id="v-video-task">
+<h2 style="font-size:28px">The admission problem type, worked</h2>
+<p>Every problem in the video has the same three parts: (a) the distribution of a transformed variable \(Y\), (b) the joint p.d.f./p.m.f. of the sample, (c) the mean and variance of \(\bar X\). Learn this recipe:</p>
+<div class="def thm recipe">
+<b class="l">Recipe</b>
+<b>(a) Continuous X:</b> start from the c.d.f. \(F_Y(t)=P(Y\le t)\), rewrite as a statement about \(X\), then differentiate: \(f_Y(t)=F_Y'(t)\) (chain rule). Recognise the result in the table.<br>
+<b>(a) Discrete X:</b> use the p.m.f. directly: \(p_Y(t)=P(Y=t)=P(X=\dots)\), and state the new set of values of \(t\).<br>
+<b>(b)</b> Independence: \(f_{X_1\dots X_n}(x_1,\dots,x_n)=\prod_{i=1}^n f_X(x_i)\); then simplify (powers multiply, exponents add up into \(\sum\)).<br>
+<b>(c)</b> \(E\bar X=\frac1n\sum E X_i=E X\), \(\operatorname{Var}\bar X=\frac1{n^2}\sum\operatorname{Var}X_i=\frac{\operatorname{Var}X}{n}\) (independence!).
+</div>
+
+<div class="prob">
+<h3>Problem 2. \((X_1,\dots,X_n)\) is a sample from \(X\sim\mathcal N(3,\theta)\)</h3>
+<p class="note">Here \(\theta\) is the variance: \(f_X(x)=\frac{1}{\sqrt{2\pi}\sqrt\theta}e^{-(x-3)^2/(2\theta)}\). Find (a) the distribution of \(Y=X/a\); (b) the joint p.d.f. of \((X_1,\dots,X_n)\); (c) the mean and variance of \(\bar X\).</p>
+<div class="step"><b>(a)</b> Take \(a>0\).
+\[F_Y(t)=P(Y\le t)=P\Big(\frac Xa\le t\Big)=P(X\le at)=F_X(at)\]
+\[f_Y(t)=\big(F_X(at)\big)'=f_X(at)\cdot a=\frac{a}{\sqrt{2\pi}\sqrt\theta}\,e^{-\frac{(at-3)^2}{2\theta}}=\frac{1}{\sqrt{2\pi}\sqrt{\theta/a^2}}\,e^{-\frac{(t-3/a)^2}{2\theta/a^2}}\]
+(we pulled \(a^2\) out of \((at-3)^2=a^2(t-3/a)^2\)). This is the normal density with \(\mu=3/a\), \(\sigma^2=\theta/a^2\):
+<div class="ans">\(Y\sim\mathcal N\big(\tfrac3a,\ \tfrac{\theta}{a^2}\big)\)</div>
+<span class="note">If \(a\lt0\): \(F_Y(t)=P(X\ge at)=1-F_X(at)\), \(f_Y(t)=-a\,f_X(at)=|a|f_X(at)\); same answer. Quick check: \(EY=EX/a=3/a\), \(\operatorname{Var}Y=\operatorname{Var}X/a^2\).</span></div>
+<div class="step"><b>(b)</b>
+\[f_{X_1\dots X_n}(x_1,\dots,x_n)=\prod_{i=1}^n f_X(x_i)=\prod_{i=1}^n\frac{1}{\sqrt{2\pi}\sqrt\theta}e^{-\frac{(x_i-3)^2}{2\theta}}=(2\pi\theta)^{-n/2}\,e^{-\frac{1}{2\theta}\sum_{i=1}^n(x_i-3)^2}\]</div>
+<div class="step"><b>(c)</b>
+\[E\Big(\frac{X_1+\dots+X_n}{n}\Big)=\frac1n\sum_{i=1}^nE(X_i)=\frac nn E(X)=3\]
+\[\operatorname{Var}\Big(\frac{X_1+\dots+X_n}{n}\Big)=\frac1{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)=\frac{n\operatorname{Var}(X)}{n^2}=\frac{\theta}{n}\]
+<div class="ans">\(E\bar X=3,\quad \operatorname{Var}\bar X=\theta/n\)</div></div>
+</div>
+
+<div class="prob">
+<h3>Problem 5. \((X_1,\dots,X_n)\) is a sample from \(X\sim\mathcal P(\theta)\)</h3>
+<p class="note">Find (a) the distribution of \(Y=X/n\); (b) the joint p.d.f. (for a discrete \(X\) this is the joint p.m.f.); (c) the mean and variance of \(\bar X\).</p>
+<div class="step"><b>(a)</b> \(X\) is discrete, so work with the p.m.f.:
+\[p_Y(t)=P(Y=t)=P\Big(\frac Xn=t\Big)=P(X=nt)=e^{-\theta}\frac{\theta^{nt}}{(nt)!},\]
+where \(nt\in\{0,1,2,\dots\}\), i.e.
+<div class="ans">\(p_Y(t)=e^{-\theta}\dfrac{\theta^{nt}}{(nt)!},\quad t\in\{0,\tfrac1n,\tfrac2n,\dots\}\)</div></div>
+<div class="step"><b>(b)</b>
+\[p_{X_1\dots X_n}(x_1,\dots,x_n)=\prod_{i=1}^n p_X(x_i)=\prod_{i=1}^n e^{-\theta}\frac{\theta^{x_i}}{x_i!}=\frac{e^{-n\theta}\,\theta^{\sum_{i=1}^n x_i}}{\prod_{i=1}^n x_i!}\]
+<p class="warn">In the video the exponent is written as \(e^{-n}\). It should be \(e^{-n\theta}\): you multiply \(n\) copies of \(e^{-\theta}\). Write \(e^{-n\theta}\) on the test.</p></div>
+<div class="step"><b>(c)</b>
+<div class="ans">\(E\bar X=E X=\theta,\quad \operatorname{Var}\bar X=\dfrac{\operatorname{Var}X}{n}=\dfrac{\theta}{n}\)</div></div>
+</div>
+</section>
+
+<section class="view" id="v-practice">
+<h2 style="font-size:28px">Five practice variants</h2>
+<p>Same three parts as on the test. Solve on paper first, then open the solution. In each one \((X_1,\dots,X_n)\) is a sample from \(X\).</p>
+<div id="variants"></div>
+</section>
+
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);padding:10px 16px;min-height:44px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.card{border:2px solid var(--ink);border-radius:14px;min-height:300px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg);box-shadow:6px 6px 0 var(--line)}
+.card .tp{font-size:14px;color:var(--car)}
+.card .q{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.3}
+.card .a{border-top:1px dashed var(--line);padding-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.good{border-color:var(--ok);color:var(--ok)}.btn.bad{border-color:var(--car);color:var(--car)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.stat{font-size:15px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--box);color:var(--ink);border-radius:10px;padding:12px 14px;margin:6px 0;min-height:44px}
+.opt.right{border-color:var(--ok);outline:2px solid var(--ok)}
+.opt.wrong{border-color:var(--car);outline:2px solid var(--car)}
+.fb{font-size:15px}
+textarea{width:100%;min-height:150px;font:16px/1.5 Literata,Georgia,serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--box);color:var(--ink);resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid}
+.chip.y{color:var(--ok);border-color:var(--ok)}.chip.n{color:var(--car);border-color:var(--car)}
+.yours{white-space:pre-wrap;font-size:15px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+</style>
+<section class="view" id="v-trainer">
+<h2 style="font-size:28px">Definitions trainer</h2>
+<div class="tbar">
+<div class="seg" role="tablist"><button id="mFlash" class="on">Flashcards</button><button id="mWrite">Write it</button><button id="mQuiz">Quiz</button></div>
+<select id="topicSel" aria-label="Topic"></select>
+<button class="btn" id="resetBtn">Reset progress</button>
+</div>
+<div class="meter"><i id="meter"></i></div>
+<p class="stat" id="stat"></p>
+<div class="card" id="card"></div>
+<p class="note">Write it: type the definition or theorem from memory (any notation: Omega, <=, sum, sqrt(n) all work), press Check (or Ctrl+Enter), then compare with the reference. The green/red chips are a quick automatic check of key parts, not a full grade: judge yourself against the reference answer.<br>Flashcards: say the definition out loud, then reveal and grade yourself honestly. Cards marked "Again" come back until you know them. Progress is kept in this browser only.</p>
+</section>
+</main>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const M=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+
+/* ---------- practice variants ---------- */
+const V=[
+{t:R`Variant 1. \(X\sim\mathcal E(\theta)\) (exponential, rate \(\theta>0\))`,
+q:R`(a) Find the distribution of \(Y=aX\), \(a>0\). (b) Find the joint p.d.f. of \((X_1,\dots,X_n)\). (c) Find the mean and variance of \(\bar X\).`,
+s:R`<p><b>(a)</b> For \(t\ge0\): \(F_Y(t)=P(aX\le t)=P(X\le t/a)=F_X(t/a)=1-e^{-\theta t/a}\), so \(f_Y(t)=\frac1a f_X(t/a)=\frac{\theta}{a}e^{-\frac{\theta}{a}t}\), \(t\ge0\).</p><div class="ans">\(Y\sim\mathcal E(\theta/a)\)</div>
+<p><b>(b)</b> \(f(x_1,\dots,x_n)=\prod_{i=1}^n\theta e^{-\theta x_i}=\theta^n e^{-\theta\sum_{i=1}^n x_i}\) if all \(x_i\ge0\), and \(0\) otherwise.</p>
+<p><b>(c)</b></p><div class="ans">\(E\bar X=\frac1\theta,\quad\operatorname{Var}\bar X=\frac{1}{n\theta^2}\)</div>`},
+{t:R`Variant 2. \(X\sim U(0,\theta)\)`,
+q:R`(a) Find the distribution of \(Y=X/\theta\). (b) Find the joint p.d.f. of \((X_1,\dots,X_n)\). (c) Find the mean and variance of \(\bar X\).`,
+s:R`<p><b>(a)</b> For \(t\in(0,1)\): \(F_Y(t)=P(X\le\theta t)=F_X(\theta t)=\frac{\theta t}{\theta}=t\); \(F_Y(t)=0\) for \(t\le0\), \(1\) for \(t\ge1\). So \(f_Y(t)=\theta f_X(\theta t)=\theta\cdot\frac1\theta=1\) on \((0,1)\).</p><div class="ans">\(Y\sim U(0,1)\)</div>
+<p><b>(b)</b> \(f(x_1,\dots,x_n)=\prod_{i=1}^n\frac1\theta\,\chi_{(0,\theta)}(x_i)=\theta^{-n}\) if all \(x_i\in(0,\theta)\), and \(0\) otherwise.</p>
+<p><b>(c)</b></p><div class="ans">\(E\bar X=\frac\theta2,\quad\operatorname{Var}\bar X=\frac{\theta^2}{12n}\)</div>`},
+{t:R`Variant 3. \(X\sim B(m,\theta)\) (binomial, \(m\) known)`,
+q:R`(a) Find the distribution of \(Y=X/m\). (b) Find the joint p.m.f. of \((X_1,\dots,X_n)\). (c) Find the mean and variance of \(\bar X\).`,
+s:R`<p><b>(a)</b> \(p_Y(t)=P(X/m=t)=P(X=mt)=C_m^{mt}\theta^{mt}(1-\theta)^{m-mt}\), where \(mt\in\{0,1,\dots,m\}\).</p><div class="ans">\(p_Y(t)=C_m^{mt}\theta^{mt}(1-\theta)^{m-mt},\ t\in\{0,\frac1m,\frac2m,\dots,1\}\)</div>
+<p><b>(b)</b> \(p(x_1,\dots,x_n)=\prod_{i=1}^n C_m^{x_i}\theta^{x_i}(1-\theta)^{m-x_i}=\Big(\prod_{i=1}^n C_m^{x_i}\Big)\theta^{\sum x_i}(1-\theta)^{nm-\sum x_i}\), \(x_i\in\{0,\dots,m\}\).</p>
+<p><b>(c)</b></p><div class="ans">\(E\bar X=m\theta,\quad\operatorname{Var}\bar X=\frac{m\theta(1-\theta)}{n}\)</div>`},
+{t:R`Variant 4. \(X\) geometric: \(P(X=x)=\theta(1-\theta)^{x-1},\ x\in\mathbb N\)`,
+q:R`(a) Find the distribution of \(Y=2X\). (b) Find the joint p.m.f. of \((X_1,\dots,X_n)\). (c) Find the mean and variance of \(\bar X\).`,
+s:R`<p><b>(a)</b> \(p_Y(t)=P(2X=t)=P(X=t/2)=\theta(1-\theta)^{t/2-1}\), where \(t/2\in\mathbb N\).</p><div class="ans">\(p_Y(t)=\theta(1-\theta)^{t/2-1},\ t\in\{2,4,6,\dots\}\)</div>
+<p><b>(b)</b> \(p(x_1,\dots,x_n)=\prod_{i=1}^n\theta(1-\theta)^{x_i-1}=\theta^n(1-\theta)^{\sum_{i=1}^n x_i-n}\), \(x_i\in\mathbb N\).</p>
+<p><b>(c)</b></p><div class="ans">\(E\bar X=\frac1\theta,\quad\operatorname{Var}\bar X=\frac{1-\theta}{n\theta^2}\)</div>`},
+{t:R`Variant 5. \(X\sim\mathcal N(\theta,4)\) (variance 4, mean unknown)`,
+q:R`(a) Find the distribution of \(Y=2X-1\). (b) Find the joint p.d.f. of \((X_1,\dots,X_n)\). (c) Find the mean and variance of \(\bar X\).`,
+s:R`<p><b>(a)</b> \(F_Y(t)=P(2X-1\le t)=P\big(X\le\frac{t+1}2\big)=F_X\big(\frac{t+1}2\big)\), so
+\[f_Y(t)=\tfrac12 f_X\big(\tfrac{t+1}{2}\big)=\tfrac12\cdot\frac{1}{\sqrt{2\pi}\cdot2}e^{-\frac{((t+1)/2-\theta)^2}{8}}=\frac{1}{\sqrt{2\pi}\cdot4}e^{-\frac{(t-(2\theta-1))^2}{2\cdot16}}.\]</p><div class="ans">\(Y\sim\mathcal N(2\theta-1,\ 16)\)</div>
+<p><b>(b)</b> \(f(x_1,\dots,x_n)=\prod_{i=1}^n\frac{1}{\sqrt{2\pi}\cdot2}e^{-\frac{(x_i-\theta)^2}{8}}=(8\pi)^{-n/2}e^{-\frac18\sum_{i=1}^n(x_i-\theta)^2}\)</p>
+<p><b>(c)</b></p><div class="ans">\(E\bar X=\theta,\quad\operatorname{Var}\bar X=\frac4n\)</div>`}
+];
+document.getElementById('variants').innerHTML=V.map(v=>`<div class="prob"><h3>${v.t}</h3><p>${v.q}</p><details><summary>Show solution</summary>${v.s}</details></div>`).join('');
+
+/* ---------- trainer data: [topic, front, back] ---------- */
+const T=['Probability','Total probability','Bayes','Continuous r.v.','E and Var','LLN','CLT','Estimators','Conf. intervals','Errors I/II','p-value','z- and t-test'];
+const C=[
+[0,R`What is a probability space?`,R`The triple \((\Omega,\mathcal F,P)\): \(\Omega\) the sample space, \(\mathcal F\) the family of events, \(P:\mathcal F\to\mathbb R\) the probability.`],
+[0,R`State the three axioms of probability.`,R`(1) \(P(A)\ge0\ \forall A\in\mathcal F\); (2) \(P(\Omega)=1\); (3) \(P(\bigcup_{n=1}^\infty A_n)=\sum_{n=1}^\infty P(A_n)\) for mutually disjoint events, \(A_i\cap A_j=\varnothing\).`],
+[0,R`What must the family of events \(\mathcal F\) satisfy?`,R`\(\Omega\in\mathcal F\); \(A\in\mathcal F\Rightarrow A^c\in\mathcal F\); \(A_1,A_2,\dots\in\mathcal F\Rightarrow\bigcup A_j\in\mathcal F\) (σ-algebra).`],
+[0,R`Sum rule for \(P(A\cup B)\)?`,R`\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)`],
+[0,R`Continuity of probability (from below)?`,R`If \(A_1\subseteq A_2\subseteq\dots\), then \(P(\bigcup_n A_n)=\lim_{n\to\infty}P(A_n)\).`],
+[0,R`List properties (i)–(iii) of \(P\).`,R`\(P(\varnothing)=0\); \(P(A^c)=1-P(A)\); \(A\subset B\Rightarrow P(A)\le P(B)\).`],
+[0,R`When are \(A_1,\dots,A_n\) independent?`,R`For every \(k=2,\dots,n\) and \(i_1\lt\dots\lt i_k\): \(P(A_{i_1}\cap\dots\cap A_{i_k})=P(A_{i_1})\cdots P(A_{i_k})\).`],
+[1,R`Definition of conditional probability \(P(A\mid B)\)?`,R`\(P(A\mid B)=\frac{P(A\cap B)}{P(B)}\), \(P(B)>0\).`],
+[1,R`What is a partition of \(\Omega\)?`,R`Events \(B_1,\dots,B_n\) that are pairwise disjoint and whose union is the whole \(\Omega\).`],
+[1,R`State the total probability rule.`,R`If \(B_1,\dots,B_n\) is a partition of \(\Omega\) with \(P(B_i)>0\), then \(P(A)=\sum_{i=1}^nP(A\mid B_i)P(B_i)\).`],
+[2,R`State the Bayes formula (with conditions).`,R`\(B_1,\dots,B_n\) partition of \(\Omega\), \(P(B_i)>0\), \(P(A)>0\): \(P(B_k\mid A)=\dfrac{P(A\mid B_k)P(B_k)}{\sum_{i}P(A\mid B_i)P(B_i)}\).`],
+[2,R`Why does the denominator in Bayes equal \(P(A)\)?`,R`By the total probability rule. The numerator equals \(P(A\cap B_k)\) by the product rule.`],
+[3,R`Definition of the c.d.f. \(F_X\)?`,R`\(F_X(t)=P(X\le t)\).`],
+[3,R`When is a r.v. continuous? What is the p.d.f.?`,R`\(X:\Omega\to\mathbb R\) is continuous if there exists \(F_X'(t)=f_X(t)\) (save finitely many points); \(f_X\) is the p.d.f., and \(F_X(t)=\int_{-\infty}^t f_X(s)\,ds\).`],
+[3,R`Properties of a p.d.f.?`,R`\(f_X\ge0\); \(\int_{\mathbb R}f_X=1\); \(P(a\lt X\le b)=\int_a^b f_X(t)dt\).`],
+[3,R`Density of \(\mathcal N(\mu,\sigma^2)\)?`,R`\(f(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/(2\sigma^2)}\), mean \(\mu\), variance \(\sigma^2\).`],
+[3,R`Density, mean, variance of \(\mathcal E(\lambda)\)?`,R`\(\lambda e^{-\lambda x}\), \(x\ge0\); mean \(1/\lambda\), variance \(1/\lambda^2\).`],
+[3,R`Density, mean, variance of \(U(a,b)\)?`,R`\(1/(b-a)\) on \((a,b)\); mean \((a+b)/2\), variance \((b-a)^2/12\).`],
+[3,R`Poisson \(\mathcal P(\lambda)\): p.m.f., mean, variance?`,R`\(e^{-\lambda}\lambda^x/x!\), \(x=0,1,\dots\); mean \(\lambda\), variance \(\lambda\).`],
+[4,R`Definition of \(E(X)\) for discrete and continuous \(X\)?`,R`Discrete, if \(\sum|x_k|p_X(x_k)\lt\infty\): \(E X=\sum_k x_kp_X(x_k)\). Continuous, if \(\int|x|f_X\lt\infty\): \(E X=\int_{-\infty}^{\infty}x f_X(x)dx\).`],
+[4,R`Definition of \(\operatorname{Var}(X)\)?`,R`\(\operatorname{Var}X=E\big((X-EX)^2\big)=E(X^2)-(EX)^2\).`],
+[4,R`\(\operatorname{Var}(aX+b)\)? \(\operatorname{Var}(X+Y)\)?`,R`\(a^2\operatorname{Var}X\). \(\operatorname{Var}X+2\operatorname{Cov}(X,Y)+\operatorname{Var}Y\); for independent \(X,Y\) just \(\operatorname{Var}X+\operatorname{Var}Y\).`],
+[4,R`\(E\bar X\) and \(\operatorname{Var}\bar X\) for an i.i.d. sample?`,R`\(E\bar X=EX\), \(\operatorname{Var}\bar X=\operatorname{Var}X/n\).`],
+[5,R`State the weak law of large numbers.`,R`\(X_1,X_2,\dots\) i.i.d., \(E X_1=\mu\). Then \(\frac{X_1+\dots+X_n}{n}\xrightarrow{P}\mu\): \(\forall\varepsilon>0,\ P(|\frac{X_1+\dots+X_n}n-\mu|\ge\varepsilon)\to0\).`],
+[5,R`State the strong law of large numbers.`,R`\(X_1,X_2,\dots\) i.i.d., \(E X_1=\mu\). Then \(\frac{X_1+\dots+X_n}{n}\to\mu\) almost surely (with probability 1).`],
+[5,R`Define convergence in probability.`,R`\(X_n\xrightarrow{P}Y\) if \(\forall\varepsilon>0\): \(P(|X_n-Y|\ge\varepsilon)\to0\), \(n\to\infty\).`],
+[6,R`State the Central Limit Theorem.`,R`\(X_1,X_2,\dots\) i.i.d., \(E X_1=\mu\), \(\operatorname{Var}X_1=\sigma^2\). Then \(\forall t\): \(P\big(\frac{X_1+\dots+X_n-n\mu}{\sqrt n\sigma}\le t\big)\to\Phi(t)\), i.e. convergence in law to \(Z\sim\mathcal N(0,1)\).`],
+[6,R`Define convergence in law.`,R`\(F_{X_n}(t)\to F_X(t)\) at all points of continuity of \(F_X\).`],
+[7,R`What is a statistic?`,R`A r.v. \(f(X_1,\dots,X_n)\): a function of the sample \((X_1,\dots,X_n)\), i.i.d., \(X_i\sim X\).`],
+[7,R`Estimator vs estimate?`,R`\(f(X_1,\dots,X_n)\) is an estimator of \(\theta\) if we use it to find \(\theta\) (\(X\sim\mathcal F(\theta)\)). \(f(x_1,\dots,x_n)\) is an estimate: the value of the estimator at some data.`],
+[7,R`When is an estimator unbiased?`,R`\(E(\hat\Theta)=\theta\). E.g. \(S^2=\frac1{n-1}\sum(X_i-\bar X)^2\) is unbiased for \(\sigma^2\).`],
+[7,R`What is the MLE?`,R`The value \(\hat\theta\) that maximises the likelihood \(\operatorname{lik}(\theta)=\prod_k f(x_k\mid\theta)\).`],
+[8,R`Definition of a confidence interval of level \(\gamma\).`,R`Statistics \(a(X_1..X_n)\le b(X_1..X_n)\); \([a,b]\) is a confidence interval of \(\theta\) of confidence level \(\gamma\) if \(P(\theta\in[a(X_1..X_n),b(X_1..X_n)])\ge\gamma\).`],
+[8,R`CI for \(\mu\), normal data, \(\sigma\) known?`,R`\(\bar X\pm\frac{\sigma}{\sqrt n}z_{1-\alpha/2}\).`],
+[8,R`CI for \(\mu\), normal data, \(\sigma\) unknown?`,R`\(\bar X\pm\frac{S}{\sqrt n}t^{(n-1)}_{1-\alpha/2}\).`],
+[9,R`Define type I and type II errors (formulas).`,R`Test with rejection region \(C\): \(\alpha=P(X\in C\mid H_0)\) (reject a true \(H_0\)); \(\beta=P(X\notin C\mid H_1)\) (accept a false \(H_0\)).`],
+[9,R`What are the size, the power function and the power of a test?`,R`Size = significance level \(\alpha\). Power function \(\beta(\theta)=P(X\in C\mid\theta)\). Power \(=\inf_{\theta\in\Theta_1}\beta(\theta)=1-\beta\).`],
+[10,R`Definition of the p-value.`,R`The smallest size \(\alpha\) at which \(H_0\) can be rejected for the given observation: \(p(x_1,\dots,x_n)=\min\{\alpha:(x_1,\dots,x_n)\in C_\alpha\}\).`],
+[10,R`How do you decide with the p-value?`,R`If \(p\le\alpha\): reject \(H_0\). If \(p>\alpha\): do not reject.`],
+[11,R`z-test: statistic, region, p-value (two-sided).`,R`\(z=\frac{x_1+\dots+x_n-n\mu_0}{\sqrt n\sigma}\) (σ known); \(C_\alpha=\{|z|\ge z_{1-\alpha/2}\}\); \(p=2(1-\Phi(|z|))\).`],
+[11,R`t-test: statistic, distribution, region, p-value.`,R`\(T=\frac{x_1+\dots+x_n-n\mu_0}{\sqrt n\sqrt{\sum(x_i-\bar x)^2/(n-1)}}\sim T_{n-1}\); \(C_\alpha=\{|T|\ge t^{(n-1)}_{1-\alpha/2}\}\); \(p=2(1-F_{T_{n-1}}(|T|))\).`],
+[11,R`z-test region and p-value for \(H_1:\mu>\mu_0\)?`,R`\(C_\alpha=\{z\ge z_{1-\alpha}\}\), \(p=1-\Phi(z)\).`]
+];
+const Q=[
+[0,R`Which is NOT an axiom of probability?`,[R`\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)`,R`\(P(\Omega)=1\)`,R`\(P(A)\ge0\)`,R`σ-additivity for disjoint events`],R`The sum rule is a property (theorem), derived from the axioms.`],
+[1,R`The total probability rule requires \(B_1,\dots,B_n\) to be:`,[R`a partition of \(\Omega\) with \(P(B_i)>0\)`,R`independent events`,R`events with \(\sum P(B_i)\le1\)`,R`events containing \(A\)`],R`Pairwise disjoint, union = \(\Omega\), positive probabilities.`],
+[2,R`The denominator of the Bayes formula equals:`,[R`\(P(A)\)`,R`\(P(B_k)\)`,R`\(P(A\cap B_k)\)`,R`1`],R`By the total probability rule.`],
+[3,R`\(X\) is continuous with p.d.f. \(f_X\). Then \(F_X(t)=\)`,[R`\(\int_{-\infty}^t f_X(s)\,ds\)`,R`\(f_X'(t)\)`,R`\(\int_t^{\infty}f_X(s)\,ds\)`,R`\(\sum_{x\le t}f_X(x)\)`],R`The p.d.f. is the derivative of the c.d.f.`],
+[4,R`\(\operatorname{Var}(X)=\)`,[R`\(E(X^2)-(EX)^2\)`,R`\((EX)^2-E(X^2)\)`,R`\(E(X^2)\)`,R`\(E|X-EX|\)`],R`\(E((X-EX)^2)=E(X^2)-(EX)^2\).`],
+[5,R`The strong LLN gives convergence of \(\bar X\) to \(\mu\):`,[R`almost surely`,R`only in probability`,R`in law to \(\mathcal N(0,1)\)`,R`in mean square only`],R`Weak LLN: in probability; strong LLN: almost surely.`],
+[6,R`In the CLT, the standardised sum is:`,[R`\(\frac{X_1+\dots+X_n-n\mu}{\sqrt n\,\sigma}\)`,R`\(\frac{X_1+\dots+X_n-\mu}{n\sigma}\)`,R`\(\frac{X_1+\dots+X_n-n\mu}{n\sigma^2}\)`,R`\(\frac{X_1+\dots+X_n}{n}-\mu\)`],R`Mean \(n\mu\), standard deviation \(\sqrt n\sigma\).`],
+[7,R`\(f(x_1,\dots,x_n)\) computed from observed data is called:`,[R`an estimate`,R`an estimator`,R`a parameter`,R`a rejection region`],R`The estimator is the r.v. \(f(X_1..X_n)\); its value at data is the estimate.`],
+[8,R`\([a,b]\) is a CI of level \(\gamma\) if:`,[R`\(P(\theta\in[a(X),b(X)])\ge\gamma\)`,R`\(P(\bar X\in[a,b])=\gamma\)`,R`\(P(\theta\notin[a,b])\ge\gamma\)`,R`\(b-a=\gamma\)`],R`The random interval covers \(\theta\) with probability at least \(\gamma\).`],
+[9,R`Type II error is:`,[R`\(P(X\notin C\mid H_1)\)`,R`\(P(X\in C\mid H_0)\)`,R`\(P(X\in C\mid H_1)\)`,R`\(P(X\notin C\mid H_0)\)`],R`Accepting \(H_0\) when \(H_1\) is true.`],
+[9,R`The probability of type I error is also called:`,[R`size / significance level`,R`power`,R`p-value`,R`confidence level`],R`\(\alpha=P(X\in C\mid H_0)\).`],
+[10,R`The p-value is:`,[R`the smallest \(\alpha\) at which \(H_0\) can be rejected for the given data`,R`the probability that \(H_0\) is true`,R`the largest \(\alpha\) at which \(H_0\) is accepted`,R`\(1-\)power`],R`\(p=\min\{\alpha: x\in C_\alpha\}\).`],
+[11,R`Two-sided z-test p-value:`,[R`\(2(1-\Phi(|z|))\)`,R`\(1-\Phi(z)\)`,R`\(\Phi(|z|)\)`,R`\(2\Phi(|z|)\)`],R`Both tails count.`],
+[11,R`The t-statistic under \(H_0\) has distribution:`,[R`\(T_{n-1}\)`,R`\(T_n\)`,R`\(\mathcal N(0,1)\)`,R`\(\chi^2_{n-1}\)`],R`\(n-1\) degrees of freedom, because \(\sigma\) is estimated by \(S\).`],
+[11,R`You use a t-test instead of a z-test when:`,[R`\(\sigma^2\) is unknown`,R`\(n\) is large`,R`\(\mu_0\) is unknown`,R`the alternative is one-sided`],R`σ is replaced by its estimate S.`],
+[0,R`σ-additivity \(P(\bigcup A_n)=\sum P(A_n)\) is required for events that are:`,[R`mutually disjoint: \(A_i\cap A_j=\varnothing,\ i\ne j\)`,R`independent`,R`increasing: \(A_1\subseteq A_2\subseteq\dots\)`,R`arbitrary events of \(\mathcal F\)`],R`Axiom 3 is only for pairwise disjoint events. For arbitrary events you only get \(\le\).`],
+[0,R`If \(A_1\supseteq A_2\supseteq\dots\), then \(P\big(\bigcap_n A_n\big)=\)`,[R`\(\lim_{n\to\infty}P(A_n)\)`,R`\(\prod_n P(A_n)\)`,R`\(P(A_1)\)`,R`\(\sum_n P(A_n)\)`],R`Continuity from above (property vi).`],
+[0,R`\(A,B,C\) are pairwise independent. Then:`,[R`they are not necessarily independent`,R`they are always independent`,R`\(P(A\cap B\cap C)=0\)`,R`they are mutually exclusive`],R`Independence of \(n\) events also needs the product rule for every sub-collection, including all three together.`],
+[0,R`\(A\) and \(B\) are disjoint, \(P(A)>0\), \(P(B)>0\). Then \(A\) and \(B\) are:`,[R`dependent`,R`independent`,R`independent only if \(P(A)=P(B)\)`,R`a partition of \(\Omega\)`],R`\(P(A\cap B)=0\ne P(A)P(B)>0\).`],
+[0,R`If \(A\) and \(B\) are independent, which pair is also independent?`,[R`\(A\) and \(B^c\)`,R`\(A\) and \(A\cap B\)`,R`\(A\) and \(A\cup B\)`,R`none in general`],R`\(P(A\cap B^c)=P(A)-P(A)P(B)=P(A)P(B^c)\).`],
+[1,R`Which condition is NOT needed for the total probability rule?`,[R`the \(B_i\) are independent`,R`the \(B_i\) are pairwise disjoint`,R`\(\bigcup B_i=\Omega\)`,R`\(P(B_i)>0\)`],R`A partition is needed (disjoint, covers \(\Omega\)); independence is not. Disjoint events with positive probability are never independent.`],
+[1,R`\(P(B_1)=0.3,\ P(B_2)=0.7,\ P(A\mid B_1)=0.5,\ P(A\mid B_2)=0.2\). \(P(A)=\)`,[R`\(0.29\)`,R`\(0.35\)`,R`\(0.7\)`,R`\(0.15\)`],R`\(0.5\cdot0.3+0.2\cdot0.7=0.15+0.14=0.29\).`],
+[2,R`With the numbers \(P(B_1)=0.3,\ P(A\mid B_1)=0.5,\ P(A)=0.29\): \(P(B_1\mid A)=\)`,[R`\(15/29\approx0.52\)`,R`\(0.5\)`,R`\(0.15\)`,R`\(0.3\)`],R`\(P(A\mid B_1)P(B_1)/P(A)=0.15/0.29\).`],
+[2,R`Which condition is in the Bayes formula but not in the total probability rule?`,[R`\(P(A)>0\)`,R`\(P(B_i)>0\)`,R`\(B_i\) pairwise disjoint`,R`\(\bigcup B_i=\Omega\)`],R`We divide by \(P(A)\).`],
+[3,R`For a continuous r.v. \(X\), \(P(X=a)=\)`,[R`\(0\)`,R`\(f_X(a)\)`,R`\(F_X(a)\)`,R`\(1-F_X(a)\)`],R`\(P(X=a)=\int_a^a f_X=0\). So \(P(a\lt X\le b)=P(a\le X\le b)\).`],
+[3,R`Which can be a value of a p.d.f.?`,[R`\(f_X(x)=2\) for \(x\in(0,\tfrac12)\)`,R`\(f_X(x)=-1\) somewhere`,R`a p.d.f. is always \(\le1\)`,R`\(\int f_X=2\)`],R`A density can exceed 1; it must be \(\ge0\) and integrate to 1.`],
+[3,R`A function \(F_X\) is NOT a valid c.d.f. if:`,[R`it decreases somewhere`,R`it has a jump`,R`it is constant on an interval`,R`it is never equal to 1`],R`A c.d.f. is non-decreasing with limits 0 and 1 (it may approach 1 without reaching it, and may jump).`],
+[4,R`\(E(X)\) for a discrete \(X\) is defined if:`,[R`\(\sum_k|x_k|\,p_X(x_k)\lt\infty\)`,R`\(\sum_k x_k\,p_X(x_k)\lt\infty\)`,R`\(\sum_k p_X(x_k)=1\)`,R`\(X\) takes finitely many values`],R`Absolute convergence is required.`],
+[4,R`\(X,Y\) independent. \(\operatorname{Var}(X-Y)=\)`,[R`\(\operatorname{Var}X+\operatorname{Var}Y\)`,R`\(\operatorname{Var}X-\operatorname{Var}Y\)`,R`\(|\operatorname{Var}X-\operatorname{Var}Y|\)`,R`\(0\)`],R`\(\operatorname{Var}(aX+bY)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y\) with \(b=-1\).`],
+[4,R`\(\operatorname{Var}(3X+2)=\)`,[R`\(9\operatorname{Var}X\)`,R`\(3\operatorname{Var}X+2\)`,R`\(9\operatorname{Var}X+4\)`,R`\(3\operatorname{Var}X\)`],R`Shift does not change variance; the scale factor is squared.`],
+[4,R`\(\operatorname{Cov}(X,Y)=0\) implies that \(X,Y\) are:`,[R`uncorrelated, but not necessarily independent`,R`independent`,R`equal`,R`disjoint`],R`Example: \(Z\sim\mathcal N(0,1)\), \(X=Z\), \(Y=Z^2\): uncorrelated but dependent.`],
+[5,R`The weak LLN states convergence:`,[R`in probability`,R`almost surely`,R`in law to \(\mathcal N(0,1)\)`,R`of \(X_1+\dots+X_n\) to \(n\mu\) a.s.`],R`WLLN: \(\bar X_n\xrightarrow{P}\mu\). SLLN: a.s.`],
+[5,R`What does the LLN (as stated in the lecture) require?`,[R`i.i.d. r.v. with mean \(\mu\)`,R`i.i.d. normal r.v.`,R`finite variance and \(n\ge30\)`,R`independent r.v. with mean 0`],R`Only i.i.d. and the existence of \(E X_1=\mu\).`],
+[5,R`Which is true?`,[R`almost sure convergence implies convergence in probability`,R`convergence in probability implies almost sure convergence`,R`they are equivalent`,R`neither implies the other`],R`The converse fails (the "sliding indicators" example).`],
+[6,R`Which assumption is in the CLT but not in the LLN?`,[R`finite variance \(\sigma^2\)`,R`independence`,R`identical distribution`,R`finite mean \(\mu\)`],R`The CLT normalises by \(\sqrt n\,\sigma\), so \(\sigma^2\) must be finite and positive.`],
+[6,R`\(S_n=X_1+\dots+X_n\), i.i.d., mean \(\mu\), variance \(\sigma^2\). Then \(E S_n,\ \operatorname{Var}S_n=\)`,[R`\(n\mu,\ n\sigma^2\)`,R`\(n\mu,\ n^2\sigma^2\)`,R`\(\mu,\ \sigma^2/n\)`,R`\(n\mu,\ \sqrt n\sigma\)`],R`Hence the standardisation \((S_n-n\mu)/(\sqrt n\sigma)\).`],
+[6,R`The type of convergence in the CLT is:`,[R`in law (in distribution)`,R`almost surely`,R`in probability`,R`uniform for every \(\omega\)`],R`\(F_{Z_n}(t)\to\Phi(t)\) for all \(t\).`],
+[7,R`Unbiased estimator of \(\sigma^2\) when \(\mu\) is unknown:`,[R`\(\frac{1}{n-1}\sum(X_i-\bar X)^2\)`,R`\(\frac{1}{n}\sum(X_i-\bar X)^2\)`,R`\(\frac{1}{n-1}\sum(X_i-\mu)^2\)`,R`\(\frac1n\sum X_i^2\)`],R`\(E\sum(X_i-\bar X)^2=(n-1)\sigma^2\).`],
+[7,R`MLE of \(\lambda\) for a sample from \(\mathcal P(\lambda)\):`,[R`\(\bar X\)`,R`\(1/\bar X\)`,R`\(S^2\)`,R`\(\max X_i\)`],R`\(\log\operatorname{lik}=T\log\lambda-n\lambda\), derivative zero at \(\lambda=T/n\).`],
+[7,R`Which statement is right?`,[R`an estimator is a random variable; an estimate is a number`,R`an estimate is a random variable; an estimator is a number`,R`both are numbers`,R`an estimator must be unbiased`],R`\(f(X_1..X_n)\) is random; \(f(x_1..x_n)\) is its value at data.`],
+[8,R`A 95% CI computed from data is \([2.1,\ 3.4]\). Which is correct?`,[R`the random interval \([a(X),b(X)]\) covers \(\theta\) with probability 0.95 before the data are seen`,R`\(P(\theta\in[2.1,3.4])=0.95\)`,R`95% of the data lie in \([2.1,3.4]\)`,R`\(\bar x\) is in \([2.1,3.4]\) with probability 0.95`],R`\(\theta\) is not random; the probability is about the random interval.`],
+[8,R`For the CI \(\bar X\pm\frac{\sigma}{\sqrt n}z_{1-\alpha/2}\), to halve the length you must:`,[R`multiply \(n\) by 4`,R`multiply \(n\) by 2`,R`halve \(\alpha\)`,R`double \(\gamma\)`],R`Length \(=2\sigma z_{1-\alpha/2}/\sqrt n\).`],
+[8,R`With \(n\) fixed, raising the confidence level \(1-\alpha\) (e.g. from 0.95 to 0.99):`,[R`makes the interval longer`,R`makes the interval shorter`,R`does not change it`,R`makes it centred elsewhere`],R`Smaller \(\alpha\) means a larger quantile \(z_{1-\alpha/2}\), so the half-length \(\frac{\sigma}{\sqrt n}z_{1-\alpha/2}\) grows.`],
+[8,R`Which quantile appears in the \((1-\alpha)\) CI for \(\mu\) with \(\sigma\) known?`,[R`\(z_{1-\alpha/2}\)`,R`\(z_{1-\alpha}\)`,R`\(z_{\alpha}\)`,R`\(t^{(n-1)}_{1-\alpha/2}\)`],R`Two-sided interval, so \(\alpha\) is split between the two tails; the \(t\) quantile is for unknown \(\sigma\).`],
+[9,R`Shrinking the rejection region \(C\) (same \(n\)):`,[R`decreases \(\alpha\) and increases \(\beta\)`,R`decreases both \(\alpha\) and \(\beta\)`,R`increases \(\alpha\) and decreases \(\beta\)`,R`does not change the errors`],R`Reject more rarely: fewer false rejections, more false acceptances.`],
+[9,R`The power of the test equals:`,[R`\(1-\beta=P(\text{reject }H_0\mid H_1)\)`,R`\(1-\alpha\)`,R`\(P(\text{accept }H_0\mid H_0)\)`,R`\(\beta\)`],R`Power function \(\beta(\theta)=P(X\in C\mid\theta)\) on \(\Theta_1\).`],
+[9,R`Trial, \(H_0\) = "the accused is innocent". Type I error:`,[R`an innocent person is convicted`,R`a guilty person is acquitted`,R`a guilty person is convicted`,R`the trial never happens`],R`Type I = rejecting a true \(H_0\).`],
+[9,R`For composite \(H_0:\theta\in\Theta_0\), the size of the test is:`,[R`\(\sup_{\theta\in\Theta_0}P(X\in C\mid\theta)\)`,R`\(\inf_{\theta\in\Theta_0}P(X\in C\mid\theta)\)`,R`\(\sup_{\theta\in\Theta_1}P(X\in C\mid\theta)\)`,R`\(P(X\notin C\mid\theta_0)\)`],R`The worst case over the null.`],
+[10,R`\(p=0.03\). Then at level:`,[R`\(\alpha=0.05\) reject, \(\alpha=0.01\) do not reject`,R`\(\alpha=0.05\) do not reject, \(\alpha=0.01\) reject`,R`reject at both`,R`reject at neither`],R`Reject iff \(p\le\alpha\).`],
+[10,R`The p-value is NOT:`,[R`the probability that \(H_0\) is true`,R`the smallest \(\alpha\) at which \(H_0\) is rejected`,R`computed from the observed data`,R`compared with \(\alpha\) to decide`],R`\(H_0\) is not random in this framework.`],
+[10,R`Right-sided z-test (\(H_1:\mu>\mu_0\)), observed \(z=1.5\). \(p=\)`,[R`\(1-\Phi(1.5)\)`,R`\(\Phi(1.5)\)`,R`\(2(1-\Phi(1.5))\)`,R`\(\Phi(-1.5)/2\)`],R`One tail, to the right.`],
+[11,R`Two-sided z-test at level \(\alpha\) rejects \(H_0\) when:`,[R`\(|z|\ge z_{1-\alpha/2}\)`,R`\(z\ge z_{1-\alpha}\)`,R`\(|z|\ge z_{1-\alpha}\)`,R`\(|z|\le z_{1-\alpha/2}\)`],R`Both tails, \(\alpha/2\) each. \(z\ge z_{1-\alpha}\) is the right-sided test.`],
+[11,R`t-test with \(n=16\) observations: the statistic has distribution:`,[R`\(T_{15}\)`,R`\(T_{16}\)`,R`\(T_{14}\)`,R`\(\mathcal N(0,1)\)`],R`\(n-1\) degrees of freedom.`],
+[11,R`Which test is uniformly most powerful?`,[R`one-sided z-test for \(H_1:\mu>\mu_0\)`,R`two-sided z-test`,R`two-sided t-test`,R`every test of size \(\alpha\)`],R`Its rejection region does not depend on \(\mu_1>\mu_0\). The two-sided test cannot be UMP.`],
+[11,R`The two-sided z-test of \(H_0:\mu=\mu_0\) at level \(\alpha\) rejects iff:`,[R`\(\mu_0\) is outside the \((1-\alpha)\) confidence interval for \(\mu\)`,R`\(\mu_0\) is inside the \((1-\alpha)\) CI`,R`\(\bar x\) is outside the CI`,R`the CI has length more than \(\alpha\)`],R`Duality: the acceptance region is the confidence interval.`],
+[11,R`Under \(H_0\), the z-statistic \(\frac{\sqrt n(\bar X-\mu_0)}{\sigma}\) has distribution:`,[R`\(\mathcal N(0,1)\)`,R`\(\mathcal N(\mu_0,\sigma^2)\)`,R`\(\mathcal N(0,\sigma^2/n)\)`,R`\(T_{n-1}\)`],R`It is standardised.`]
+];
+
+
+const K=[
+['triple','sample space','events','probability'],
+['≥0||>=0||non-neg||nonneg','p(ω)=1||p(omega)=1||norming','disjoint||mutually exclusive','union||∪','sum||∑||σ-additiv||sigma-additiv'],
+['omega||ω','complement||^c','union||∪'],
+['p(a)+p(b)','-p(a∩b)||-p(anb)||-p(ab)||intersection'],
+['increasing||⊆||⊂||subset||nested','union||∪','lim'],
+['p(∅)=0||empty','1-p(a)','≤||<=||monoton'],
+['every||all||any','product||multipl||=p(a'],
+['p(a∩b)||p(anb)||p(ab)||intersection','/p(b)||divid||over p(b)','p(b)>0||positive'],
+['disjoint||mutually exclusive','union||∪','omega||ω||whole'],
+['partition','sum||∑||σ','p(a|b','p(b'],
+['partition','p(a)>0||positive','p(a|b','sum||∑||σ||total'],
+['total probability','product rule||definition||p(a∩b'],
+['p(x≤t)||p(x<=t)'],
+['derivative||f\'||differentiab','density||p.d.f||pdf','integral||∫||int'],
+['≥0||>=0||nonneg||non-neg','=1','integral||∫||int'],
+['√(2π)||sqrt(2pi)||sqrt(2π)||√2π','exp||e^','(x-μ)^2||(x-mu)^2||(x-μ)²','σ^2||sigma^2||σ²'],
+['λe^||lambdae^||λ*e^||λexp||lambda*e^','1/λ||1/lambda','1/λ^2||1/lambda^2||1/λ²'],
+['1/(b-a)','(a+b)/2','(b-a)^2/12||(b-a)²/12'],
+['e^(-λ)||e^-λ||e^{-λ}||exp(-λ)||e^(-lambda)||e^-lambda||exp(-lambda)','x!','λ||lambda'],
+['sum||∑||σ','integral||∫||int','<∞||<infinity||finite||abs||absolute||converg'],
+['e(x^2)||e(x²)||ex^2||ex²','(e(x))^2||(ex)^2||(ex)²||(e(x))²||e(x)^2','(x-ex)^2||(x-e(x))^2||(x-ex)²||(x-e(x))²'],
+['a^2||a²','cov','independent'],
+['e(x)||ex||μ||mu','/n'],
+['i.i.d||iid||independent','mean||μ||mu','ε||eps','→0||->0||tendsto0||goesto0','probability'],
+['i.i.d||iid||independent','almost surely||a.s||probability 1||with probability','μ||mu'],
+['ε||eps','p(|x','→0||->0||tendsto0||goesto0'],
+['i.i.d||iid||independent','σ^2||sigma^2||σ²||variance','-nμ||-nmu','√n||sqrt(n)||sqrtn','φ(t)||phi(t)||n(0,1)'],
+['f_xn||f_{xn}||fxn||cdf||c.d.f','continuity'],
+['function','sample'],
+['estimator','estimate','value||data','θ||theta'],
+['e(θ̂)||e(θ^)||expect||e(thetahat)||e(θhat)||e(t','=θ||=theta'],
+['likelihood||lik','maxim','product||∏||prod'],
+['statistic','θ∈||theta∈||thetain||θin||contains||covers','≥γ||>=γ||≥gamma||>=gamma','does not depend||independent of'],
+['σ/√n||sigma/sqrt(n)||σ/sqrt(n)||sigma/√n||σ/sqrtn||sigma/sqrtn','1-α/2||1-alpha/2'],
+['s/√n||s/sqrt(n)||s/sqrtn','n-1','1-α/2||1-alpha/2'],
+['rejection||critical','h0||h_0||null','h1||h_1||alternative','α||alpha','β||beta','∈c||inc','∉c||notinc||outside'],
+['size||significance','power function||β(θ)||beta(theta)','1-β||1-beta||inf'],
+['smallest||minimal||min','α||alpha','reject','observation||data||x'],
+['p≤α||p<=α||p<=alpha||p≤alpha','reject','p>α||p>alpha||not reject||accept'],
+['μ0||mu0||μ_0||mu_0','√n||sqrt(n)||sqrtn','σ||sigma','1-α/2||1-alpha/2','2(1-φ||2(1-phi||2φ(-||2phi(-'],
+['n-1','s||(x_i-||(xi-','1-α/2||1-alpha/2','2(1-f||2f(-'],
+['1-α||1-alpha','1-φ(z)||1-phi(z)']
+];
+const norm=x=>x.toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,'');
+/* ---------- trainer logic ---------- */
+const $=id=>document.getElementById(id);
+const sel=$('topicSel');
+sel.innerHTML='<option value="-1">All topics</option>'+T.map((t,i)=>`<option value="${i}">${i+1}. ${t}</option>`).join('');
+let mode='flash',topic=-1,known={},queue=[],cur=null,shown=false,qs={n:0,ok:0},qcur=null,answered=false,qdeck=[],qdeckT=null,qpos=0;
+try{known=JSON.parse(localStorage.getItem('adm-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('adm-known',JSON.stringify(known))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SKIP=new Set([15,16,17,18,22]);/* distribution-table cards: the table is given on the test */
+const pool=()=>C.map((c,i)=>i).filter(i=>!SKIP.has(i)&&(topic<0||C[i][0]==topic));
+function build(){queue=shuffle(pool().filter(i=>!known[i]));if(!queue.length)queue=[];}
+function progress(){const p=pool(),k=p.filter(i=>known[i]).length;$('meter').style.width=(p.length?100*k/p.length:0)+'%';
+ $('stat').textContent=mode=='flash'?`Known: ${k} of ${p.length} cards`:`Quiz score: ${qs.ok} / ${qs.n}`;}
+function flash(){
+ const card=$('card');progress();
+ if(!queue.length){card.innerHTML=`<div class="tp">${topic<0?'All topics':T[topic]}</div><div class="q">All cards in this set are marked known.</div><p>Switch topic, take the quiz, or reset to go again.</p><div class="row"><button class="btn pri" id="again">Review this set again</button></div>`;
+  $('again').onclick=()=>{pool().forEach(i=>delete known[i]);save();build();flash()};return}
+ cur=queue[0];shown=false;const c=C[cur];
+ card.innerHTML=`<div class="tp">${c[0]+1}. ${T[c[0]]}</div><div class="q">${c[1]}</div><div class="a" id="ans" hidden>${c[2]}</div><div class="row" id="ctl"><button class="btn pri" id="show">Show answer</button></div>`;
+ M(card);$('show').onclick=reveal;
+}
+function reveal(){shown=true;$('ans').hidden=false;
+ $('ctl').innerHTML=`<button class="btn good" id="k">I knew it</button><button class="btn bad" id="r">Again</button>`;
+ $('k').onclick=()=>{known[cur]=1;save();queue.shift();flash()};
+ $('r').onclick=()=>{queue.shift();queue.splice(Math.min(3,queue.length),0,cur);flash()};$('k').focus();}
+function quiz(){
+ const card=$('card');progress();answered=false;
+ if(!qdeck.length||qdeckT!==topic){qdeck=shuffle(Q.filter(q=>topic<0||q[0]==topic));qdeckT=topic;qpos=0}
+ if(qpos>=qdeck.length){shuffle(qdeck);qpos=0}
+ const q=qdeck[qpos++];qcur=q;
+ const opts=shuffle(q[2].map((o,i)=>({o,r:i===0})));
+ card.innerHTML=`<div class="tp">${q[0]+1}. ${T[q[0]]} · question ${qpos} of ${qdeck.length}</div><div class="q">${q[1]}</div><div>${opts.map((o,i)=>`<button class="opt" data-r="${o.r?1:0}">${o.o}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="row"><button class="btn pri" id="nx">Next question</button></div>`;
+ M(card);
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;qs.n++;const ok=b.dataset.r=='1';if(ok)qs.ok++;
+  card.querySelectorAll('.opt').forEach(x=>{if(x.dataset.r=='1')x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  $('fb').innerHTML=(ok?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--car)">Not quite.</b> ')+q[3];M($('fb'));progress()});
+ $('nx').onclick=quiz;
+}
+
+let wk={},wq=[],wcur=null;
+try{wk=JSON.parse(localStorage.getItem('adm-written')||'{}')}catch(e){}
+const wsave=()=>{try{localStorage.setItem('adm-written',JSON.stringify(wk))}catch(e){}};
+function wbuild(){wq=shuffle(pool().filter(i=>!wk[i]))}
+function wprog(){const p=pool(),k=p.filter(i=>wk[i]).length;$('meter').style.width=(p.length?100*k/p.length:0)+'%';$('stat').textContent=`Written correctly: ${k} of ${p.length}`}
+function write(){
+ const card=$('card');wprog();
+ if(!wq.length){card.innerHTML=`<div class="tp">${topic<0?'All topics':T[topic]}</div><div class="q">You have written every card in this set correctly.</div><div class="row"><button class="btn pri" id="wagain">Write this set again</button></div>`;
+  $('wagain').onclick=()=>{pool().forEach(i=>delete wk[i]);wsave();wbuild();write()};return}
+ wcur=wq[0];const c=C[wcur];
+ card.innerHTML=`<div class="tp">${c[0]+1}. ${T[c[0]]}</div><div class="q">${c[1]}</div><textarea id="wt" placeholder="Write the full definition or theorem here, with all conditions…" spellcheck="false"></textarea><div id="wres"></div><div class="row" id="wctl"><button class="btn pri" id="wchk">Check</button><button class="btn" id="wskip">Skip</button></div>`;
+ M(card);const ta=$('wt');ta.focus();
+ ta.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();wcheck()}};
+ $('wchk').onclick=wcheck;$('wskip').onclick=()=>{wq.push(wq.shift());write()};
+}
+function wcheck(){
+ const txt=$('wt').value,n=norm(txt),c=C[wcur];
+ const ks=(K[wcur]||[]).map(k=>{const alts=k.split('||');return{l:alts[0],ok:alts.some(a=>n.includes(norm(a)))}});
+ const hit=ks.filter(k=>k.ok).length;
+ const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+ $('wres').innerHTML=`<p class="fb"><b>Key parts found: ${hit} of ${ks.length}</b></p><div class="chips">${ks.map(k=>`<span class="chip ${k.ok?'y':'n'}">${k.ok?'✓':'✗'} ${esc(k.l)}</span>`).join('')}</div>
+ <p class="fb" style="margin-bottom:4px"><b>Your answer</b></p><div class="yours">${esc(txt)||'(empty)'}</div>
+ <p class="fb" style="margin-bottom:4px"><b>Reference</b></p><div class="a">${c[2]}</div>`;
+ M($('wres'));$('wt').readOnly=true;
+ $('wctl').innerHTML=`<button class="btn good" id="wk">I got it right</button><button class="btn bad" id="wr">Write again later</button>`;
+ $('wk').onclick=()=>{wk[wcur]=1;wsave();wq.shift();write()};
+ $('wr').onclick=()=>{wq.shift();wq.splice(Math.min(3,wq.length),0,wcur);write()};
+}
+const tabsOn=id=>['mFlash','mWrite','mQuiz'].forEach(b=>$(b).classList.toggle('on',b===id));
+function run(){mode=='flash'?(build(),flash()):mode=='write'?(wbuild(),write()):quiz()}
+$('mFlash').onclick=()=>{mode='flash';tabsOn('mFlash');run()};
+$('mWrite').onclick=()=>{mode='write';tabsOn('mWrite');run()};
+$('mQuiz').onclick=()=>{mode='quiz';tabsOn('mQuiz');run()};
+sel.onchange=()=>{topic=+sel.value;run()};
+$('resetBtn').onclick=()=>{known={};wk={};qs={n:0,ok:0};qdeck=[];save();wsave();run()};
+document.addEventListener('keydown',e=>{if(location.hash!=='#trainer'||mode!=='flash'||e.target.tagName==='SELECT')return;
+ if(e.key===' '&&!shown&&$('show')){e.preventDefault();reveal()}else if(shown&&(e.key==='1'||e.key==='ArrowRight'))$('k')?.click();else if(shown&&(e.key==='2'||e.key==='ArrowLeft'))$('r')?.click();});
+
+/* ---------- tabs via hash ---------- */
+const views=['definitions','video-task','practice','trainer'];
+function route(){let h=location.hash.slice(1);let anchor=null;
+ if(/^d\d+$/.test(h)){anchor=h;h='definitions'}
+ if(!views.includes(h))h='definitions';
+ views.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
+ document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h));
+ if(anchor)$(anchor)?.scrollIntoView();}
+addEventListener('hashchange',route);route();
+run();
+addEventListener('load',()=>{M(document.body)});
+}
+</script>
+</body>
+</html>
