@@ -57,12 +57,12 @@ window.SECTIONS = [
     id: "economics",
     title: "Economics",
     emoji: "📈",
-    description: "Іспит — пн 21.12, 20 балів. Економічний аналіз: Excel-задачі, теорія й тести.",
+    description: "Іспит — пн 21.12, 20 балів. Почни з першого пункту: формат іспиту і що вчити, далі задачі й тренажер.",
     items: [
-      { title: "EA — Excel-задачі і теорія", url: "files/economics/ea-excel-and-theory.pdf", type: "pdf", note: "Формат іспиту (оновлено 17.12), що вчити першим, теорія тижнів 1–13 (PDF, 12 с.)", tag: "оновлено" },
-      { title: "EA: Excel-частина і пробний варіант", url: "files/economics/excel-and-trial-exam.html", type: "doc", note: "Задачі тижнів 8–13 з моделлю й формулами Excel, тренажер визначень і пробний варіант письмової частини з відповідями", tag: "нове" },
-      { title: "EA: теорія ігор по задачах", url: "files/economics/game-theory-problems.html", type: "doc", note: "Усі задачі семінарів тижнів 1–6: рівноваги, торги, аукціони, adverse selection і moral hazard — суть, метод і що написати на іспиті", tag: "нове" },
-      { title: "Економічний аналіз: іспит", url: "files/economics/trainer/index.html", type: "doc", note: "Теорія, задачі, тести, розрахунки в Excel і тренажери" },
+      { title: "Почни тут: формат іспиту і що вчити", url: "files/economics/ea-excel-and-theory.pdf", type: "pdf", note: "Формат від 17.12, пріоритети підготовки й стисла теорія тижнів 1–13 (PDF, 12 с.)", tag: "почни тут" },
+      { title: "EA: задачі з розв'язками", url: "files/economics/problems-with-solutions.html", type: "doc", note: "Усе в одному: семінари тижнів 1–6, задачі тижнів 8–13 з Excel, ще 47 задач, тренажер визначень і пробний варіант", tag: "нове" },
+      { title: "Економічний аналіз: тренажер", url: "files/economics/trainer/index.html", type: "doc", note: "Інтерактив: теорія, тести, рівноваги Неша, змішані стратегії, дерева, симулятор, Excel-сітка і пробний іспит на час" },
+      { title: "EA2026: 50 ідей у прикладах", url: "files/economics/50-ideas-examples.html", type: "doc", note: "Довідник усіх 50 тем: визначення, побутовий приклад з цифрами й реальний випадок. Пошук, схема BATNA, Монте-Карло" },
     ],
   },
 ];

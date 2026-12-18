@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EA: ще 47 задач для тренування</title>
+<meta name="claude:search" content="Збірка з 47 додаткових задач для підготовки до іспиту з економічного аналізу за 13 темами: теорія ігор, торги, аукціони, adverse selection, NPV, лінійне програмування, дерева рішень і симуляції. Відповіді розгортаються під кожною задачею, числа підібрані для розв'язку без калькулятора.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--card:light-dark(#fff,#0f1b3d);--ink:light-dark(#121a2e,#e8ecf6);--mut:light-dark(#5a6380,#9aa5c4);--band:#0b1f4b;--acc:#e0115f;--row:#1d6fd6;--col:#c2410c;--ne:#22a05a;--ln:light-dark(#d5dae6,#24315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff;padding:36px 16px 28px}
+header .in,main{max-width:900px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{max-width:62ch;color:#c9d3ef;margin:12px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#e6ebfa}
+.key b{font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #20366e}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:#1a3170}
+nav a:focus-visible,nav a:hover{background:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header><div class="in">
+<h1>Ще 47 задач для тренування</h1>
+<p>Нові задачі за всіма 13 темами, в додаток до семінарських. Числа підібрані так, щоб рахувалося без калькулятора, як на іспиті. Розв'яжи на папері, потім відкрий відповідь.</p>
+</div></header>
+<nav><div class="scroll"><a href="#t1">1 Ігри</a><a href="#t2">2 Nash</a><a href="#t3">3 Змішані</a><a href="#t4">4 Вхід</a><a href="#t5">5 Торги</a><a href="#t6">6 Co-opetition</a><a href="#t7">7 Аукціони</a><a href="#t8">8 Асиметрія</a><a href="#t9">9 TVM</a><a href="#t10">10 LP</a><a href="#t11">11 Моделі</a><a href="#t12">12 Дерева</a><a href="#t13">13 Симуляції</a></div></nav>
+<style>
+main{padding:8px 16px 60px}
+.wk{font-size:clamp(26px,4.5vw,36px);margin:40px 0 6px;color:var(--ink)}
+.wk+p{color:var(--mut);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px 20px 16px;margin:16px 0}
+.q h3{font-size:21px;margin-bottom:10px}
+.q h3 small{font:600 14px "Red Hat Text",sans-serif;color:var(--acc);display:block;margin-bottom:4px}
+.ess{font-size:17px;margin:0 0 10px}
+.ess b{color:var(--acc)}
+ol.m{margin:6px 0 12px;padding-left:22px}ol.m li{margin:2px 0}
+table.g{border-collapse:collapse;margin:10px 0 12px;font-size:15px}
+.g td,.g th{border:1px solid var(--ln);padding:8px 12px;text-align:center;white-space:nowrap}
+.g th{font-weight:600;background:light-dark(#f2f4fa,#16234a)}
+.g .who{color:var(--mut);font-weight:400;font-size:13px}
+.r{color:var(--row);font-weight:700;text-decoration:underline}
+.c{color:var(--col);font-weight:700;text-decoration:underline}
+:root:not([data-theme=light]) .r{color:light-dark(var(--row),#7fb3ff)}:root:not([data-theme=light]) .c{color:light-dark(var(--col),#ffab7a)}
+:root[data-theme=dark] .r{color:#7fb3ff}:root[data-theme=dark] .c{color:#ffab7a}
+.ne{outline:2.5px solid var(--ne);outline-offset:-3px;background:light-dark(#e6f6ed,#0f3324)}
+.x{opacity:.35;text-decoration:line-through}
+.ex{border-left:4px solid var(--acc);background:light-dark(#fff4f8,#2a1030);border-radius:0 10px 10px 0;padding:12px 14px;margin:12px 0 8px}
+.ex h4{margin:0 0 6px;font:700 15px "Red Hat Display",sans-serif;color:var(--acc)}
+.ex p{margin:4px 0}
+.tex{margin:6px 0;overflow-x:auto}
+.empty{font-size:14px;color:var(--mut);margin:6px 0 0}
+.empty b{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{padding:6px 10px;border-left:3px solid var(--row);margin:4px 0;background:light-dark(#f4f7fd,#13214a);border-radius:0 8px 8px 0}
+</style>
+<style>
+details.qa{border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:10px 0 0;background:light-dark(#f7f9fd,#13214a)}
+details.qa summary{cursor:pointer;font-weight:600;color:var(--acc)}
+details.qa p{margin:6px 0}
+.q h3{font-size:18px}
+</style>
+<main>
+
+<h2 class="wk" id="t1">1. Послідовні й одночасні ігри</h2>
+
+<section class="q"><h3><small>1.1</small>Вхід на ринок і commitment</h3>
+<p>Новачок обирає In або Out. Out → (0, 10). In → монополіст обирає Fight → (−2, 2) або Accommodate → (3, 5). Виграші: (новачок, монополіст).</p>
+<p>(a) Знайдіть SPE. (b) Чи кредитна погроза «буду битися»? (c) Монополіст заздалегідь будує надлишкову потужність, і тепер Fight дає йому 6 замість 2. Що зміниться?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Після In монополіст порівнює 2 і 5 → Accommodate. Новачок: In дає 3 &gt; 0 → In. SPE: (In; Accommodate), виграші (3, 5).</p>
+<p>(b) Ні: Fight дає монополісту 2 &lt; 5, виконувати погрозу йому невигідно.</p>
+<p>(c) Тепер Fight = 6 &gt; 5 → погроза стає кредитною. Новачок передбачає Fight (−2) і обирає Out (0). Монополіст отримує 10. Це цінність commitment: обмежив себе — і виграв.</p></details></section>
+
+<section class="q"><h3><small>1.2</small>IEDS у грі 3×3</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>L</th><th>C</th><th>R</th></tr>
+<tr><th>U</th><td>4, 1</td><td>2, 3</td><td>3, 0</td></tr>
+<tr><th>M</th><td>3, 2</td><td>1, 1</td><td>5, 1</td></tr>
+<tr><th>D</th><td>1, 4</td><td>0, 2</td><td>2, 3</td></tr></table></div>
+<p>(a) Знайдіть строго доміновані стратегії. (b) Застосуйте IEDS. (c) Яка NE?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) D строго домінована U (4 &gt; 1, 2 &gt; 0, 3 &gt; 2). R строго домінована L для P2 (1 &gt; 0, 2 &gt; 1, 4 &gt; 3).</p>
+<p>(b) Без D і R: U домінує M (4 &gt; 3, 2 &gt; 1). Проти U гравець 2 обирає C (3 &gt; 1).</p>
+<p>(c) NE = (U, C) = (2, 3).</p></details></section>
+
+<section class="q"><h3><small>1.3</small>17 сірників</h3>
+<p>На столі 17 сірників. По черзі беруть 1 або 2. Хто бере останній — виграє. Ви ходите першою. Яка стратегія?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Лишай супернику число, кратне 3. Перший хід: взяти 2, лишити 15. Далі суперник бере k, ти — 3 − k. Backward induction: 3 — програшна позиція для того, хто ходить.</p></details></section>
+
+<section class="q"><h3><small>1.4</small>Weakly dominated</h3>
+<p>Поясніть, чому порядок викреслювання важливий для weakly dominated стратегій, але не для strictly dominated.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Strictly dominated стратегію ніколи не зіграє раціональний гравець, тож її викреслення не прибирає жодної рівноваги — порядок не важить. Weakly dominated стратегія може бути найкращою відповіддю в якомусь стовпці (рівна виплата), тому її викреслення може прибрати NE, і результат залежить від порядку.</p></details></section>
+
+<h2 class="wk" id="t2">2. Nash, дилема в'язня, ігри з кількома рівновагами</h2>
+
+<section class="q"><h3><small>2.1</small>Упізнай гру</h3>
+<p>Для кожної матриці (виграші рядка, стовпця) назвіть тип гри і всі чисті NE.</p>
+<div class="scroll"><table class="g"><tr><th>Гра</th><th>(A,A)</th><th>(A,B)</th><th>(B,A)</th><th>(B,B)</th></tr>
+<tr><th>I</th><td>5, 5</td><td>0, 4</td><td>4, 0</td><td>3, 3</td></tr>
+<tr><th>II</th><td>3, 3</td><td>0, 5</td><td>5, 0</td><td>1, 1</td></tr>
+<tr><th>III</th><td>3, 1</td><td>0, 0</td><td>0, 0</td><td>1, 3</td></tr>
+<tr><th>IV</th><td>−5, −5</td><td>4, 0</td><td>0, 4</td><td>1, 1</td></tr></table></div>
+<details class="qa"><summary>Відповідь</summary>
+<p><b>I — assurance (stag hunt):</b> NE (A,A) і (B,B); (A,A) краща для обох, (B,B) безпечніша.</p>
+<p><b>II — prisoner's dilemma:</b> B домінантна для обох (5 &gt; 3, 1 &gt; 0); NE (B,B) = (1,1), хоча (3,3) краще.</p>
+<p><b>III — battle of the sexes:</b> NE (A,A) і (B,B); перша краща рядку, друга — стовпцю.</p>
+<p><b>IV — chicken</b> (A = «їхати прямо»): NE (A,B) і (B,A) — один поступається.</p></details></section>
+
+<section class="q"><h3><small>2.2</small>Grim trigger з імовірністю продовження</h3>
+<p>Повторювана PD: співпраця дає по 6, зрада проти співпраці — 10, взаємна зрада — по 2. Гра продовжується з імовірністю p. За яких p співпраця тримається на grim trigger?</p>
+<details class="qa"><summary>Відповідь</summary>
+<div class="tex">\[\frac{6}{1-p}\ge 10+\frac{2p}{1-p}\;\Rightarrow\;6\ge10(1-p)+2p\;\Rightarrow\;p\ge0.5\]</div>
+<p>Співпраця тримається, якщо шанс, що гра триватиме, щонайменше 50%.</p></details></section>
+
+<section class="q"><h3><small>2.3</small>Battle of the sexes: змішана рівновага</h3>
+<p>Він \ Вона: (Футбол, Футбол) = (3, 1), (Балет, Балет) = (1, 3), різні місця = (0, 0). (a) Знайдіть змішану NE. (b) Яка ймовірність, що вони зустрінуться? (c) Що порадите парі?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) p — він іде на футбол; вона байдужа: 1·p = 3(1 − p) → p = 3/4. Симетрично вона йде на балет з імовірністю 3/4.</p>
+<p>(b) Зустрінуться: обидва на футболі (3/4 · 1/4) + обидва на балеті (1/4 · 3/4) = 6/16 = <b>3/8</b>.</p>
+<p>(c) Змішана рівновага погана для обох. Краще домовитись, чергуватися або хай хтось перший купить квитки (commitment).</p></details></section>
+
+<section class="q"><h3><small>2.4</small>Price matching</h3>
+<p>Два магазини обіцяють «знайдете дешевше — повернемо різницю». Поясніть, чому це вигідно магазинам, а не покупцям.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Знижка конкурента автоматично повторюється в тебе, тож зниження ціни не дає йому покупців. Стимул знижувати ціну зникає, обидва грають Match, і ціни лишаються високими. Гарантія виходить з prisoner's dilemma цінової війни.</p></details></section>
+
+<h2 class="wk" id="t3">3. Змішані стратегії, ціни</h2>
+
+<section class="q"><h3><small>3.1</small>Змішана NE 2×2</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>L</th><th>R</th></tr>
+<tr><th>T</th><td>3, 1</td><td>0, 3</td></tr><tr><th>B</th><td>1, 2</td><td>2, 0</td></tr></table></div>
+<p>(a) Чи є чиста NE? (b) Знайдіть змішану. (c) Очікувані виграші.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Ні: P1 проти L хоче T, проти R — B; P2 проти T хоче R, проти B — L. Кругова погоня.</p>
+<p>(b) p (T) з байдужості P2: 1·p + 2(1−p) = 3p → p = 1/2. q (L) з байдужості P1: 3q = q + 2(1−q) → q = 1/2.</p>
+<p>(c) P1: 3 · 1/2 = 1.5; P2: 3 · 1/2 = 1.5.</p></details></section>
+
+<section class="q"><h3><small>3.2</small>Що зміниться?</h3>
+<p>У задачі 3.1 виграш P1 у клітинці (T, L) зріс з 3 до 5. Як зміняться p і q?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>p (ймовірність P1) береться з виграшів P2 — вони не змінились, тож <b>p = 1/2</b> лишається. Змінюється q (з байдужості P1): 5q = q + 2(1 − q) → q = 1/3. P2 рідше грає L, бо там P1 тепер «сильніший».</p></details></section>
+
+<section class="q"><h3><small>3.3</small>Ціни двох кав'ярень</h3>
+<p>Попит першої: Q = 30 − 2P₁ + P₂, витрати 6 на чашку. Друга симетрична. (a) Best-response function. (b) Рівноважна ціна і прибуток. (c) Чи вигідніше обом поставити по 16?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Прибуток (P₁ − 6)(30 − 2P₁ + P₂). Похідна: 30 − 4P₁ + P₂ + 12 = 0 → P₁ = 10.5 + 0.25P₂.</p>
+<p>(b) Симетрія: P = 10.5 + 0.25P → P = 14. Q = 30 − 28 + 14 = 16, прибуток 8 · 16 = 128.</p>
+<p>(c) При 16: Q = 30 − 32 + 16 = 14, прибуток 10 · 14 = 140 &gt; 128 — обом краще, але це не рівновага: кожному вигідно трохи збити ціну (PD).</p></details></section>
+
+<h2 class="wk" id="t4">4. Стратегічні ходи, вхід на ринок</h2>
+
+<section class="q"><h3><small>4.1</small>Judo strategy</h3>
+<p>Incumbent продає 100 одиниць по 10. Новачок заходить з ціною 8 і обмеженою потужністю x<sub>E</sub>. Щоб відповісти, incumbent мусить знизити ціну до 8 для всього ринку. За яких x<sub>E</sub> атакувати новачка невигідно?</p>
+<details class="qa"><summary>Відповідь</summary>
+<div class="tex">\[10\cdot x_E < (10-8)\cdot100=200\;\Rightarrow\;x_E<20\]</div>
+<p>Якщо новачок бере менше 20 одиниць, incumbent втрачає від нього менше, ніж втратив би від зниження ціни на весь ринок, — і не атакує.</p></details></section>
+
+<section class="q"><h3><small>4.2</small>Класифікуй хід</h3>
+<p>(a) «Якщо підеш до конкурента, ми знизимо ціни, навіть собі на збиток». (b) «Якщо підпишеш контракт на рік, дамо знижку 10%». (c) Компанія публічно будує завод на 2 млн одиниць. (d) «Якщо ти знизиш ціну, ми теж знизимо» — і знижувати справді вигідно.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Threat (deterrence). (b) Promise (compellence: щоб зробив). (c) Commitment — безумовний хід. (d) Warning: це просто інформація, бо зробити так і так вигідно.</p></details></section>
+
+<section class="q"><h3><small>4.3</small>Bertrand і диференціація</h3>
+<p>Дві заправки поруч продають однаковий бензин. (a) Що станеться з ціною? (b) Назвіть два способи вийти з цієї ситуації і тип диференціації кожного.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Bertrand paradox: збивають ціну одна одній до рівня витрат, прибуток ≈ 0.</p>
+<p>(b) Переїхати на інший край міста або відкрити кафе при заправці — <b>horizontal</b> (різні клієнти віддають перевагу різному). Преміум-пальне чи швидший сервіс — <b>vertical</b> (за однакової ціни всі оберуть кращий).</p></details></section>
+
+<h2 class="wk" id="t5">5. Переговори</h2>
+
+<section class="q"><h3><small>5.1</small>Пиріг і BATNA</h3>
+<p>Фірми A і B думають про спільний проєкт. Окремо A заробить 10, B — 30. Разом — 80. Як поділять прибуток за принципом «BATNA + половина пирога»?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Pie = 80 − (10 + 30) = 40. A: 10 + 20 = <b>30</b>; B: 30 + 20 = <b>50</b>.</p></details></section>
+
+<section class="q"><h3><small>5.2</small>Пиріг, що тане</h3>
+<p>A і B ділять пиріг: у 1-му раунді 120, у 2-му 90, у 3-му 60. Пропонують A, B, A (останнє слово в A). Дисконту немає. Розв'яжіть.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Раунд 3: A бере 60. Раунд 2: B дає A 60, собі 30. Раунд 1: A дає B 30, собі <b>90</b>. Угода одразу.</p></details></section>
+
+<section class="q"><h3><small>5.3</small>Nash bargaining з бонусом</h3>
+<p>Двоє ділять 1. Перший отримує ще 0.2 бонусу, якщо угода буде. Знайдіть поділ.</p>
+<details class="qa"><summary>Відповідь</summary>
+<div class="tex">\[\max_z (z+0.2)(1-z)\;\Rightarrow\;(1-z)-(z+0.2)=0\;\Rightarrow\;z=0.4\]</div>
+<p>Перший бере 0.4 (з бонусом 0.6), другий 0.6. Бонус зробив першого поступливішим.</p></details></section>
+
+<section class="q"><h3><small>5.4</small>Спільна дорога</h3>
+<p>Окремо село A побудувало б дорогу за 60, село B — за 100. Спільна дорога коштує 120. Хто скільки платить при рівному поділі економії?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Економія 160 − 120 = 40, по 20. A платить 60 − 20 = <b>40</b>, B — 100 − 20 = <b>80</b>.</p></details></section>
+
+<h2 class="wk" id="t6">6. Co-opetition, Value Net, PARTS</h2>
+
+<section class="q"><h3><small>6.1</small>Value Net кав'ярні</h3>
+<p>Розставте ролі для кав'ярні біля університету: молочна ферма, Starbucks через дорогу, пекарня поруч, студенти, коворкінг на поверсі вище.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Supplier — ферма. Competitor — Starbucks. Customers — студенти. Complementors — пекарня (з круасаном кава цінніша) і коворкінг (люди працюють довго й п'ють каву). Пекарня може бути і конкурентом, якщо теж продає каву.</p></details></section>
+
+<section class="q"><h3><small>6.2</small>Added value</h3>
+<p>Продавець має один товар (собівартість 20). Покупець 1 цінує його в 100, покупець 2 — у 80. Знайдіть added value кожного і що з цього випливає.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Цінність гри: 100 − 20 = 80. Без покупця 1: 80 − 20 = 60 → його added value 20. Без покупця 2: 80 → added value 0. Без продавця: 0 → added value 80.</p>
+<p>Висновок: покупець 2 не отримає нічого, покупець 1 — не більше 20 (ціна ≥ 80), продавець — щонайменше 60.</p></details></section>
+
+<section class="q"><h3><small>6.3</small>MFC</h3>
+<p>Постачальник обіцяє клієнту most-favored-customer clause. Чому це може зашкодити іншим клієнтам?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Будь-яка знижка одному тепер коштує знижки всім клієнтам з MFC. Продавцю стає дорого поступатися, тож він торгується жорсткіше — і решта отримує вищі ціни.</p></details></section>
+
+<h2 class="wk" id="t7">7. Аукціони</h2>
+
+<section class="q"><h3><small>7.1</small>Ціна в різних форматах</h3>
+<p>Учасники цінують лот у 12, 9, 7, 3. Хто виграє і скільки заплатить в English, Vickrey і first-price аукціоні?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Скрізь виграє учасник з 12. English ≈ 9 (трохи більше), Vickrey рівно 9. First-price: ставить нижче 12 (shading), за revenue equivalence очікувано теж близько 9.</p></details></section>
+
+<section class="q"><h3><small>7.2</small>Переставив у Vickrey</h3>
+<p>Ваша цінність 50, а ви поставили 70. Коли це шкодить? Наведіть приклад з числами.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Лише коли найвища чужа ставка між 50 і 70. Наприклад, 60: виграєте і платите 60 за річ, що коштує 50 → −10. Зі ставкою 50 програли б і мали 0.</p></details></section>
+
+<section class="q"><h3><small>7.3</small>Аукціон чи фіксована ціна</h3>
+<p>Покупці цінують товар у 10 або 6 (по 50%), MC = 4. Порівняйте найкращу фіксовану ціну з аукціоном на 2 і на 3 учасники.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Фіксована: 10 → 0.5 · 6 = 3; 6 → 1 · 2 = 2. Найкраще 3.</p>
+<p>2 учасники: ціна 10 лише якщо обидва по 10 (0.25): E = 0.75 · 6 + 0.25 · 10 = 7 → прибуток 3 (як фіксована).</p>
+<p>3 учасники: ціна 10, якщо хоча б двоє по 10 (4 з 8 випадків): E = 8 → прибуток <b>4</b>. Більше учасників — аукціон вигідніший.</p></details></section>
+
+<section class="q"><h3><small>7.4</small>Змова</h3>
+<p>Цінності 10, 8, 6, 5. Двоє найсильніших змовились. Яка ціна і скільки заробляє картель? Як продавцю захиститись?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Без змови ≈ 8, зі змовою ≈ 6; картель заробляє 2. Захист: закриті ставки, рідші й більші аукціони, не розкривати учасників і ставки, мінімальна ціна (reserve).</p></details></section>
+
+<h2 class="wk" id="t8">8. Adverse selection, moral hazard</h2>
+
+<section class="q"><h3><small>8.1</small>Лимони</h3>
+<p>Ноутбуки б/у коштують від 1000 до 5000 (рівномірно), продавець знає якість. Покупець платить середнє. Що станеться?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Середнє 3000 → дорожчі за 3000 ідуть з ринку → середнє 2000 → ідуть дорожчі за 2000 → … → лишаються лише найгірші по 1000. Рішення: гарантія (signaling), сервісна перевірка (screening).</p></details></section>
+
+<section class="q"><h3><small>8.2</small>Страхування телефону</h3>
+<p>Збиток 200. Половина клієнтів має ризик 0.1, половина — 0.3. Кожен готовий доплатити 10 понад свій очікуваний збиток. (a) Що буде за ціни 40? (b) Мінімальна ціна без збитку для страховика?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Очікувані збитки 20 і 60, середній 40. (a) За 40 обережні не купують (готові до 30), купують лише ризикові → страховик платить 60 при 40 доходу → −20 на кожному. (b) ≥ 60 (купують лише ризикові, готові до 70).</p></details></section>
+
+<section class="q"><h3><small>8.3</small>Комісія як скринінг</h3>
+<p>Ліниві продавці роблять 40 продажів, працьовиті — 80. Обом треба щонайменше 600. Яка комісія за продаж приваблює лише працьовитих?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Працьовиті: 80c ≥ 600 → c ≥ 7.5. Ліниві не прийдуть: 40c &lt; 600 → c &lt; 15. Отже 7.5 ≤ c &lt; 15.</p></details></section>
+
+<section class="q"><h3><small>8.4</small>Adverse selection чи moral hazard?</h3>
+<p>(a) Після оренди авто з повною страховкою клієнт гальмує різкіше. (b) На безкоштовну спортзальну страховку записуються переважно травмовані. (c) Менеджер з фіксованою зарплатою не старається. (d) На кредит під високий відсоток приходять ризиковані позичальники.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Moral hazard (дія після угоди). (b) Adverse selection (тип до угоди). (c) Moral hazard (principal–agent). (d) Adverse selection.</p></details></section>
+
+<h2 class="wk" id="t9">9. Моделі, NPV, IRR</h2>
+
+<section class="q"><h3><small>9.1</small>FV з капіталізацією</h3>
+<p>1000 під 10% річних. Скільки буде через рік при піврічній капіталізації? А через 2 роки при річній?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Піврічна: 1000 · 1.05² = <b>1102.5</b>. Річна, 2 роки: 1000 · 1.1² = <b>1210</b>.</p></details></section>
+
+<section class="q"><h3><small>9.2</small>NPV і IRR</h3>
+<p>Проєкт: −100 зараз, +55 через рік, +60.5 через два. r = 10%. Знайдіть NPV і IRR.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>NPV = −100 + 55/1.1 + 60.5/1.21 = −100 + 50 + 50 = <b>0</b>. Отже IRR = <b>10%</b>: проєкт рівно на межі.</p></details></section>
+
+<section class="q"><h3><small>9.3</small>Ануїтет</h3>
+<p>Вносите 100 щороку 2 роки під 10%. Скільки буде в кінці 2-го року, якщо платите (a) в кінці року, (b) на початку? Яким буде type в Excel?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) 100 · 1.1 + 100 = <b>210</b>, type = 0. (b) 210 · 1.1 = <b>231</b>, type = 1 (annuity due).</p></details></section>
+
+<section class="q"><h3><small>9.4</small>Breakeven і sunk cost</h3>
+<p>FC = 12 000, ціна 50, змінні витрати 30. (a) Точка беззбитковості? (b) Ви вже витратили 5000 на дослідження ринку. Чи змінює це рішення запускати продукт?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Q* = 12 000 / (50 − 30) = <b>600</b>. (b) Ні: 5000 — sunk cost, їх не повернеш за жодного рішення. Порівнюй лише майбутні доходи й витрати.</p></details></section>
+
+<h2 class="wk" id="t10">10. Оптимізація, Solver</h2>
+
+<section class="q"><h3><small>10.1</small>Графічне LP</h3>
+<p>max 5x + 4y за умов x + y ≤ 6, 2x + y ≤ 10, y ≤ 5, x, y ≥ 0. (a) Вершини. (b) Оптимум. (c) Binding обмеження.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) (0,0), (5,0), (4,2), (1,5), (0,5). (b) Значення: 0, 25, <b>28</b>, 25, 20 → оптимум (4, 2), z = 28. (c) x + y ≤ 6 і 2x + y ≤ 10 — binding; y ≤ 5 — ні (y = 2, slack 3, shadow price 0).</p></details></section>
+
+<section class="q"><h3><small>10.2</small>Запиши модель</h3>
+<p>Пекарня пече хліб (прибуток 2, борошна 0.5 кг, 10 хв роботи) і торти (прибуток 10, борошна 1 кг, 60 хв). На день є 100 кг борошна і 40 годин роботи; тортів продадуть не більше 30. Запишіть LP-модель.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Змінні: x — хліб, y — торти. Ціль: max 2x + 10y. Обмеження: 0.5x + y ≤ 100 (борошно); 10x + 60y ≤ 2400 (хвилини); y ≤ 30; x, y ≥ 0.</p></details></section>
+
+<section class="q"><h3><small>10.3</small>Прочитай sensitivity report</h3>
+<p>Обмеження «години праці ≤ 400»: shadow price 3, allowable increase 50. Обмеження «метал ≤ 600»: final value 520, shadow price 0. Що це означає?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Праця binding: кожна додаткова година додає 3 прибутку, тож за неї варто платити до 3 — але лише до +50 годин, далі план перебудовується. Метал non-binding (лишилось 80), shadow price 0: додатковий метал нічого не дає.</p></details></section>
+
+<section class="q"><h3><small>10.4</small>Чому Solver видає помилку?</h3>
+<p>У моделі ціль = IF(x &gt; 100, 5x, 4x), де x — changing cell. Solver з Simplex LP каже, що модель нелінійна. Чому і що робити?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>IF від змінної порушує proportionality/additivity — модель нелінійна. Варіанти: розбити x на дві змінні (до 100 і понад 100) з окремими коефіцієнтами, або обрати метод GRG Nonlinear / Evolutionary.</p></details></section>
+
+<h2 class="wk" id="t11">11. Типові LP-моделі</h2>
+
+<section class="q"><h3><small>11.1</small>Хто працює в п'ятницю?</h3>
+<p>Кожен працює 5 днів поспіль. xᵈ — скільки людей починає в день d. Запишіть, скільки людей працює в п'ятницю, і обмеження, якщо в п'ятницю треба 14.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>У п'ятницю працюють ті, хто почав у Пн, Вт, Ср, Чт, Пт: x<sub>Пн</sub> + x<sub>Вт</sub> + x<sub>Ср</sub> + x<sub>Чт</sub> + x<sub>Пт</sub> ≥ 14.</p></details></section>
+
+<section class="q"><h3><small>11.2</small>Маленька транспортна задача</h3>
+<p>Завод A (потужність 50), B (40). Попит: X = 30, Y = 50. Вартість: A→X 4, A→Y 6, B→X 5, B→Y 3. (a) Запишіть модель. (b) Знайдіть оптимум.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) min 4x<sub>AX</sub> + 6x<sub>AY</sub> + 5x<sub>BX</sub> + 3x<sub>BY</sub>; x<sub>AX</sub> + x<sub>AY</sub> ≤ 50; x<sub>BX</sub> + x<sub>BY</sub> ≤ 40; x<sub>AX</sub> + x<sub>BX</sub> ≥ 30; x<sub>AY</sub> + x<sub>BY</sub> ≥ 50.</p>
+<p>(b) B дешево везе в Y → B→Y 40. A→X 30, A→Y 10. Вартість 120 + 60 + 120 = <b>300</b>.</p></details></section>
+
+<section class="q"><h3><small>11.3</small>Критичний шлях</h3>
+<p>A (3 дні) — старт. B (4) і C (2) — після A. D (5) — після B і C. (a) Тривалість проєкту. (b) Критичні дії. (c) Скільки запасу в C? (d) Що скорочувати, щоб закінчити на день раніше?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Шляхи A-B-D = 12, A-C-D = 10 → <b>12 днів</b>. (b) A, B, D. (c) Slack C = 2 дні. (d) Найдешевшу з A, B, D; скорочення C нічого не дасть.</p></details></section>
+
+<h2 class="wk" id="t12">12. Дерева рішень, EVPI</h2>
+
+<section class="q"><h3><small>12.1</small>Три критерії</h3>
+<div class="scroll"><table class="g"><tr><th>Рішення</th><th>Попит низький (0.3)</th><th>Середній (0.5)</th><th>Високий (0.2)</th></tr>
+<tr><th>Малий завод</th><td>20</td><td>20</td><td>20</td></tr>
+<tr><th>Середній</th><td>0</td><td>40</td><td>40</td></tr>
+<tr><th>Великий</th><td>−40</td><td>30</td><td>100</td></tr></table></div>
+<p>Що оберуть maximin, maximax і EMV?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Maximin: мінімуми 20, 0, −40 → малий. Maximax: максимуми 20, 40, 100 → великий. EMV: 20; 0 + 20 + 8 = 28; −12 + 15 + 20 = 23 → <b>середній (28)</b>.</p></details></section>
+
+<section class="q"><h3><small>12.2</small>EVPI</h3>
+<p>Для задачі 12.1 знайдіть EVPI.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>З досконалою інформацією обираємо найкраще в кожному стовпці: низький → 20, середній → 40, високий → 100. EMV = 0.3 · 20 + 0.5 · 40 + 0.2 · 100 = 6 + 20 + 20 = 46. EVPI = 46 − 28 = <b>18</b>: більше за будь-яке дослідження ринку не платити.</p></details></section>
+
+<section class="q"><h3><small>12.3</small>Bayes</h3>
+<p>Апріорі продукт успішний з імовірністю 0.5. Тест показує «+» у 80% успішних і в 20% неуспішних. Яка ймовірність успіху, якщо тест «+»?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>P(+) = 0.8 · 0.5 + 0.2 · 0.5 = 0.5. P(успіх | +) = 0.4 / 0.5 = <b>0.8</b>.</p></details></section>
+
+<h2 class="wk" id="t13">13. Симуляції Monte Carlo</h2>
+
+<section class="q"><h3><small>13.1</small>Newsvendor</h3>
+<p>Купуєте ялинки по 4, продаєте по 10, непродані здаєте по 1. Попит рівномірний від 100 до 400. Скільки замовити?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Cu = 10 − 4 = 6 (втрачений продаж), Co = 4 − 1 = 3 (зайва ялинка). P(D ≤ Q) = 6 / 9 = 2/3. Q = 100 + 2/3 · 300 = <b>300</b>. Замовляємо більше за середнє (250), бо недостача коштує дорожче за надлишок.</p></details></section>
+
+<section class="q"><h3><small>13.2</small>Формули в Excel</h3>
+<p>Напишіть формулу для: (a) попиту 100, 200 або 300 з імовірностями 0.2, 0.5, 0.3; (b) нормального попиту з середнім 200 і sd 40; (c) рівномірного від 50 до 80.</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) Кумулятивна таблиця (0 → 100, 0.2 → 200, 0.7 → 300) і =VLOOKUP(RAND(), таблиця, 2). (b) =NORM.INV(RAND(), 200, 40). (c) =50 + 30*RAND().</p></details></section>
+
+<section class="q"><h3><small>13.3</small>Скільки ітерацій</h3>
+<p>Симуляція прибутку: sd = 50. (a) Похибка середнього при 100 і 10 000 ітерацій? (b) 95% довірчий інтервал при 100 ітераціях і середньому 300? (c) Чи зменшиться ризик збитку, якщо збільшити кількість ітерацій?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>(a) 50/√100 = 5; 50/√10 000 = 0.5. (b) 300 ± 1.96 · 5 ≈ 300 ± 9.8. (c) Ні: точніше оцінюємо середнє, але сам розкид результатів і ризик не змінюються.</p></details></section>
+
+<section class="q"><h3><small>13.4</small>Flaw of averages</h3>
+<p>Середній попит 200. Ви замовили 200 і, підставивши 200, отримали прибуток 500. Чому справжній очікуваний прибуток менший?</p>
+<details class="qa"><summary>Відповідь</summary>
+<p>Прибуток не лінійний у попиті: коли попит менший — втрачаєте на залишках, коли більший — не можете продати понад 200. Втрати з одного боку не компенсуються виграшем з іншого, тож E[прибуток] &lt; прибуток при середньому попиті.</p></details></section>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body></html>

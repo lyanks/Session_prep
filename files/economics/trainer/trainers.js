@@ -144,7 +144,7 @@ function T_excel(box,arg){let i=+arg||0,H;S.xl=S.xl||{};
 
 /* ---------- mock exam ---------- */
 function T_exam(box){let tm;
- box.innerHTML=`<p>15 тестових запитань з усіх тем, одна модель на розкладання і три відкриті задачі: по одній з теорії ігор, інформації та моделювання. Орієнтовно 80 хвилин. Структуру справжнього іспиту ще не оголосили, тож шкала на 20 балів умовна: 8 + 3 + 9.</p>${S.ex?`<p class="mut">Попередній результат: ${num(S.ex,1)} з 20</p>`:''}<button type="button" class="pri">Почати</button>`;
+ box.innerHTML=`<p>15 тестових запитань з усіх тем, одна модель на розкладання і три відкриті задачі: по одній з теорії ігор, інформації та моделювання. Орієнтовно 80 хвилин. Справжній іспит: письмова частина (задачі й визначення, як на мідтермі), з імовірністю 50% ще Excel-задача. Шкала на 20 балів тут умовна: 8 + 3 + 9.</p>${S.ex?`<p class="mut">Попередній результат: ${num(S.ex,1)} з 20</p>`:''}<button type="button" class="pri">Почати</button>`;
  $('button',box).onclick=()=>{const qs=shuf([...TOP.map(t=>pick(QZ.filter(q=>q[0]===t.id)))]);while(qs.length<15){const q=pick(QZ);if(!qs.includes(q))qs.push(q)}const A=Array(15).fill(null);
   box.innerHTML=`<p class="clock" id="xt">0:00</p><h3>Частина 1. Тести, 8 балів</h3><div id="ex1"></div><h3>Частина 2. Розклади модель, 3 бали</h3><div id="ex2"></div><h3>Частина 3. Задачі, 9 балів</h3><p>Розв’яжи на папері, потім відкрий розв’язок і чесно оціни себе.</p><div id="ex3"></div><button type="button" class="pri" id="fin">Завершити</button><div class="out" id="res"></div>`;
   const t0=Date.now(),clk=$('#xt',box);tm=setInterval(()=>{if(!clk.isConnected)return clearInterval(tm);const s=Math.floor((Date.now()-t0)/1000);clk.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000);
