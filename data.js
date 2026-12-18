@@ -59,8 +59,9 @@ window.SECTIONS = [
     emoji: "📈",
     description: "Іспит — пн 21.12, 20 балів. Економічний аналіз: Excel-задачі, теорія й тести.",
     items: [
-      { title: "EA — Excel-задачі і теорія", url: "files/economics/ea-excel-and-theory.pdf", type: "pdf", note: "Новий формат іспиту (17.12), теорія тижнів 1–13, Excel-задачі з відповідями й розв'язки з теорії ігор (PDF, 16 с.)", tag: "оновлено" },
-      { title: "EA: теорія ігор по задачах", url: "files/economics/game-theory-problems.html", type: "doc", note: "Усі задачі семінарів тижнів 1–5: суть, метод, таблиці з NE і що написати на іспиті", tag: "нове" },
+      { title: "EA — Excel-задачі і теорія", url: "files/economics/ea-excel-and-theory.pdf", type: "pdf", note: "Формат іспиту (оновлено 17.12), що вчити першим, теорія тижнів 1–13 (PDF, 12 с.)", tag: "оновлено" },
+      { title: "EA: Excel-частина і пробний варіант", url: "files/economics/excel-and-trial-exam.html", type: "doc", note: "Задачі тижнів 8–13 з моделлю й формулами Excel, тренажер визначень і пробний варіант письмової частини з відповідями", tag: "нове" },
+      { title: "EA: теорія ігор по задачах", url: "files/economics/game-theory-problems.html", type: "doc", note: "Усі задачі семінарів тижнів 1–6: рівноваги, торги, аукціони, adverse selection і moral hazard — суть, метод і що написати на іспиті", tag: "нове" },
       { title: "Економічний аналіз: іспит", url: "files/economics/trainer/index.html", type: "doc", note: "Теорія, задачі, тести, розрахунки в Excel і тренажери" },
     ],
   },

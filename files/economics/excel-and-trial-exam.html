@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EA: Excel-частина і пробний варіант</title>
+<meta name="claude:search" content="Підготовка до іспиту з економічного аналізу: задачі тижнів 8–13 (TVM, NPV, лінійне програмування і Solver, дерева рішень, симуляції) з моделлю, формулами Excel і відповідями. Також тренажер визначень і пробний варіант письмової частини з відповідями, що розгортаються.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--card:light-dark(#fff,#0f1b3d);--ink:light-dark(#121a2e,#e8ecf6);--mut:light-dark(#5a6380,#9aa5c4);--band:#0b1f4b;--acc:#e0115f;--row:#1d6fd6;--col:#c2410c;--ne:#22a05a;--ln:light-dark(#d5dae6,#24315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff;padding:36px 16px 28px}
+header .in,main{max-width:900px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{max-width:62ch;color:#c9d3ef;margin:12px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#e6ebfa}
+.key b{font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #20366e}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:#1a3170}
+nav a:focus-visible,nav a:hover{background:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<style>
+header{background:var(--band);color:#fff;padding:36px 16px 28px}
+header .in,main{max-width:900px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{max-width:62ch;color:#c9d3ef;margin:12px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#e6ebfa}
+.key b{font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #20366e}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:#1a3170}
+nav a:focus-visible,nav a:hover{background:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+</style><header><div class="in">
+<h1>Excel-частина і пробний варіант</h1>
+<p>Тижні 8–13 по задачах: суть, модель, що вписати в Excel/Solver, відповідь і що написати на папері. Унизу — тренажер визначень і пробний варіант письмової частини в форматі мідтерму (6 задач, 80 хв, без калькулятора).</p>
+</div></header>
+<nav><div class="scroll"><a href="#tvm">Тиждень 8: TVM</a><a href="#lp">LP і Solver</a><a href="#cons">Консультації</a><a href="#tree">Дерева і симуляції</a><a href="#def">Тренажер визначень</a><a href="#trial">Пробний варіант</a></div></nav>
+<style>
+main{padding:8px 16px 60px}
+.wk{font-size:clamp(26px,4.5vw,36px);margin:40px 0 6px;color:var(--ink)}
+.wk+p{color:var(--mut);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px 20px 16px;margin:16px 0}
+.q h3{font-size:21px;margin-bottom:10px}
+.q h3 small{font:600 14px "Red Hat Text",sans-serif;color:var(--acc);display:block;margin-bottom:4px}
+.ess{font-size:17px;margin:0 0 10px}
+.ess b{color:var(--acc)}
+ol.m{margin:6px 0 12px;padding-left:22px}ol.m li{margin:2px 0}
+table.g{border-collapse:collapse;margin:10px 0 12px;font-size:15px}
+.g td,.g th{border:1px solid var(--ln);padding:8px 12px;text-align:center;white-space:nowrap}
+.g th{font-weight:600;background:light-dark(#f2f4fa,#16234a)}
+.g .who{color:var(--mut);font-weight:400;font-size:13px}
+.r{color:var(--row);font-weight:700;text-decoration:underline}
+.c{color:var(--col);font-weight:700;text-decoration:underline}
+:root:not([data-theme=light]) .r{color:light-dark(var(--row),#7fb3ff)}:root:not([data-theme=light]) .c{color:light-dark(var(--col),#ffab7a)}
+:root[data-theme=dark] .r{color:#7fb3ff}:root[data-theme=dark] .c{color:#ffab7a}
+.ne{outline:2.5px solid var(--ne);outline-offset:-3px;background:light-dark(#e6f6ed,#0f3324)}
+.x{opacity:.35;text-decoration:line-through}
+.ex{border-left:4px solid var(--acc);background:light-dark(#fff4f8,#2a1030);border-radius:0 10px 10px 0;padding:12px 14px;margin:12px 0 8px}
+.ex h4{margin:0 0 6px;font:700 15px "Red Hat Display",sans-serif;color:var(--acc)}
+.ex p{margin:4px 0}
+.tex{margin:6px 0;overflow-x:auto}
+.empty{font-size:14px;color:var(--mut);margin:6px 0 0}
+.empty b{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{padding:6px 10px;border-left:3px solid var(--row);margin:4px 0;background:light-dark(#f4f7fd,#13214a);border-radius:0 8px 8px 0}
+</style>
+<style>
+.mdl{background:light-dark(#f4f7fd,#13214a);border-radius:10px;padding:10px 14px;margin:8px 0}
+.mdl p{margin:3px 0}
+.xl{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:#0b1430;color:#e6ebfa;border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
+details.qa{border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--card)}
+details.qa summary{cursor:pointer;font-weight:600}
+details.qa[open] summary{color:var(--acc)}
+.trial h3{font-size:19px}
+</style>
+<main>
+
+<!-- ===== WEEK 8 ===== -->
+<h2 class="wk" id="tvm">Тиждень 8: моделювання і гроші в часі</h2>
+<p>Без калькулятора на папері головне — правильна модель і формула; числа на іспиті будуть простими.</p>
+
+<section class="q"><h3><small>Q1</small>Футболки Андрія (newsvendor)</h3>
+<p class="ess"><b>Суть:</b> замовляєш Q наперед, попит D невідомий: продаси min(Q, D) за повною ціною, а решту — зі знижкою.</p>
+<div class="mdl"><p><b>Входи:</b> FC = 12 000, VC = 180, ціна 360, ціна розпродажу 120, Q, D.</p>
+<p><b>Виходи:</b> продано повною = MIN(Q, D); залишок = MAX(Q − D, 0).</p></div>
+<div class="xl">Продано      =MIN(Q, D)
+Залишок      =MAX(Q-D, 0)
+Виручка      =360*MIN(Q,D) + 120*MAX(Q-D,0)
+Витрати      =12000 + 180*Q
+Прибуток     =Виручка - Витрати</div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Q = 2200, D = 2400 → продано 2200, залишку 0. Виручка 360·2200 = <b>792 000</b>; витрати 12 000 + 180·2200 = <b>408 000</b>; прибуток <b>384 000</b>.</p>
+<p>Data Table по Q і D показує компроміс: замале Q — втрачаєш продажі по 360, завелике — продаєш залишок по 120 при собівартості 180 (втрата 60 на кожній).</p></div>
+<p class="empty"><b>Голова порожня?</b> MIN — що продав, MAX — що лишилось.</p></section>
+
+<section class="q"><h3><small>Q2</small>Bean There: NPV і IRR</h3>
+<p class="ess"><b>Суть:</b> NPV — скільки проєкт додає в сьогоднішніх грошах; IRR — ставка, за якої NPV = 0.</p>
+<div class="tex">\[NPV=-120\,000+\frac{30\,000}{1.14}+\frac{35\,000}{1.14^2}+\frac{40\,000}{1.14^3}+\frac{40\,000}{1.14^4}+\frac{35\,000}{1.14^5}\]</div>
+<div class="xl">PV року t  =CF_t/(1+14%)^t
+NPV        =NPV(14%, CF1:CF5) + CF0     ← CF0 окремо!
+IRR        =IRR(CF0:CF5)</div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>PV по роках: 26 316; 26 931; 26 999; 23 683; 18 178. NPV = <b>2 107 &gt; 0</b>. IRR = <b>14.7% &gt; 14%</b> → купувати ростер (але запас малий: проєкт на межі).</p>
+<p>Пастка: Excel-функція NPV дисконтує вже перше значення діапазону, тому CF0 (сьогоднішні витрати) додаємо поза функцією.</p></div></section>
+
+<section class="q"><h3><small>Q3</small>Олена: FV і PV</h3>
+<div class="tex">\[FV=PV\left(1+\frac rm\right)^{mt}=40\,000\cdot1.035^{20}\approx79\,592\qquad PV=\frac{FV}{(1+r)^t}=\frac{200\,000}{1.13^6}\approx96\,064\]</div>
+<div class="xl">=FV(14%/4, 5*4, 0, -40000)   → 79 591.55
+=PV(13%, 6, 0, -200000)      → 96 063.71</div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Квартальна капіталізація: ставка за період 14%/4 = 3.5%, періодів 5·4 = 20. Знак мінус у Excel — бо гроші віддаєш.</p></div></section>
+
+<section class="q"><h3><small>Q4</small>Хвостик: запускати корм і чи збивати ціну</h3>
+<p class="ess"><b>Суть:</b> рішення приймаємо за маржинальними величинами; вже витрачені гроші (sunk cost) не рахуються.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>Запуск:</b> 900·(1200 − 600) − 400 000 = <b>140 000 &gt; 0</b> → запускати.</p>
+<p><b>Після запуску:</b> ремонт уже оплачено (sunk cost), на рішення не впливає. Порівнюємо лише ціну зі змінною собівартістю: 800 &gt; 600 → кожен мішок ще дає 200 маржі. Зрівняти ціну варто, бо інакше продажі падають, а маржа при 800 додатна.</p></div></section>
+
+<!-- ===== LP ===== -->
+<h2 class="wk" id="lp">LP і Solver (тижні 9–10)</h2>
+<p>Схема для кожної задачі: <b>змінні → ціль → обмеження</b>. На папері досить записати модель і пояснити.</p>
+
+<section class="q"><h3><small>LP · база</small>Як налаштувати Solver</h3>
+<div class="xl">Set Objective:        клітинка цілі (=SUMPRODUCT(коеф, змінні))
+To:                   Max / Min
+By Changing Cells:    змінні рішень
+Subject to:           ліва частина (SUMPRODUCT) <= / >= / = права частина
+✓ Make Unconstrained Variables Non-Negative
+Solving method:       Simplex LP</div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Оптимум LP завжди у вершині допустимої області. Binding constraint — виконується як рівність. Shadow price — на скільки зміниться ціль, якщо права частина обмеження зросте на 1 (у non-binding — 0). Integer/binary змінні роблять модель MIP — звіту чутливості немає.</p></div></section>
+
+<section class="q"><h3><small>Topic 10 · P2</small>Leary Chemical (графічний метод)</h3>
+<div class="mdl"><p><b>Змінні:</b> x₁, x₂ — години процесу 1 і 2.</p>
+<p><b>Ціль:</b> min 4x₁ + 1x₂.</p>
+<p><b>Обмеження:</b> A: 3x₁ + x₂ ≥ 10; B: x₁ + x₂ ≥ 5; C: x₁ ≥ 3; x ≥ 0.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Вершини допустимої області: (3, 2) — cost 4·3 + 2 = <b>14</b>; (5, 0) — cost 20; решта точок дорожчі. Оптимум <b>x = (3, 2), cost 14</b>.</p>
+<p>Чутливість (ціна процесу 2 = c₂): (3, 2) коштує 12 + 2c₂, (5, 0) коштує 20. План змінюється, коли 12 + 2c₂ &gt; 20 → <b>c₂ &gt; 4</b> (зріст понад 3). Далі оптимум (5, 0), cost 20 і більше не росте, бо процес 2 не використовується.</p></div></section>
+
+<section class="q"><h3><small>Topic 10 · P1</small>CyberLinks: стажери</h3>
+<div class="mdl"><p><b>Змінні:</b> tₘ — скільки стажерів почати вчити в місяці m; Qₘ — кваліфіковані на початку місяця (Q₁ = 50).</p>
+<p><b>Баланс:</b> Qₘ₊₁ = 0.95·Qₘ + tₘ (5% іде, стажери стають кваліфікованими через місяць).</p>
+<p><b>Години:</b> 160·Qₘ − 50·tₘ ≥ попит (6000, 7000, 8000, 9500, 11 000).</p>
+<p><b>Ціль:</b> min Σ (2000·Qₘ + 1000·tₘ).</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>LP: <b>593 776.5</b>; стажери t = 0; 8.45; 11.45; 9.52. З цілими стажерами: <b>598 583.1</b>, t = 0; 9; 12; 9. Головне — записати баланс кадрів і години (кожен стажер «з'їдає» 50 год кваліфікованого).</p></div></section>
+
+<section class="q"><h3><small>Excel-файл</small>Product Mix (рамки)</h3>
+<div class="mdl"><p><b>Змінні:</b> x₁…x₄ — скільки рамок кожного типу.</p>
+<p><b>Ціль:</b> max Σ маржа·x, маржа = ціна − 8·год − 0.5·метал − 0.75·скло = 6, 2, 4, 3.</p>
+<p><b>Обмеження:</b> години ≤ 4000, метал ≤ 6000, скло ≤ 10 000, x ≤ max sales.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>План <b>(1000, 800, 400, 0)</b>, прибуток <b>9 200</b>. Години й метал — binding, скла лишилося 2000 (його shadow price = 0).</p></div></section>
+
+<section class="q"><h3><small>Excel-файл</small>Employee Scheduling</h3>
+<div class="mdl"><p><b>Змінні:</b> xᵈ — скільки людей починає 5-денну зміну в день d.</p>
+<p><b>Обмеження:</b> у день d працюють ті, хто почав у d, d−1, …, d−4 ≥ потреба (17, 13, 15, 19, 14, 16, 11); x — цілі.</p>
+<p><b>Ціль:</b> min Σx.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Мінімум <b>23 працівники</b> (напр. Пн 7, Вт 5, Ср 1, Чт 8, Пт 0, Сб 2, Нд 0; оптимумів кілька). Без цілих LP дає 22.33.</p></div></section>
+
+<section class="q"><h3><small>Excel-файл</small>Aggregate Planning (SureStep)</h3>
+<div class="mdl"><p><b>Змінні:</b> найняті, звільнені, години овертайму, вироблено (по місяцях).</p>
+<p><b>Баланси:</b> працівникиₜ = працівникиₜ₋₁ + найняті − звільнені; запасₜ = запасₜ₋₁ + вироблено − попит ≥ 0.</p>
+<p><b>Потужність:</b> вироблено ≤ (160·працівники + овертайм)/4; овертайм ≤ 20·працівники.</p>
+<p><b>Ціль:</b> min зарплата + наймання + звільнення + овертайм + сировина + зберігання.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Мінімальна вартість <b>692 820</b> (цілі працівники; LP — 692 500). Працівників 94 → 93 → 50 → 50, вироблено 3760, 3740, 2000, 1000.</p></div></section>
+
+<section class="q"><h3><small>Topic 10 · P3</small>Grand Prix: транспортна задача (і з податками)</h3>
+<div class="mdl"><p><b>Змінні:</b> xᵢⱼ — авто з заводу i в регіон j.</p>
+<p><b>Обмеження:</b> Σⱼ xᵢⱼ ≤ потужність i; Σᵢ xᵢⱼ ≥ попит j (у версії з прибутком — ≤ попит).</p>
+<p><b>Ціль (база):</b> min Σ вартість доставки·x. <b>Ціль (податки):</b> max Σ (ціна − виробництво − доставка)·(1 − податок заводу)·x.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>База: <b>176 050</b> (P1 → R1 150, R4 300; P2 → R1 100, R2 200; P3 → R1 200, R3 300).</p>
+<p>З податками: прибуток на авто, напр. P1→R2: (20 520 − 14 350 − 218)·0.7 = 4 166.4. Оптимум <b>2 600 478</b>: P1 → R1 450; P2 → R3 300, R4 300; P3 → R2 200.</p></div></section>
+
+<section class="q"><h3><small>Topic 10 · P4</small>Автобусні маршрути (assignment)</h3>
+<div class="mdl"><p><b>Змінні:</b> xᵢⱼ ∈ {0, 1} — компанія i бере маршрут j (лише там, де є ставка).</p>
+<p><b>Обмеження:</b> Σᵢ xᵢⱼ = 1 для кожного маршруту; Σⱼ xᵢⱼ ≤ 2 для кожної компанії.</p>
+<p><b>Ціль:</b> min Σ ставка·x.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Мінімум <b>40 300</b>: (1,3), (2,6), (2,7), (3,2), (5,4), (5,8), (6,1), (6,5).</p></div></section>
+
+<section class="q"><h3><small>Excel-файл</small>Project: критичний шлях і crashing</h3>
+<div class="mdl"><p><b>Змінні:</b> tₖ — час події у вузлі k (t₁ = 0).</p>
+<p><b>Обмеження:</b> для кожної дії (i → j): tⱼ ≥ tᵢ + тривалість.</p>
+<p><b>Ціль:</b> min t останнього вузла. <b>Crashing:</b> + змінні скорочення rₐ ≤ max, тривалість = початкова − rₐ, tкінець ≤ дедлайн, min Σ cost/day·rₐ.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Тривалість <b>20 днів</b>, критичний шлях A–B–D–(E або G)–H–J. До 15 днів — мінімум <b>580</b>: A на 2 дні, D, H, J — по 1. Скорочувати має сенс лише дії на критичному шляху, і спершу найдешевші.</p></div></section>
+
+<!-- ===== CONSULT ===== -->
+<h2 class="wk" id="cons">Консультації (тема 13)</h2>
+
+<section class="q"><h3><small>P2</small>Апгрейд гри: NPV різниці</h3>
+<p class="ess"><b>Суть:</b> порівнюємо не дві версії окремо, а <b>різницю</b> грошових потоків: +15% ринку зараз проти −15 млн витрат.</p>
+<div class="mdl"><p>Маржа = 30 − 7 − 2 = 21. Ринок: 0.5 млн, +20%/рік 5 років, далі +10%.</p>
+<p>Додатковий потік року t = 21 · ринокₜ · (0.40 − 0.25); NPV різниці = −15 млн + Σ потікₜ/(1+r)ᵗ.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>NPV різниці: r = 10% → 7.47 млн; 15% → 2.51; 20% → −1.01; 25% → −3.57; 30% → −5.48. IRR різниці = <b>18.4%</b> → створювати версію 2 вигідно при <b>r &lt; 18.4%</b>. Графік — спадна крива, що перетинає нуль у 18.4%.</p></div></section>
+
+<section class="q"><h3><small>P3</small>Фінансовий план на все життя</h3>
+<div class="mdl"><p>Щороку: зарплата (росте 9%) − податок 40% − споживання (росте з інфляцією 8%) = заощадження → у фонд під 3%. Реальні гроші = номінальні / 1.08ᵗ.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>За інтерпретації «43 роки роботи, ціль 8 млн у грошах віку 23»: споживання ≈ <b>4 552/міс</b> у грошах віку 23; зняття на пенсії ≈ <b>2 676/міс</b> у тих самих грошах; 2 млн реальних у 90 років ≈ 374.8 млн номінально. Якщо умова на іспиті інша — числа інші, але структура та сама: потік зарплат → накопичення → PMT/PV.</p></div></section>
+
+<section class="q"><h3><small>P1</small>Ebony soap: (L, U)-політика запасів</h3>
+<div class="mdl"><p>Щодня випадковий попит; якщо запас ≤ L = 30, дозамовляємо до U. Витрати = зберігання + замовлення + дефіцит. Для кожного U — 500 ітерацій симуляції.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Найменша середня вартість при <b>U ≈ 50–60</b> (60 → 102 605, 50 → 103 776; різниця в межах шуму симуляції). Замале U — часті замовлення й дефіцит, завелике — дороге зберігання.</p></div></section>
+
+<!-- ===== TREES & SIM ===== -->
+<h2 class="wk" id="tree">Дерева рішень і симуляції (тижні 11–13)</h2>
+
+<section class="q"><h3><small>Дерево</small>SciTools: яку ставку подати в тендер</h3>
+<p>Підготовка ставки 5k, виконання 95k. Конкурента може не бути (0.3). Якщо є, його ставка: &lt;110k — 0.2; 110–120k — 0.4; 120–130k — 0.3; &gt;130k — 0.1.</p>
+<div class="tex">\[EMV(115)=\big(0.3+0.7\cdot0.8\big)(115-95)-5=0.86\cdot20-5=12.2\]</div>
+<div class="tex">\[EMV(120)=0.58\cdot25-5=9.5\qquad EMV(125)=0.37\cdot30-5=6.1\]</div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Rollback справа наліво: у chance node — EMV, у decision node — максимум. Найкраще <b>подати 115k (EMV 12.2k)</b>. Нижча ставка — менший прибуток при перемозі, але вищий шанс виграти.</p></div></section>
+
+<section class="q"><h3><small>Симуляція</small>CCAmerica: цінність клієнта</h3>
+<div class="mdl"><p>Рік t: прибуток ~ N(mean з таблиці, sd = 10%); клієнт лишається з імовірністю retention. Очікуваний NPV = Σ meanₜ · retention^(t−1) / 1.15^(t−0.5) (mid-year discounting).</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Очікуваний NPV: retention 0.75 → 97.9; 0.80 → 132.2; <b>0.85 → 180.1</b>; 0.90 → 251.2; 0.95 → 364.3. Висновок: утримання клієнтів підвищує їхню цінність нелінійно — кожні +5% дають більше за попередні.</p></div></section>
+
+<section class="q"><h3><small>Симуляція</small>GF Auto: NPV нової моделі</h3>
+<div class="mdl"><p>Продажі року 1 ~ Triang(100k, 150k, 170k), далі падають на Triang(5%, 8%, 10%); маржа 5000, −4%/рік; амортизація 1.4 млрд/5; податок 40%; r = 15%.</p>
+<p>CFₜ = (продажі·маржа − амортизація)·(1 − 0.4) + амортизація; NPV = −1.4 млрд + Σ CFₜ/1.15ᵗ.</p></div>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Середній NPV ≈ <b>135.6 млн</b>, sd ≈ 122 млн, P(NPV &lt; 0) ≈ <b>15.7%</b>. Симуляція дає не одне число, а розподіл → бачимо ризик збитку. Похибка середнього ≈ s/√n.</p></div></section>
+
+<!-- ===== DEFINITIONS ===== -->
+<h2 class="wk" id="def">Тренажер визначень</h2>
+<p>Тести 1–8 на LMS закриті, тож тут ключові визначення курсу. Спершу скажи відповідь сама, потім відкрий.</p>
+<div id="defs">
+<details class="qa"><summary>Decision variables, objective, constraints</summary><p>Змінні — що ми обираємо; ціль — одна величина, яку max/min; обмеження — умови, які план мусить виконати.</p></details>
+<details class="qa"><summary>Feasible region і де оптимум LP</summary><p>Множина всіх планів, що задовольняють обмеження. Оптимум LP завжди в її вершині.</p></details>
+<details class="qa"><summary>Infeasible vs unbounded</summary><p>Infeasible — обмеження суперечать одне одному, допустимих планів немає. Unbounded — ціль можна покращувати без кінця (зазвичай забули обмеження).</p></details>
+<details class="qa"><summary>Shadow price</summary><p>На скільки зміниться ціль, якщо права частина обмеження зросте на 1 одиницю. Для non-binding обмеження — 0.</p></details>
+<details class="qa"><summary>Binding constraint</summary><p>Обмеження, що в оптимумі виконується як рівність (ресурс використано повністю).</p></details>
+<details class="qa"><summary>Sunk cost</summary><p>Уже понесені витрати, які не повернеш; на майбутні рішення не впливають.</p></details>
+<details class="qa"><summary>Breakeven</summary><p>Обсяг, за якого прибуток = 0: Q* = FC / (P − VC).</p></details>
+<details class="qa"><summary>NPV і IRR</summary><p>NPV — сума дисконтованих потоків; &gt; 0 → приймаємо. IRR — ставка, за якої NPV = 0; приймаємо, якщо IRR &gt; required rate.</p></details>
+<details class="qa"><summary>Ordinary annuity vs annuity due</summary><p>Однакові платежі в кінці кожного періоду (type 0) проти на початку (type 1).</p></details>
+<details class="qa"><summary>Реальна vs номінальна ставка</summary><p>(1 + номінальна) = (1 + реальна)(1 + інфляція).</p></details>
+<details class="qa"><summary>EMV і rollback</summary><p>EMV = Σ p · виграш. Дерево розв'язуємо справа наліво: chance node — EMV, decision node — максимум.</p></details>
+<details class="qa"><summary>EVPI</summary><p>EMV з досконалою інформацією − EMV без неї. Верхня межа того, скільки варто платити за будь-яку інформацію.</p></details>
+<details class="qa"><summary>Maximin і maximax</summary><p>Без імовірностей: песиміст обирає рішення з найкращим найгіршим результатом, оптиміст — з найкращим найкращим.</p></details>
+<details class="qa"><summary>Монте-Карло симуляція</summary><p>Невизначені входи замінюємо випадковими величинами, перераховуємо модель багато разів і отримуємо розподіл результату (середнє, sd, P(збиток)).</p></details>
+<details class="qa"><summary>Dominant strategy і Nash equilibrium</summary><p>Dominant — найкраща за будь-яких дій суперника. NE — профіль, з якого нікому не вигідно відхилитися самому.</p></details>
+<details class="qa"><summary>Prisoner's dilemma</summary><p>В обох домінантна стратегія «зрадити», але рівновага гірша для обох за співпрацю.</p></details>
+<details class="qa"><summary>Mixed strategy</summary><p>Гравець рандомізує; його ймовірність така, що суперник байдужий між своїми стратегіями.</p></details>
+<details class="qa"><summary>Subgame perfect equilibrium і credible threat</summary><p>SPE — NE у кожній підгрі, знаходимо backward induction. Credible threat — погроза, яку вигідно виконати, коли прийде час.</p></details>
+<details class="qa"><summary>Hold-up problem</summary><p>Після специфічної інвестиції ти втрачаєш силу в торгах, тож заздалегідь недоінвестуєш.</p></details>
+<details class="qa"><summary>BATNA, ZOPA, Nash bargaining</summary><p>BATNA — найкраща альтернатива угоді; ZOPA — зона, де угода краща за BATNA для обох. Nash bargaining: кожен отримує BATNA + половину створеної вартості.</p></details>
+<details class="qa"><summary>Added value і PARTS</summary><p>Added value = цінність гри з гравцем − без нього. PARTS — Players, Added values, Rules, Tactics, Scope.</p></details>
+<details class="qa"><summary>Value Net і complementor</summary><p>Компанія, customers, suppliers, competitors, complementors. Complementor — той, з чиїм продуктом твій цінують більше.</p></details>
+<details class="qa"><summary>English, Vickrey, first-price, Dutch</summary><p>English і Vickrey: переможець платить ≈ другу цінність; у Vickrey став свою цінність. First-price і Dutch: платиш свою ставку, тому ставиш нижче цінності.</p></details>
+<details class="qa"><summary>Revenue equivalence</summary><p>За risk-neutral учасників з незалежними private values з одного розподілу всі чотири формати дають однаковий очікуваний дохід.</p></details>
+<details class="qa"><summary>Winner's curse</summary><p>У common-value аукціоні виграє той, хто найбільше переоцінив, тож він, найімовірніше, переплатив.</p></details>
+<details class="qa"><summary>Adverse selection vs moral hazard</summary><p>Adverse selection — прихована інформація про тип (до угоди); moral hazard — приховані дії (після угоди).</p></details>
+<details class="qa"><summary>Screening vs signaling</summary><p>Screening — менш поінформований змушує типи розкритися; signaling — поінформований сам показує тип. Працює, якщо іншому типу невигідно імітувати.</p></details>
+<details class="qa"><summary>Principal–agent, first best і second best</summary><p>Principal наймає agent і не бачить усіх його дій. First best — повна інформація, ризик не на агенті (рідко); second best — найкраще з контрактами й наглядом.</p></details>
+</div>
+
+<!-- ===== TRIAL ===== -->
+<h2 class="wk" id="trial">Пробний варіант письмової частини</h2>
+<p>Формат як на мідтермі: 6 задач з підпунктами, 80 хв, лише ручка, без калькулятора. Розв'яжи на папері, потім відкрий відповіді. Варіант складено за темами курсу, це не справжній іспит.</p>
+
+<section class="q trial"><h3>Задача 1. Матрична гра</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>L</th><th>C</th><th>R</th></tr>
+<tr><th>T</th><td>3, 2</td><td>1, 4</td><td>4, 1</td></tr>
+<tr><th>M</th><td>2, 1</td><td>0, 2</td><td>3, 0</td></tr>
+<tr><th>B</th><td>5, 3</td><td>2, 2</td><td>1, 1</td></tr></table></div>
+<p>(a) Чи є строго доміновані стратегії? (b) Застосуйте IEDS. (c) Знайдіть усі NE у чистих стратегіях.</p>
+<details class="qa"><summary>Відповідь</summary><p>(a) M строго домінована T (3 &gt; 2, 1 &gt; 0, 4 &gt; 3); R строго домінована L (2 &gt; 1, 1 &gt; 0, 3 &gt; 1).</p><p>(b) Без M і R: B домінує T (5 &gt; 3, 2 &gt; 1); проти B гравець 2 обирає L (3 &gt; 2).</p><p>(c) Єдина NE — <b>(B, L) = (5, 3)</b>.</p></details></section>
+
+<section class="q trial"><h3>Задача 2. Пенальті (змішані стратегії)</h3>
+<p>Ймовірність голу: удар L / воротар L — 0.4; L/R — 0.9; R/L — 0.8; R/R — 0.3. Воротар хоче мінімізувати ймовірність голу.</p>
+<p>(a) Чи є NE у чистих стратегіях? (b) Знайдіть змішану NE. (c) Яка ймовірність голу?</p>
+<details class="qa"><summary>Відповідь</summary><p>(a) Ні: гравець хоче бити туди, куди воротар не стрибає, а воротар — стрибнути туди ж.</p>
+<p>(b) q — воротар стрибає L, з байдужості гравця: 0.4q + 0.9(1 − q) = 0.8q + 0.3(1 − q) → 0.9 − 0.5q = 0.3 + 0.5q → <b>q = 0.6</b>. p — удар L, з байдужості воротаря: 0.4p + 0.8(1 − p) = 0.9p + 0.3(1 − p) → 0.8 − 0.4p = 0.3 + 0.6p → <b>p = 0.5</b>.</p>
+<p>(c) 0.4·0.6 + 0.9·0.4 = 0.24 + 0.36 = <b>0.6</b>.</p></details></section>
+
+<section class="q trial"><h3>Задача 3. Торги з дисконтом</h3>
+<p>A і B ділять 100. Три раунди: пропонує A, потім B, потім A (остання пропозиція). Відмова переносить у наступний раунд; δ(A) = 0.9, δ(B) = 0.5. (a) Розв'яжіть backward induction. (b) Хто отримує більше і чому?</p>
+<details class="qa"><summary>Відповідь</summary><p>Раунд 3: A бере 100. Раунд 2: B має дати A 0.9·100 = 90, собі 10. Раунд 1: A дає B 0.5·10 = 5, собі <b>95</b>. B погоджується одразу.</p><p>(b) A: він терплячіший (δ = 0.9) і має останнє слово.</p></details></section>
+
+<section class="q trial"><h3>Задача 4. Аукціони і страхування</h3>
+<p>(a) Учасники цінують товар у 10, 8 і 6. Яка ціна в English auction і у Vickrey? Як ставитимуть у first-price?</p>
+<p>(b) Збиток 1000. Половина клієнтів має ризик 0.1, половина — 0.3; клієнти готові доплатити 50 понад очікуваний збиток. Що буде за ціни 200? За якої ціни страховик не збиткує? Як допоможе screening?</p>
+<details class="qa"><summary>Відповідь</summary><p>(a) English і Vickrey: виграє 10, платить ≈ <b>8</b>. First-price: усі ставлять нижче своєї цінності (shading).</p>
+<p>(b) Очікувані збитки 100 і 300, середній 200. За 200 низький ризик не купує (готовий до 150), лишається лише високий → страховик платить 300 при доході 200 → збиток (adverse selection). Без збитку — ціна ≥ 300 (купують лише ризиковані, до 350). Screening: дешевий поліс з франшизою для низького ризику і дорогий повний — для високого.</p></details></section>
+
+<section class="q trial"><h3>Задача 5. Лінійне програмування</h3>
+<p>max 3x + 2y за умов x + y ≤ 5, x + 3y ≤ 9, x ≤ 4, x, y ≥ 0.</p>
+<p>(a) Знайдіть вершини допустимої області. (b) Оптимум. (c) Які обмеження binding? (d) Як налаштувати це в Solver?</p>
+<details class="qa"><summary>Відповідь</summary><p>(a) (0, 0), (4, 0), (4, 1), (3, 2), (0, 3).</p><p>(b) Ціль: 0; 12; <b>14</b>; 13; 6 → оптимум <b>(4, 1), z = 14</b>.</p><p>(c) x + y = 5 і x = 4 — binding; x + 3y = 7 &lt; 9 — ні (shadow price 0).</p><p>(d) Ціль =SUMPRODUCT({3,2}, змінні) → Max; змінні — клітинки x, y; три обмеження через SUMPRODUCT; non-negative; Simplex LP.</p></details></section>
+
+<section class="q trial"><h3>Задача 6. Дерево рішень і NPV</h3>
+<p>(a) Запуск продукту: успіх (0.6) → +100, провал (0.4) → −50; не запускати → 0. EMV і рішення? EVPI?</p>
+<p>(b) Проєкт: −100 зараз, +60 через рік, +60 через два. NPV при r = 25%? Приймати?</p>
+<details class="qa"><summary>Відповідь</summary><p>(a) EMV(запуск) = 0.6·100 + 0.4·(−50) = 60 − 20 = <b>40</b> &gt; 0 → запускати. З досконалою інформацією: запускаємо лише при успіху → 0.6·100 = 60. <b>EVPI = 60 − 40 = 20</b>.</p>
+<p>(b) 1/1.25 = 0.8, 1/1.25² = 0.64. NPV = −100 + 60·0.8 + 60·0.64 = −100 + 48 + 38.4 = <b>−13.6</b> &lt; 0 → не приймати.</p></details></section>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body></html>
