@@ -48,7 +48,8 @@ window.SECTIONS = [
     emoji: "🧠",
     description: "Іспит — ср 23.12, 20 балів. Алгоритми і структури даних: екзаменаційні задачі, шаблони й теорія.",
     items: [
-      { title: "ADS — задачі і теорія", url: "https://claude.ai/artifact/QYHsTFdw9ig8dymXYQYx9x", type: "doc", note: "Формат іспиту по частинах, як розв'язувати задачі, шаблони й теорія" },
+      { title: "ADS — задачі і теорія", url: "files/algorithms/ads-tasks-and-theory.pdf", type: "pdf", note: "Формат іспиту, алгоритм роботи з задачею, шаблони «ознака → техніка» і теорія (PDF, 39 с.)", tag: "оновлено" },
+      { title: "Алгоритми: 30 задач з поясненням", url: "files/algorithms/30-problems-explained.html", type: "doc", note: "Кожна задача: суть, аналогія, код на Python, як пояснити викладачеві й задача-двійник. Є режим, що ховає код", tag: "нове" },
       { title: "АСД: підготовка до іспиту", url: "files/algorithms/asd-exam-prep.html", type: "doc", note: "30 екзаменаційних задач з еталонним кодом, 27 схожих, шаблони, теорія й тренажер з тестами", tag: "важливо" },
     ],
   },
@@ -58,7 +59,8 @@ window.SECTIONS = [
     emoji: "📈",
     description: "Іспит — пн 21.12, 20 балів. Економічний аналіз: Excel-задачі, теорія й тести.",
     items: [
-      { title: "EA — Excel-задачі і теорія", url: "https://claude.ai/artifact/KX9UL8vsCV6m7E9m2chx3J", type: "doc", note: "Що вчити першим, задачі з консультацій з моделями для Solver, теорія тижнів 8–13, game theory" },
+      { title: "EA — Excel-задачі і теорія", url: "files/economics/ea-excel-and-theory.pdf", type: "pdf", note: "Новий формат іспиту (17.12), теорія тижнів 1–13, Excel-задачі з відповідями й розв'язки з теорії ігор (PDF, 16 с.)", tag: "оновлено" },
+      { title: "EA: теорія ігор по задачах", url: "files/economics/game-theory-problems.html", type: "doc", note: "Усі задачі семінарів тижнів 1–5: суть, метод, таблиці з NE і що написати на іспиті", tag: "нове" },
       { title: "Економічний аналіз: іспит", url: "files/economics/trainer/index.html", type: "doc", note: "Теорія, задачі, тести, розрахунки в Excel і тренажери" },
     ],
   },
