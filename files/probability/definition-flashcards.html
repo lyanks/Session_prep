@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P&S definition flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1030);--ink:light-dark(#111326,#f2f2fa);--card:#1b1f6b;--cardink:#ffffff;--acc:#ffd23f;--mute:light-dark(#5b5e78,#a9abc9);--line:light-dark(#e3e4ee,#2a2c5a);--ok:#2fb67c;--bad:#ff6b5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:20px max(16px,4vw) 40px}
+h1{font:800 clamp(28px,5vw,44px)/1.05 Archivo,Inter,sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px;display:flex}
+.bar i{display:block;height:100%}
+.stat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.card{position:relative;background:var(--card);color:var(--cardink);border-radius:20px;min-height:clamp(320px,52vh,460px);padding:clamp(22px,4vw,40px);cursor:pointer;display:flex;flex-direction:column;box-shadow:0 18px 0 -8px light-dark(#c9cbe8,#05061a)}
+.card .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;opacity:.8}
+.card .num{font:800 15px Archivo,sans-serif;color:var(--acc)}
+.term{font:800 clamp(28px,5.5vw,46px)/1.08 Archivo,sans-serif;margin:auto 0;padding:18px 0}
+.hint{font-size:14px;opacity:.7}
+.back{display:none;margin-top:14px}
+.card.open .back{display:block}
+.card.open .term{font-size:clamp(22px,3.6vw,30px);margin:10px 0 0;padding:0}
+.card.open .hint{display:none}
+.def{font-size:17px;margin:0 0 12px}
+.f{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:18px;background:rgba(255,255,255,.1);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.ex{font-size:15px;opacity:.9;margin:0}
+.ex b{color:var(--acc)}
+.tip{font-size:15px;margin:10px 0 0;color:#ffd9d3}
+.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.ctrl .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ctrl .bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.empty{text-align:center;padding:60px 10px;color:var(--mute)}
+@media(max-width:520px){.ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>P&amp;S definitions</h1>
+<p class="sub">80 basic notions for the oral final. Tap the card to flip, then mark it. Keys: space flips, ← → move, 1 = repeat, 2 = know.</p>
+<div class="chips" id="chips"></div>
+<div class="bar" id="bar"></div>
+<div class="stat" id="stat"></div>
+<div id="stage"></div>
+<div class="ctrl">
+<button id="prev">← Back</button>
+<button id="bad" class="bad">Repeat</button>
+<button id="ok" class="ok">I know it</button>
+<button id="next">Next →</button>
+</div>
+<div class="tools">
+<button id="shuf">Shuffle</button>
+<button id="only">Only cards to repeat</button>
+<button id="reset">Reset marks</button>
+</div>
+</main>
+<script>
+{
+const S=["Basics of probability","Random variables","Limits & estimation","Hypothesis testing & regression","Random processes"];
+// [num, section index, term, definition, formula, example, tip]
+const C=[
+[1,0,"Elementary event, event space","An elementary event ω is one possible outcome of a random experiment; Ω is the set of all outcomes. An event is a subset A ⊆ Ω. The event space 𝓕 is a σ-algebra of events: it contains Ω and is closed under complements and countable unions.","","Die: Ω = {1,…,6}, ω = 4, A = “even” = {2,4,6}.",""],
+[2,0,"Probability space","A triple (Ω, 𝓕, P): sample space, σ-algebra of events, and a probability measure P satisfying Kolmogorov’s axioms.","P(A) ≥ 0,  P(Ω) = 1,  P(∪Aᵢ) = ΣP(Aᵢ) for disjoint Aᵢ","Fair coin: Ω = {H,T}, P({H}) = P({T}) = 1/2.",""],
+[3,0,"Classical probability","For a finite Ω with equally likely outcomes, probability = favourable outcomes / all outcomes.","P(A) = |A| / |Ω|","Two dice: P(sum = 7) = 6/36 = 1/6.","Only for equally likely outcomes: the 11 sums of two dice are not equally likely."],
+[4,0,"Permutations, allocations, combinations","Ways to choose k of n distinct objects. Permutation: order all n. Allocation (arrangement): ordered choice of k. Combination: unordered choice of k.","n!,   A(n,k) = n!/(n−k)!,   C(n,k) = n!/(k!(n−k)!)","10 students: president+vice+secretary = 720; committee of 3 = 120.","First ask: does order matter? Are repeats allowed?"],
+[5,0,"Geometric probability","A point is chosen uniformly from a region Ω of finite length/area/volume; probability is a ratio of measures.","P(A) = μ(A) / μ(Ω)","Meeting problem: two arrive uniformly in an hour, wait 15 min: P = 1 − (3/4)² = 7/16.",""],
+[6,0,"Inclusion–exclusion principle","Probability of a union = sum of singles − pairwise intersections + triple intersections − …","P(A∪B) = P(A) + P(B) − P(A∩B)","Card is a heart or a face card: 13/52 + 12/52 − 3/52 = 22/52.","Signs alternate; the k-th sum has C(n,k) terms."],
+[7,0,"Probability and its properties","A function on events satisfying the axioms. Derived: P(∅)=0, P(Aᶜ)=1−P(A), A⊆B ⇒ P(A)≤P(B), union bound, continuity.","P(Aᶜ) = 1 − P(A),   P(A∪B) ≤ P(A) + P(B)","P(at least one six in 4 rolls) = 1 − (5/6)⁴ ≈ 0.52.","De Morgan: (A∪B)ᶜ = Aᶜ ∩ Bᶜ."],
+[8,0,"Independent / disjoint events","Disjoint: A∩B = ∅ (cannot happen together). Independent: P(A∩B) = P(A)P(B) (one gives no information about the other).","independent ⇔ P(A∩B) = P(A)·P(B)","Die: {1,2} and {2,4,6} are independent, not disjoint. {1} and {2} are disjoint and dependent.","Disjoint events with positive probabilities are always dependent."],
+[9,0,"Conditional probability","Probability of A given that B occurred (P(B) > 0): restrict the world to B.","P(A|B) = P(A∩B) / P(B)","Two children, at least one boy: P(both boys) = 1/3.","P(A|B) ≠ P(B|A)."],
+[10,0,"Total probability rule","If B₁,…,Bₙ partition Ω, P(A) is the weighted average of conditional probabilities.","P(A) = Σ P(A|Bᵢ) P(Bᵢ)","60% items from factory 1 (2% defective), 40% from 2 (5%): P(defective) = 0.032.","Bᵢ must be disjoint and cover Ω."],
+[11,0,"Multiplication rule","Probability that several events all happen = product of conditional probabilities given all previous ones.","P(A₁∩…∩Aₙ) = P(A₁)P(A₂|A₁)…P(Aₙ|A₁∩…∩Aₙ₋₁)","Three aces without replacement: (4/52)(3/51)(2/50).",""],
+[12,0,"Bayes formula","Updates the probability of a hypothesis after an observation: posterior ∝ likelihood × prior.","P(Bₖ|A) = P(A|Bₖ)P(Bₖ) / Σ P(A|Bᵢ)P(Bᵢ)","Prevalence 1%, sensitivity 99%, false positive 10%: P(sick|+) ≈ 0.09.","The denominator sums over all hypotheses."],
+[13,1,"Discrete random variable","A random variable X: Ω → ℝ that takes at most countably many values with probability 1.","","Number of heads in 3 tosses; Poisson count 0,1,2,…",""],
+[14,1,"Probability mass function","For discrete X, p(x) = P(X = x); non-negative and sums to 1.","p(x) = P(X = x),   Σ p(x) = 1","Fair die: p(k) = 1/6, k = 1,…,6.",""],
+[15,1,"Cumulative distribution function","F(x) = P(X ≤ x) for all real x. Non-decreasing, right-continuous, from 0 to 1. Determines the distribution.","P(a < X ≤ b) = F(b) − F(a)","Bernoulli(p): F = 0, 1−p, 1 on x<0, 0≤x<1, x≥1.","Define it on all of ℝ, piece by piece."],
+[16,1,"Binomial distribution","Number of successes in n independent Bernoulli(p) trials.","P(X=k) = C(n,k) pᵏ(1−p)ⁿ⁻ᵏ,  EX = np,  Var = np(1−p)","Guessing 10 questions with 4 options: Bin(10, 1/4), mean 2.5.",""],
+[17,1,"Geometric distribution","Trial number of the first success in independent Bernoulli(p) trials. Memoryless.","P(X=k) = (1−p)ᵏ⁻¹p,  EX = 1/p,  Var = (1−p)/p²","Rolls until the first six: mean 6.","Two versions: trials (k ≥ 1) or failures (k ≥ 0)."],
+[18,1,"Poisson distribution","Counts rare events in a fixed interval; limit of Bin(n, λ/n).","P(X=k) = e^(−λ) λᵏ/k!,  EX = Var = λ","3 calls/min on average: P(no call) = e⁻³ ≈ 0.05.",""],
+[19,1,"Continuous random variable","X has a density f ≥ 0 with P(X ∈ A) = ∫_A f(x)dx; its cdf is continuous and P(X = a) = 0.","F(x) = ∫ from −∞ to x of f(t) dt","Waiting time for a bus.","P(X = a) = 0 does not mean impossible."],
+[20,1,"Probability density function","f ≥ 0, integrates to 1, probabilities are areas under f; f = F′.","P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx","f(x) = 2x on [0,1]: P(X ≤ 1/2) = 1/4.","f can exceed 1. Always state the support."],
+[21,1,"Uniform distribution","U[a,b]: constant density on [a,b].","f = 1/(b−a),  EX = (a+b)/2,  Var = (b−a)²/12","Random point on a 10 cm stick lies in the first 3 cm w.p. 0.3.",""],
+[22,1,"Exponential distribution","Exp(λ): waiting time for an event at constant rate λ. Memoryless.","f = λe^(−λx), x ≥ 0;  EX = 1/λ,  Var = 1/λ²","Bulb with mean life 1000 h: P(> 2000 h) = e⁻² ≈ 0.14.","λ is a rate; the mean is 1/λ."],
+[23,1,"Normal distribution","N(μ, σ²): bell curve with mean μ and variance σ²; Z = (X−μ)/σ ~ N(0,1).","f = 1/(√(2π)σ) · exp(−(x−μ)²/(2σ²))","IQ ~ N(100, 15²): P(IQ > 130) = 1 − Φ(2) ≈ 0.023.","Divide by σ, not σ². Φ(−x) = 1 − Φ(x)."],
+[24,1,"Expectation and moments","EX = probability-weighted average of values. k-th moment E[Xᵏ], k-th central moment E[(X−EX)ᵏ]. E is linear.","EX = Σ x p(x)  or  ∫ x f(x) dx","Die: EX = 3.5.","E[g(X)] ≠ g(EX) in general. Cauchy has no mean."],
+[25,1,"Variance and covariance","Var X = E(X−EX)² measures spread. Cov(X,Y) = E[(X−EX)(Y−EY)] measures joint variation.","Var X = E[X²] − (EX)²,  Var(aX+b) = a²Var X","Die: Var = 35/12.","Var(X+Y) = VarX + VarY + 2Cov."],
+[26,1,"Correlation and its properties","Covariance of standardised variables; strength of linear dependence. |ρ| ≤ 1; |ρ| = 1 iff linear relation.","ρ = Cov(X,Y) / √(Var X · Var Y)","X ~ U[−1,1], Y = X²: ρ = 0 but dependent.","Independent ⇒ ρ = 0, not conversely."],
+[27,1,"Random vectors, joint distribution","Several r.v.s on one probability space, described by joint cdf F(x,y) = P(X ≤ x, Y ≤ y), joint pmf or joint pdf.","P((X,Y) ∈ A) = ∬_A f(x,y) dx dy","Two dice: p(x,y) = 1/36.",""],
+[28,1,"Marginal distributions","Distribution of one component alone: sum or integrate out the others.","f_X(x) = ∫ f(x,y) dy","f = x + y on [0,1]²: f_X(x) = x + 1/2.","Marginals do not determine the joint."],
+[29,1,"Conditional distributions","Distribution of Y given X = x: joint divided by the marginal of X.","f(y|x) = f(x,y) / f_X(x)","f = 2 on 0<y<x<1: Y | X=x ~ U[0,x].","joint = conditional × marginal of the conditioning variable."],
+[30,1,"Distribution of a transformed r.v.","For Y = g(X): go through the cdf, or for monotone g use the change-of-variables formula.","f_Y(y) = f_X(g⁻¹(y)) · |(g⁻¹)′(y)|","Z ~ N(0,1): Z² ~ χ²₁.","Don’t forget the absolute value and the new support."],
+[31,1,"Distribution of the sum of r.v.","For independent X, Y the distribution of X+Y is the convolution; or multiply generating functions.","f_Z(z) = ∫ f_X(x) f_Y(z−x) dx","Poisson(λ)+Poisson(μ) = Poisson(λ+μ); two U[0,1] give a triangle.",""],
+[32,1,"Probability generating function","For X with values 0,1,2,…: G(s) = E[sˣ]. Determines the distribution; product for independent sums.","EX = G′(1),  p_k = G⁽ᵏ⁾(0)/k!","Poisson(λ): G(s) = e^(λ(s−1)).","G″(1) = E[X(X−1)], not E[X²]."],
+[33,1,"Moment generating function","M(t) = E[e^(tX)] near 0. Derivatives at 0 give moments; product for independent sums.","E[Xᵏ] = M⁽ᵏ⁾(0)","N(μ,σ²): M(t) = exp(μt + σ²t²/2).","Cauchy has no mgf."],
+[34,2,"Convergence almost surely","Xₙ → X with probability 1: the number sequence Xₙ(ω) converges to X(ω) for almost every ω.","P(lim Xₙ = X) = 1","SLLN: running mean of coin tosses → 1/2 a.s.","Strongest of the three."],
+[35,2,"Convergence in probability","For every ε > 0 the probability of a deviation larger than ε tends to 0.","P(|Xₙ − X| > ε) → 0","WLLN. Counterexample to a.s.: independent Xₙ ~ Bernoulli(1/n).",""],
+[36,2,"Convergence in distribution","cdfs converge, Fₙ(x) → F(x), at every continuity point of F.","Fₙ(x) → F(x)","CLT; Bin(n, λ/n) → Poisson(λ).","Weakest: Xₙ = −Z → Z in distribution only."],
+[37,2,"Distribution of a sample mean","For i.i.d. data with mean μ, variance σ²: X̄ has mean μ, variance σ²/n; exactly N(μ, σ²/n) for normal data.","E X̄ = μ,  Var X̄ = σ²/n","n = 25, σ = 10: SD(X̄) = 2.","Var is σ²/n, SD is σ/√n."],
+[38,2,"Weak Law of Large Numbers","For i.i.d. with finite mean μ, X̄ₙ → μ in probability.","P(|X̄ₙ − μ| > ε) ≤ σ²/(nε²) → 0","Share of heads approaches 1/2.","Proof: Chebyshev."],
+[39,2,"Strong Law of Large Numbers","For i.i.d. with finite mean μ, X̄ₙ → μ almost surely.","P(X̄ₙ → μ) = 1","Monte Carlo integration; frequency interpretation of probability.","Fails for Cauchy (no mean)."],
+[40,2,"Central Limit Theorem","For i.i.d. with finite variance σ² > 0, the standardised sum converges in distribution to N(0,1).","(X̄ₙ − μ)/(σ/√n) → N(0,1)","Sum of 100 dice ≈ N(350, 291.7).","Convergence in distribution, needs finite variance."],
+[41,2,"Approximate distribution of a sample mean","By the CLT, for large n (≈ 30+) X̄ is approximately normal whatever the data distribution.","X̄ ≈ N(μ, σ²/n)","Delivery times mean 30, SD 10, n = 100: X̄ ≈ N(30, 1).","Exact only for normal data."],
+[42,2,"Population parameters","Fixed, usually unknown numbers describing the population distribution (μ, σ², p, λ). Model {F_θ: θ ∈ Θ}.","","True mean height of all students.","Not random (frequentist view)."],
+[43,2,"Sample statistics","Functions of the sample only: sample mean, moments, median, mode, variance S² with n−1. They are random variables.","S² = Σ(Xᵢ − X̄)²/(n−1)","2,3,3,5,7: mean 4, median 3, mode 3, S² = 4.","n−1 makes S² unbiased."],
+[44,2,"Estimators and estimates","Estimator θ̂ = T(X₁,…,Xₙ) is a random rule; an estimate is its value on observed data.","MSE = Var θ̂ + bias²","p̂ = heads/n is an estimator; 0.54 from 54 of 100 is an estimate.",""],
+[45,2,"Method of moments","Equate theoretical moments (functions of θ) to sample moments and solve for θ.","E_θ[Xʲ] = (1/n)Σ Xᵢʲ","U[0,θ]: θ̂ = 2X̄.","Can give impossible values (2X̄ < max Xᵢ)."],
+[46,2,"Maximum likelihood estimator","The θ that maximises the likelihood of the observed data.","L(θ) = Π f_θ(xᵢ),  θ̂ = argmax ln L","Exp(λ): λ̂ = 1/x̄. U[0,θ]: θ̂ = max xᵢ.","Check boundaries; MLE is invariant."],
+[47,2,"Unbiased estimators","E θ̂ = θ for every θ. Bias = E θ̂ − θ.","E θ̂ = θ","X̄ for μ; S² for σ².","S is biased for σ; unbiased ≠ accurate."],
+[48,2,"Consistent estimators","θ̂ₙ → θ in probability as n → ∞. Enough: bias → 0 and variance → 0.","P(|θ̂ₙ − θ| > ε) → 0","X̄ is consistent (WLLN); X₁ alone is not.",""],
+[49,2,"Bayesian estimators","θ is random with a prior; the estimator summarises the posterior, usually the posterior mean (or MAP).","θ̂ = E[θ | data]","Beta(1,1) prior, 7 heads of 10: posterior mean 8/12.",""],
+[50,2,"Prior and posterior distribution","Prior π(θ): beliefs before data. Posterior: updated by Bayes’ formula after data.","π(θ|x) ∝ L(x|θ) π(θ)","Beta(a,b) prior + k of n heads → Beta(a+k, b+n−k).","More data, less influence of the prior."],
+[51,2,"Confidence interval, confidence level","A random interval [L,U] with P(L ≤ θ ≤ U) = 1 − α for all θ; 1 − α is the confidence level.","P_θ(L ≤ θ ≤ U) = 1 − α","95%: about 95% of intervals from repeated samples cover θ.","The interval is random, not θ."],
+[52,2,"CI for the mean, normal, known σ²","Pivot (X̄ − μ)/(σ/√n) ~ N(0,1).","X̄ ± z_(α/2) σ/√n","n=25, x̄=170, σ=10: [166.1, 173.9].","z_0.025 = 1.96."],
+[53,2,"Approx. CI for the mean, known σ²","Any distribution, large n: by the CLT the same pivot is ≈ N(0,1).","X̄ ± z_(α/2) σ/√n","Proportion with σ² ≤ 1/4: p̂ ± z/(2√n).",""],
+[54,2,"CI for the mean, normal, unknown σ²","Replace σ by S; pivot has the t distribution with n−1 d.f.","X̄ ± t_(n−1, α/2) S/√n","n=16, x̄=20, s=4: 20 ± 2.131.","Wider than the z-interval."],
+[55,2,"Student distribution","T = Z/√(V/n), Z ~ N(0,1), V ~ χ²ₙ independent. Symmetric, heavier tails than normal, → N(0,1).","ET = 0,  Var T = n/(n−2)","Appears when σ is replaced by S for normal data.","t₁ is Cauchy."],
+[56,2,"Approx. CI for the mean, unknown σ²","Large n: S is consistent, so (X̄ − μ)/(S/√n) ≈ N(0,1).","X̄ ± z_(α/2) S/√n","540 of 1000: 0.54 ± 0.031.",""],
+[57,2,"CI for the variance, normal","(n−1)S²/σ² ~ χ²ₙ₋₁; invert using its two quantiles.","[(n−1)S²/χ²_upper,  (n−1)S²/χ²_lower]","n=10, s²=4: [1.89, 13.33].","Not symmetric; only for normal data."],
+[58,2,"χ²-distribution","Sum of n squared independent N(0,1). Equals Gamma(n/2, 1/2).","E = n,  Var = 2n","χ²₂ = Exp(1/2).","Sum of independent χ² adds degrees of freedom."],
+[59,3,"Null hypothesis and alternative","H₀: θ ∈ Θ₀ is the default (no effect); H₁: θ ∈ Θ₁ is what we seek evidence for. Simple/composite; one/two-sided.","H₀: μ = μ₀  vs  H₁: μ ≠ μ₀","Drug: H₀: μ = 120 vs H₁: μ < 120.","We “fail to reject”, never “accept” H₀."],
+[60,3,"Type I and type II errors","Type I: reject a true H₀ (prob. α). Type II: keep a false H₀ (prob. β).","","Fire alarm: false alarm vs missed fire.","For fixed n, lowering α raises β."],
+[61,3,"Size (significance level)","Largest probability of type I error over H₀; level α means size ≤ α.","α = sup over Θ₀ of P_θ(reject)","Reject when |Z| > 1.96: size 0.05.",""],
+[62,3,"Power function, power","π(θ) = P_θ(reject H₀). On H₁ it is the power 1 − β(θ).","power = 1 − β","One-sided z-test, n=25, σ=1: power at μ=0.5 ≈ 0.80.","Grows with n, effect size, α."],
+[63,3,"p-value","Probability under H₀ of a statistic at least as extreme as observed; smallest α at which we reject.","two-sided: p = P_H₀(|T| ≥ |t_obs|)","z = 2.3: p = 0.021.","Not P(H₀ is true). Two-sided: ×2."],
+[64,3,"z- and t-tests","Tests for the mean of normal data: Z with known σ (N(0,1)), T with S (t with n−1 d.f.).","T = (X̄ − μ₀)/(S/√n) ~ tₙ₋₁","n=16, x̄=497, s=6, μ₀=500: T = −2, not rejected at 5%.","Denominator is the standard error S/√n."],
+[65,3,"χ²- and F-tests","Variance tests for normal data: χ² for one variance, F = S₁²/S₂² for two.","(n−1)S²/σ₀² ~ χ²ₙ₋₁,   S₁²/S₂² ~ F(m−1, n−1)","n=11, s²=7, σ₀²=4: χ² = 17.5 < 18.31.","Very sensitive to non-normality."],
+[66,3,"Kolmogorov–Smirnov test","Goodness of fit to a continuous F₀ via the largest distance between empirical and hypothesised cdf.","Dₙ = sup |Fₙ(x) − F₀(x)|","Are 50 waiting times Exp(1)? Critical ≈ 1.36/√50.","F₀ must be fully specified."],
+[67,3,"Linear regression model","Yᵢ = β₀ + β₁xᵢ + εᵢ, εᵢ i.i.d. N(0,σ²). Least squares estimates.","β̂₁ = Sxy/Sxx,  β̂₀ = Ȳ − β̂₁x̄","Score vs study hours: β̂₁ = 4 points per hour.","Linear in parameters; association, not causation."],
+[68,3,"Regression variance","σ² = Var εᵢ, scatter around the true line; estimated by SSR/(n−2).","s² = Σ(Yᵢ − Ŷᵢ)²/(n−2)","SSR = 50, n = 12: s² = 5.","n−2: two parameters estimated."],
+[69,3,"Sum of squared residuals","Residuals eᵢ = Yᵢ − Ŷᵢ; SSR = Σeᵢ², minimised by least squares.","SSR = Σ(Yᵢ − β̂₀ − β̂₁xᵢ)²","Σeᵢ = 0 and Σxᵢeᵢ = 0.","Names differ: RSS, SSE."],
+[70,3,"Determination coefficient","R² = share of the variance of Y explained by the regression.","R² = 1 − SSR/SST","R² = 0.64: 64% explained, r = 0.8.","High R² ≠ correct model."],
+[71,4,"Markov chain","Sequence Xₙ on a countable state space where the future depends on the past only through the present.","P(Xₙ₊₁=j | Xₙ=i, past) = pᵢⱼ","Weather sunny/rainy; random walk; PageRank.",""],
+[72,4,"Transition probability matrix","P = (pᵢⱼ), non-negative, rows sum to 1. n-step probabilities are Pⁿ.","π⁽ⁿ⁾ = π⁽⁰⁾Pⁿ","P = [[0.8,0.2],[0.4,0.6]]: P(rain in 2 days | sun) = 0.28.","Rows sum to 1, not columns."],
+[73,4,"Recurrent state","From i the chain returns to i with probability 1 (hence infinitely often). Positive or null recurrent.","Σₙ pᵢᵢ⁽ⁿ⁾ = ∞","Finite irreducible chain: all states recurrent.",""],
+[74,4,"Transient state","Return probability < 1; visited finitely many times.","Σₙ pᵢᵢ⁽ⁿ⁾ < ∞","Gambler’s ruin: states 1,…,N−1.",""],
+[75,4,"Absorbing state","pᵢᵢ = 1: once entered, never left.","pᵢᵢ = 1","0 and N in gambler’s ruin.","Absorption probabilities by first-step analysis."],
+[76,4,"Structure of a Markov chain","Communicating classes, closed classes, irreducibility, period d(i) = gcd{n: pᵢᵢ⁽ⁿ⁾ > 0}. S = transient states ∪ closed recurrent classes.","","Gambler’s ruin: {0}, {N} closed; {1,…,N−1} transient.","Recurrence is a class property."],
+[77,4,"Limiting distribution","Stationary π solves π = πP. For irreducible, aperiodic, positive recurrent chains it is unique and pᵢⱼ⁽ⁿ⁾ → πⱼ.","π = πP,  Σπᵢ = 1,  πⱼ = 1/mⱼ","Weather chain: π = (2/3, 1/3).","Periodic chains: stationary but no limit."],
+[78,4,"Poisson process","N(0)=0, independent increments, N(t+s) − N(s) ~ Poisson(λt).","P(1 arrival in h) = λh + o(h)","Customers, calls, radioactive decays.",""],
+[79,4,"Distribution of arrival times","Interarrival times i.i.d. Exp(λ); n-th arrival time Sₙ ~ Gamma(n, λ).","P(T₁ > t) = P(N(t) = 0) = e^(−λt)","4 buses/hour: first in 15 min on average, third in 45.","Sₙ ≤ t ⇔ N(t) ≥ n."],
+[80,4,"Distribution of the number of arrivals","Count in any interval of length t is Poisson(λt); disjoint intervals independent.","P(N(t)=k) = e^(−λt)(λt)ᵏ/k!","3 calls/min: P(5 calls in 2 min) ≈ 0.16.","Parameter is λt, not λ."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let marks={};try{marks=JSON.parse(localStorage.getItem("ps-marks")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("ps-marks",JSON.stringify(marks))}catch(e){}};
+let sec=-1,onlyBad=false,order=C.map((c,i)=>i),deck=[],pos=0,open=false;
+function build(){deck=order.filter(i=>(sec<0||C[i][1]===sec)&&(!onlyBad||marks[C[i][0]]!=="ok"));if(pos>=deck.length)pos=0;open=false;render()}
+function chips(){$("chips").innerHTML=["All 80",...S].map((n,i)=>`<button data-s="${i-1}" aria-pressed="${sec===i-1}">${esc(n)}</button>`).join("")}
+function render(){
+const tot=C.filter(c=>sec<0||c[1]===sec),ok=tot.filter(c=>marks[c[0]]==="ok").length,bad=tot.filter(c=>marks[c[0]]==="bad").length;
+$("bar").innerHTML=`<i style="width:${ok/tot.length*100}%;background:var(--ok)"></i><i style="width:${bad/tot.length*100}%;background:var(--bad)"></i>`;
+$("stat").innerHTML=`<span>${deck.length?pos+1:0} of ${deck.length}</span><span>Know ${ok} · Repeat ${bad} · New ${tot.length-ok-bad}</span>`;
+$("only").setAttribute("aria-pressed",onlyBad);$("only").textContent=onlyBad?"Show all cards":"Only cards to repeat";
+if(!deck.length){$("stage").innerHTML=`<div class="empty">Nothing left here. Every card in this set is marked as known.</div>`;return}
+const c=C[deck[pos]],m=marks[c[0]];
+$("stage").innerHTML=`<div class="card${open?" open":""}" id="card" tabindex="0" role="button" aria-label="Flip card">
+<div class="top"><span class="num">#${c[0]}</span><span>${esc(S[c[1]])}${m?" · "+(m==="ok"?"known":"repeat"):""}</span></div>
+<div class="term">${esc(c[2])}</div><div class="hint">Say the definition and an example out loud, then tap to check.</div>
+<div class="back"><p class="def">${esc(c[3])}</p>${c[4]?`<div class="f">${esc(c[4])}</div>`:""}<p class="ex"><b>Example.</b> ${esc(c[5])}</p>${c[6]?`<p class="tip">Watch out: ${esc(c[6])}</p>`:""}</div></div>`;
+$("card").onclick=flip;}
+function flip(){open=!open;render()}
+function go(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;open=false;render()}
+function mark(v){if(!deck.length)return;marks[C[deck[pos]][0]]=v;save();if(onlyBad&&v==="ok"){deck.splice(pos,1);if(pos>=deck.length)pos=0;open=false;render()}else go(1)}
+$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;sec=+b.dataset.s;pos=0;chips();build()};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("ok").onclick=()=>mark("ok");$("bad").onclick=()=>mark("bad");
+$("shuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;build()};
+$("only").onclick=()=>{onlyBad=!onlyBad;pos=0;build()};
+$("reset").onclick=()=>{marks={};save();build()};
+document.addEventListener("keydown",e=>{if(e.target.closest("button"))return;if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key==="1")mark("bad");else if(e.key==="2")mark("ok")});
+chips();build();
+}
+</script>
+</body>
+</html>

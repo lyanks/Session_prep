@@ -25,7 +25,7 @@ window.SECTIONS = [
     emoji: "🗓️",
     description: "Загальний розклад і стратегія на всю сесію.",
     items: [
-      { title: "Підготовка до сесії — грудень 2026", url: "https://claude.ai/artifact/KYMuZ6EYVzazHkQ6vwWoHg", type: "doc", note: "Розклад іспитів, формат і бали за кожен предмет, з чого почати", tag: "почни тут" },
+      { title: "Підготовка до сесії — грудень 2026", url: "files/plan/session-plan.pdf", type: "pdf", note: "Розклад іспитів, формат і бали за кожен предмет, з чого почати", tag: "почни тут" },
     ],
   },
   {
@@ -34,12 +34,12 @@ window.SECTIONS = [
     emoji: "🎲",
     description: "Іспит — чт 17.12. Допуск, усний і фінальний іспит: означення, картки, задачі з розв'язками й тренажери.",
     items: [
-      { title: "Відповіді до усного іспиту", url: "https://claude.ai/artifact/PL1HnKdZ6CZZdKrZCLvsNi", type: "link", note: "Означення й відповіді на питання усного іспиту (від Ляни)", tag: "важливо" },
-      { title: "P&S definition flashcards", url: "https://claude.ai/artifact/AR4V95gVMEp1AG7YHoJj8a", type: "link", note: "80 карток з означеннями за темами, з позначками «знаю / повторити» (від Юлі)" },
+      { title: "Відповіді до усного іспиту", url: "files/probability/oral-exam-answers.pdf", type: "pdf", note: "Відповіді на питання усного іспиту, задачі, два пробні варіанти й шпаргалка до тестів (PDF, 84 с., від Ляни)", tag: "важливо" },
+      { title: "P&S definition flashcards", url: "files/probability/definition-flashcards.html", type: "doc", note: "80 карток з означеннями за темами, з позначками «знаю / повторити» (від Юлі)" },
       { title: "Probability admission test prep", url: "files/probability/admission-test-prep.html", type: "doc", note: "Допуск: 12 означень дослівно, задачі з відео, 5 варіантів з розв'язками, тренажер" },
       { title: "P&S final exam trainer", url: "files/probability/final-trainer/index.html", type: "doc", note: "Фінальний іспит: означення, формули, усні питання й 4 блоки задач" },
-      { title: "Markov chains: умови задач", url: "https://drive.google.com/file/d/1WgNEhWvHXuO0idpi6FnBPQm9c2vek_Qa/view", type: "pdf", note: "Задачі з консультації: три Heads поспіль, гра Аліси й Боба з кубиком" },
-      { title: "Markov chains: розв'язки", url: "https://claude.ai/artifact/G64MSf4Rf7qmRbbq7o3Qei", type: "link", note: "Консультація магістра: умови й покрокові розв'язки задач з PDF вище" },
+      { title: "Markov chains: умови задач", url: "files/probability/markov-chains-problems.pdf", type: "pdf", note: "Задачі з консультації: три Heads поспіль, гра Аліси й Боба з кубиком" },
+      { title: "Markov chains: розв'язки", url: "files/probability/markov-chains-solutions.pdf", type: "pdf", note: "Консультація магістра: умови й покрокові розв'язки задач з PDF вище" },
     ],
   },
   {
