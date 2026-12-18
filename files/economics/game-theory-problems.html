@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EA: теорія ігор по задачах</title>
+<meta name="claude:search" content="Розбір семінарських задач з теорії ігор, тижні 1–5: рівноваги Неша, змішані стратегії, дерева гри, торги і поділ витрат. Для кожної задачі коротка суть, метод, таблиця виграшів з позначеними найкращими відповідями і блок «що написати на іспиті». Конспект для підготовки до іспиту.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--card:light-dark(#fff,#0f1b3d);--ink:light-dark(#121a2e,#e8ecf6);--mut:light-dark(#5a6380,#9aa5c4);--band:#0b1f4b;--acc:#e0115f;--row:#1d6fd6;--col:#c2410c;--ne:#22a05a;--ln:light-dark(#d5dae6,#24315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff;padding:36px 16px 28px}
+header .in,main{max-width:900px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{max-width:62ch;color:#c9d3ef;margin:12px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#e6ebfa}
+.key b{font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #20366e}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:#1a3170}
+nav a:focus-visible,nav a:hover{background:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header><div class="in">
+<h1>Теорія ігор: кожна задача семінару</h1>
+<p>Тижні 1–5. На кожну задачу: суть, метод, розв'язок у таблиці чи дереві і що написати на іспиті.</p>
+<div class="key"><span><b style="color:#7fb3ff">синє</b> — найкраща відповідь гравця рядків</span><span><b style="color:#ffab7a">помаранчеве</b> — найкраща відповідь гравця стовпців</span><span><b style="color:#6fe0a0">зелена рамка</b> — NE</span></div>
+</div></header>
+<nav><div class="scroll"><a href="#w1">Тиждень 1–2</a><a href="#w2">Тиждень 2–3</a><a href="#w3">Тиждень 3–4</a><a href="#w4">Тиждень 4–5</a></div></nav>
+
+<style>
+main{padding:8px 16px 60px}
+.wk{font-size:clamp(26px,4.5vw,36px);margin:40px 0 6px;color:var(--ink)}
+.wk+p{color:var(--mut);margin:0 0 8px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px 20px 16px;margin:16px 0}
+.q h3{font-size:21px;margin-bottom:10px}
+.q h3 small{font:600 14px "Red Hat Text",sans-serif;color:var(--acc);display:block;margin-bottom:4px}
+.ess{font-size:17px;margin:0 0 10px}
+.ess b{color:var(--acc)}
+ol.m{margin:6px 0 12px;padding-left:22px}ol.m li{margin:2px 0}
+table.g{border-collapse:collapse;margin:10px 0 12px;font-size:15px}
+.g td,.g th{border:1px solid var(--ln);padding:8px 12px;text-align:center;white-space:nowrap}
+.g th{font-weight:600;background:light-dark(#f2f4fa,#16234a)}
+.g .who{color:var(--mut);font-weight:400;font-size:13px}
+.r{color:var(--row);font-weight:700;text-decoration:underline}
+.c{color:var(--col);font-weight:700;text-decoration:underline}
+:root:not([data-theme=light]) .r{color:light-dark(var(--row),#7fb3ff)}:root:not([data-theme=light]) .c{color:light-dark(var(--col),#ffab7a)}
+:root[data-theme=dark] .r{color:#7fb3ff}:root[data-theme=dark] .c{color:#ffab7a}
+.ne{outline:2.5px solid var(--ne);outline-offset:-3px;background:light-dark(#e6f6ed,#0f3324)}
+.x{opacity:.35;text-decoration:line-through}
+.ex{border-left:4px solid var(--acc);background:light-dark(#fff4f8,#2a1030);border-radius:0 10px 10px 0;padding:12px 14px;margin:12px 0 8px}
+.ex h4{margin:0 0 6px;font:700 15px "Red Hat Display",sans-serif;color:var(--acc)}
+.ex p{margin:4px 0}
+.tex{margin:6px 0;overflow-x:auto}
+.empty{font-size:14px;color:var(--mut);margin:6px 0 0}
+.empty b{color:var(--ink)}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{padding:6px 10px;border-left:3px solid var(--row);margin:4px 0;background:light-dark(#f4f7fd,#13214a);border-radius:0 8px 8px 0}
+</style>
+<main>
+
+<!-- ============ WEEK 1-2 ============ -->
+<h2 class="wk" id="w1">Тиждень 1–2</h2>
+<p>Рівноваги Неша, домінування, повторювані ігри, дерева.</p>
+
+<section class="q"><h3><small>Q1</small>Mork і Mindy</h3>
+<p class="ess"><b>Суть:</b> NE — клітинка, де кожен уже обрав найкраще у відповідь на вибір іншого.</p>
+<ol class="m"><li>У кожному стовпці підкресли найбільше перше число (Mork).</li><li>У кожному рядку підкресли найбільше друге число (Mindy).</li><li>Обидва підкреслення в одній клітинці — NE.</li></ol>
+<div class="scroll"><table class="g"><tr><th class="who">Mork \ Mindy</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr><th>A</th><td>80, <span class="c">30</span></td><td>0, 20</td><td><span class="r">20</span>, 20</td></tr>
+<tr><th>B</th><td>85, 15</td><td class="ne"><span class="r">20</span>, <span class="c">20</span></td><td>5, 5</td></tr>
+<tr><th>C</th><td class="ne"><span class="r">95</span>, <span class="c">25</span></td><td>5, <span class="c">25</span></td><td>5, <span class="c">25</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Dominant strategy немає: найкраща відповідь Mork змінюється (X→C, Y→B, Z→A), у Mindy теж (A→X, B→Y).</p>
+<p><b>(b)</b> Strictly dominated немає. Для Mindy Z weakly dominated стратегією Y (20 ≥ 20, 20 &gt; 5, 25 = 25).</p>
+<p><b>(c)</b> Pure NE: (B, Y) = (20, 20) і (C, X) = (95, 25).</p>
+<p><b>(d)</b> Нічого не зміниться: проти X Mork однаково обирає C (95 &gt; 80), тому гра в (A, X) не потрапляє.</p></div>
+<p class="empty"><b>Голова порожня?</b> Підкреслюй найкращі відповіді, дві риски в клітинці = NE.</p></section>
+
+<section class="q"><h3><small>Q2</small>Joint venture: Effort / No Effort (повторювана гра)</h3>
+<p class="ess"><b>Суть:</b> раз — обидва ліняться (dilemma); вічно — співпраця тримається, якщо майбутнє важить достатньо (ставка r мала).</p>
+<div class="scroll"><table class="g"><tr><th class="who">You \ Other</th><th>Effort</th><th>No Effort</th></tr>
+<tr><th>Effort</th><td>25, 25</td><td>0, <span class="c">50</span></td></tr>
+<tr><th>No Effort</th><td><span class="r">50</span>, 0</td><td class="ne"><span class="r">10</span>, <span class="c">10</span></td></tr></table></div>
+<ol class="m"><li>Порівняй «співпрацюю завжди» з «обману раз, а далі покарання назавжди».</li><li>Вічний потік X на рік (з наступного) коштує X/r.</li><li>Розв'яжи нерівність відносно r.</li></ol>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> No Effort — dominant для обох (50 &gt; 25, 10 &gt; 0). NE = (No Effort, No Effort) = (10, 10), але (25, 25) краще для обох → prisoner's dilemma.</p>
+<p><b>(b)</b> Grim trigger:</p>
+<div class="tex">\[25+\frac{25}{r}\;\ge\;50+\frac{10}{r}\;\Rightarrow\;\frac{15}{r}\ge 25\;\Rightarrow\; r\le 0.6=60\%\]</div>
+<p><b>(c)</b> Дуже ймовірно: співпраця тримається навіть при ставці до 60%, а реальні ставки значно нижчі.</p>
+<p><b>(d)</b> Обман помічають через 2 роки → 50 отримуєш двічі:</p>
+<div class="tex">\[25+\frac{25}{r}\;\ge\;50+\frac{50}{1+r}+\frac{10}{r(1+r)}\;\Rightarrow\; r\le 26.5\%\]</div>
+<p>Межа нижча → співпраця <b>менш</b> імовірна: обман довше вигідний, покарання приходить пізніше.</p></div>
+<p class="empty"><b>Голова порожня?</b> «Співпраця вічно ≥ обман зараз + покарання потім», вічний потік = X/r.</p></section>
+
+<section class="q"><h3><small>Q3</small>Max і Sally обирають ресторан</h3>
+<p class="ess"><b>Суть:</b> backward induction — Max спершу думає, що обере Sally, і лише потім викреслює.</p>
+<ul class="steps"><li>Max викреслює A → Sally з {B, C} обирає <b>B</b></li><li>Max викреслює B → Sally з {A, C} обирає <b>A</b></li><li>Max викреслює C → Sally з {A, B} обирає <b>B</b></li><li>Max: результати B, A, B → краще A → <b>викреслює B</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Дерево: Max (3 гілки: eliminate A / B / C) → у кожній Sally (2 гілки — дві решта ресторанів).</p>
+<p><b>(b)</b> Не стратегічно Max викреслює C → Sally обирає B. Результат <b>B</b>.</p>
+<p><b>(c)</b> SPE: Max викреслює B; Sally обирає B (після «−A»), A (після «−B»), B (після «−C»). Результат <b>A</b>.</p>
+<p><b>(d)</b> Так, відрізняються: викреслювати C марно, Sally його й так не обере. Стратегічно Max прибирає B — улюблений варіант Sally.</p></div>
+<p class="empty"><b>Голова порожня?</b> Почни з кінця дерева: що обере останній гравець?</p></section>
+
+<section class="q"><h3><small>Q4</small>Up / Middle / Down (те саме, що Q1 тижня 2–3)</h3>
+<p class="ess"><b>Суть:</b> IEDS — по черзі викреслюємо строго доміновані стратегії, поки не лишиться одна клітинка.</p>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>Left</th><th>Middle</th><th class="x">Right</th></tr>
+<tr><th>Up</th><td><span class="r">1</span>, 2</td><td>3, <span class="c">5</span></td><td class="x">2, 1</td></tr>
+<tr><th class="x">Middle</th><td class="x">0, 4</td><td class="x">2, 1</td><td class="x">3, 0</td></tr>
+<tr><th>Down</th><td>−1, 1</td><td class="ne"><span class="r">4</span>, <span class="c">3</span></td><td class="x">0, 2</td></tr></table></div>
+<ol class="m"><li>Right строго гірша за Middle для P2 (5 &gt; 1, 1 &gt; 0, 3 &gt; 2) → викреслюємо.</li><li>Без Right рядок Middle гірший за Up для P1 (1 &gt; 0, 3 &gt; 2) → викреслюємо.</li><li>Тепер Left гірша за Middle для P2 (5 &gt; 2, 3 &gt; 1) → викреслюємо.</li><li>Лишились Up/Down проти Middle: P1 обирає Down (4 &gt; 3).</li></ol>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Dominant strategy немає ні в кого: найкраща відповідь залежить від суперника.</p>
+<p><b>(b)</b> Так: Right строго домінована Middle для P2. Після її викреслення Middle домінована Up для P1, далі Left — Middle для P2.</p>
+<p><b>(c)</b> NE = (Down, Middle) = (4, 3).</p></div>
+<p class="empty"><b>Голова порожня?</b> Шукай стратегію, яка гірша за іншу в кожному стовпці/рядку, і викреслюй.</p></section>
+
+<section class="q"><h3><small>Q5</small>Готелі Захар Беркут і Веза Відмедзя</h3>
+<p class="ess"><b>Суть:</b> (a) Київ найприбутковіший, тож він домінантний; (b) VV хоче опинитися там же, де ZB, а ZB — в іншому місті → лише змішана рівновага.</p>
+<p>Виграш = місто, де рекламуєшся сам, повністю + міста, де обидва або ніхто, навпіл. Наприклад (K, K): 75 + 45 + 36 = 156.</p>
+<div class="scroll"><table class="g"><tr><th class="who">(a) ZB \ VV</th><th>Київ</th><th>Львів</th><th>Одеса</th></tr>
+<tr><th>Київ</th><td class="ne"><span class="r">156</span>, <span class="c">156</span></td><td><span class="r">186</span>, 126</td><td><span class="r">195</span>, 117</td></tr>
+<tr><th>Львів</th><td>126, <span class="c">186</span></td><td>156, 156</td><td>165, 147</td></tr>
+<tr><th>Одеса</th><td>117, <span class="c">195</span></td><td>147, 165</td><td>156, 156</td></tr></table></div>
+<div class="scroll"><table class="g"><tr><th class="who">(b) 30/70</th><th>Київ</th><th>Львів</th><th>Одеса</th></tr>
+<tr><th>Київ</th><td>93.6, <span class="c">218.4</span></td><td><span class="r">171.6</span>, 140.4</td><td><span class="r">177</span>, 135</td></tr>
+<tr><th>Львів</th><td><span class="r">111.6</span>, 200.4</td><td>93.6, <span class="c">218.4</span></td><td>135, 177</td></tr>
+<tr><th>Одеса</th><td>99, 213</td><td>117, 195</td><td>93.6, <span class="c">218.4</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Київ — dominant strategy для обох. NE = (Київ, Київ), по 156 тис.</p>
+<p><b>(b)</b> Чистої NE немає (немає клітинки з двома рисками). Одеса в рівновазі не використовується. Змішуємо Київ/Львів. Ймовірності ZB (p — Київ) рахуємо з байдужості VV:</p>
+<div class="tex">\[218.4p+200.4(1-p)=140.4p+218.4(1-p)\Rightarrow p=\tfrac{3}{16}=0.1875\]</div>
+<div class="tex">\[93.6q+171.6(1-q)=111.6q+93.6(1-q)\Rightarrow q=\tfrac{13}{16}=0.8125\]</div>
+<p>ZB: Київ 0.1875, Львів 0.8125. VV: Київ 0.8125, Львів 0.1875. Очікувано ZB ≈ 108.2, VV ≈ 203.8 тис.</p></div>
+<p class="empty"><b>Голова порожня?</b> Порахуй одну клітинку вголос (своє місто повністю, решта навпіл) і знайди домінантне місто.</p></section>
+
+<section class="q"><h3><small>Q6</small>Будівництво готелів Big і Small</h3>
+<p class="ess"><b>Суть:</b> гра з постійною сумою (24) → шукаємо сідлову точку: maximin = minimax.</p>
+<div class="scroll"><table class="g"><tr><th class="who">Виграш фірми 1</th><th>B</th><th>S</th><th>Coop</th><th>min рядка</th></tr>
+<tr><th>B</th><td class="ne">12</td><td>15</td><td>13.5</td><td><b>12</b></td></tr>
+<tr><th>S</th><td>9</td><td>12</td><td>14.7</td><td>9</td></tr>
+<tr><th>Coop</th><td>10.5</td><td>9.3</td><td>12</td><td>9.3</td></tr>
+<tr><th>max стовпця</th><td><b>12</b></td><td>15</td><td>14.7</td><td></td></tr></table></div>
+<p>Приклади: (B, Coop) = 0.6·15 + 0.5·9 = 13.5; (S, Coop) = 0.8·9 + 0.5·15 = 14.7; (B, B) = 24/2 = 12. Фірма 2 отримує 24 − це число.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Maximin фірми 1 = 12 (рядок B), minimax = 12 (стовпець B) → сідлова точка (B, B). Обидві фірми подають заявку на Big і отримують по <b>12 млн</b>.</p></div>
+<p class="empty"><b>Голова порожня?</b> Мінімум кожного рядка, максимум кожного стовпця; де збігаються — відповідь.</p></section>
+
+<section class="q"><h3><small>Q7</small>Обмін акціями, щоб вийти з prisoner's dilemma</h3>
+<p class="ess"><b>Суть:</b> маючи x% чужої фірми, ти отримуєш частку і її прибутку → обманювати стає менш вигідно.</p>
+<div class="scroll"><table class="g"><tr><th class="who">Firm 1 \ Firm 2</th><th>Low</th><th>High</th></tr>
+<tr><th>Low</th><td>40, 40</td><td>65, 35</td></tr><tr><th>High</th><td>35, 65</td><td class="ne">60, 60</td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<div class="tex">\[\text{payoff}_1=(1-x)\,\pi_1+x\,\pi_2\]</div>
+<p>(High, High) має бути NE: відхилення в Low не вигідне.</p>
+<div class="tex">\[(1-x)\cdot 65+x\cdot 35\le 60\;\Rightarrow\;65-30x\le 60\;\Rightarrow\;x\ge \tfrac16\approx16.7\%\]</div>
+<p>Мінімум <b>x = 17%</b>. CEO фірми 1 очікує <b>60</b> (у (High, High) обидва мають по 60).</p></div>
+<p class="empty"><b>Голова порожня?</b> Новий виграш = (1−x)·свій + x·чужий; вимагай, щоб Low не був вигідніший за 60.</p></section>
+
+<section class="q"><h3><small>Q8</small>Sensodyne / Colgate: яке x дає prisoner's dilemma?</h3>
+<div class="scroll"><table class="g"><tr><th class="who">Sensodyne \ Colgate</th><th>Advertise</th><th>Don't</th></tr>
+<tr><th>Advertise</th><td>5, 5</td><td>2, 6</td></tr><tr><th>Don't</th><td>6, 2</td><td>3, x</td></tr></table></div>
+<p class="ess"><b>Суть:</b> PD = (1) в обох є dominant strategy «зрадити» і (2) рівновага гірша для обох за співпрацю.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Sensodyne: Don't dominant (6 &gt; 5, 3 &gt; 2). Colgate: Don't dominant, якщо 6 &gt; 5 (так) і <b>x &gt; 2</b>.</p>
+<p>(Don't, Don't) = (3, x) має бути гірше за (5, 5) для обох: <b>x &lt; 5</b>.</p>
+<p>Відповідь: <b>2 &lt; x &lt; 5</b>.</p></div></section>
+
+<section class="q"><h3><small>Q9–Q10</small>Теоретичні</h3>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>Q9.</b> Відповідь <b>1</b>: strategy — повний план дій гравця в грі (що робити в кожній ситуації).</p>
+<p><b>Q10.</b> Погроза <b>некредитна</b>: якщо Lufthansa вже зайшла, цінова війна коштує British Airways більше, ніж поділ ринку. Тож коли прийде час, BA не захоче її виконувати. Backward induction → Lufthansa заходить, BA пристосовується.</p></div></section>
+
+<!-- ============ WEEK 2-3 ============ -->
+<h2 class="wk" id="w2">Тиждень 2–3</h2>
+<p>Змішані стратегії, повторювана PD, дерева.</p>
+
+<section class="q"><h3><small>Q1</small>Гра 3×3 (A/B/C)</h3>
+<p>Це та сама матриця, що Q4 тижня 1–2 (Up = A, Middle = B, Down = C). Відповідь: dominant немає; C (стовпець) строго домінована B для P2; IEDS → <b>NE (C, B) = (4, 3)</b>.</p></section>
+
+<section class="q"><h3><small>Q2</small>Rock, Paper, Scissors (те саме — Q3 тижня 3–4)</h3>
+<p class="ess"><b>Суть:</b> будь-яка чиста стратегія програє якійсь іншій → чистої NE немає, лише рівна суміш.</p>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>Rock</th><th>Paper</th><th>Scissors</th></tr>
+<tr><th>Rock</th><td>0, 0</td><td>−1, <span class="c">1</span></td><td><span class="r">1</span>, −1</td></tr>
+<tr><th>Paper</th><td><span class="r">1</span>, −1</td><td>0, 0</td><td>−1, <span class="c">1</span></td></tr>
+<tr><th>Scissors</th><td>−1, <span class="c">1</span></td><td><span class="r">1</span>, −1</td><td>0, 0</td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Жодної клітинки з двома рисками → чистої NE немає. Змішана: кожен грає R, P, S з імовірністю <b>1/3</b>. Тоді кожна стратегія суперника дає очікувано 1/3·(0 + 1 − 1) = 0 → він байдужий. Очікуваний виграш 0.</p></div></section>
+
+<section class="q"><h3><small>Q3</small>Prisoner's dilemma, 5 разів поспіль</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>Cooperate</th><th>Cheat</th></tr>
+<tr><th>Cooperate</th><td>10, 10</td><td>0, <span class="c">12</span></td></tr>
+<tr><th>Cheat</th><td><span class="r">12</span>, 0</td><td class="ne"><span class="r">5</span>, <span class="c">5</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Cheat — dominant для обох (12 &gt; 10, 5 &gt; 0). NE = (Cheat, Cheat) = (5, 5), хоча (10, 10) краще для обох.</p>
+<p><b>(b)</b> Ні. У 5-му раунді майбутнього нема → обидва обманюють. Тоді й у 4-му співпраця нічого не дає → обман, і так до 1-го (backward induction). Співпраця можлива лише при нескінченній грі чи невідомому кінці.</p></div>
+<p class="empty"><b>Голова порожня?</b> «Відомий кінець → розмотуємо з кінця → обман у кожному раунді».</p></section>
+
+<section class="q"><h3><small>Q4</small>Шериф і злочинець</h3>
+<p class="ess"><b>Суть:</b> ймовірність гравця підбирається так, щоб <b>суперник</b> був байдужий.</p>
+<div class="scroll"><table class="g"><tr><th class="who">Criminal \ Sheriff</th><th>East</th><th>West</th></tr>
+<tr><th>East</th><td>0, <span class="c">1000</span></td><td><span class="r">1</span>, 0</td></tr>
+<tr><th>West</th><td><span class="r">0.5</span>, 0</td><td>0, <span class="c">500</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Чистої NE немає. p — злочинець іде East; q — шериф стереже East.</p>
+<div class="tex">\[\text{шериф байдужий: }1000p=500(1-p)\Rightarrow p=\tfrac13\]</div>
+<div class="tex">\[\text{злочинець байдужий: }1-q=0.5q\Rightarrow q=\tfrac23\]</div>
+<p>NE: злочинець East 1/3, West 2/3; шериф East 2/3, West 1/3.</p>
+<p><b>(b)</b> Шанс втечі = 1 − q = <b>1/3</b>.</p>
+<p><b>(c)</b> Бонус = 1000·p = <b>333.3</b>.</p>
+<p><b>(d)</b> Ймовірності не змінюються: 2000p = 1000(1 − p) дає те саме p = 1/3, а q залежить лише від виграшів злочинця. Шанс втечі той самий (1/3), бонус подвоюється до 666.7. Ефективніше шериф не працює.</p></div>
+<p class="empty"><b>Голова порожня?</b> «Моя ймовірність робить суперника байдужим» — прирівняй два його очікувані виграші.</p></section>
+
+<section class="q"><h3><small>Q5</small>AAA і BBB: ціна чи реклама</h3>
+<div class="scroll"><table class="g"><tr><th class="who">AAA \ BBB</th><th>Low price</th><th>Advert.</th></tr>
+<tr><th>Low price</th><td>10, 20</td><td><span class="r">20</span>, <span class="c">30</span></td></tr>
+<tr><th>Advert.</th><td><span class="r">15</span>, <span class="c">25</span></td><td>5, 15</td></tr></table></div>
+<p>Тут ти бачиш дві чисті NE: (Low, Adv) і (Adv, Low). Задача просить змішану.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> p — AAA обирає Low, q — BBB обирає Low.</p>
+<div class="tex">\[\text{BBB байдужа: }20p+25(1-p)=30p+15(1-p)\Rightarrow p=0.5\]</div>
+<div class="tex">\[\text{AAA байдужа: }10q+20(1-q)=15q+5(1-q)\Rightarrow q=0.75\]</div>
+<p><b>(b)</b> AAA: 10·0.75 + 20·0.25 = <b>12.5</b>; BBB: 20·0.5 + 25·0.5 = <b>22.5</b> млн.</p>
+<p><b>(c)</b> Обидві рекламуються: 0.5 · 0.25 = <b>0.125</b>.</p></div></section>
+
+<section class="q"><h3><small>Q6</small>Chicken (Swerve / Stay)</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>Stay</th><th>Swerve</th></tr>
+<tr><th>Stay</th><td>−6, −6</td><td class="ne"><span class="r">2</span>, <span class="c">−2</span></td></tr>
+<tr><th>Swerve</th><td class="ne"><span class="r">−2</span>, <span class="c">2</span></td><td>1, 1</td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Ні: проти Stay краще Swerve (−2 &gt; −6), проти Swerve краще Stay (2 &gt; 1).</p>
+<p><b>(b)</b> P2: Stay 1/5, Swerve 4/5.</p>
+<div class="tex">\[\text{Stay}: \tfrac15(-6)+\tfrac45(2)=0.4\qquad \text{Swerve}: \tfrac15(-2)+\tfrac45(1)=0.4\]</div>
+<p>Однаково → P1 байдужий.</p>
+<p><b>(c)</b> Аварія = обидва Stay: 1/5 · 1/5 = <b>0.04</b>.</p>
+<p><b>(d)</b> Гра Chicken (hawk–dove, anti-coordination): дві чисті NE (Stay, Swerve), (Swerve, Stay) + змішана.</p></div></section>
+
+<section class="q"><h3><small>Q7–Q9</small>Дерева: backward induction</h3>
+<p class="ess"><b>Суть:</b> починаємо з останніх ходів; кожен гравець обирає гілку, яка дає <b>йому</b> більше; результат «підтягуємо» вгору.</p>
+<h3 style="font-size:17px;margin:12px 0 4px">Q7</h3>
+<ul class="steps"><li>B (після N): t → 2, b → 1 → <b>t</b>, тобто (0, 2)</li><li>A: N → 0, S → 1 → <b>S</b></li></ul>
+<h3 style="font-size:17px;margin:12px 0 4px">Q8 (три гравці)</h3>
+<ul class="steps"><li>A після b: N → 2, S → 0 → <b>N</b> (2, 3, 2)</li><li>A після d: N → 1, S → 0 → <b>N</b> (1, 2, 4)</li><li>B: t → 1, b → 3 → <b>b</b>; C: u → 3, d → 4 → <b>d</b></li><li>A на старті: N → 2, S → 1 → <b>N</b></li></ul>
+<h3 style="font-size:17px;margin:12px 0 4px">Q9 (centipede)</h3>
+<ul class="steps"><li>Останній B: n → 0, s → 2 → <b>s</b> (2, 2)</li><li>Третій A: N → 4, S → 2 → <b>N</b> (4, 5)</li><li>Другий B: n → 5, s → 2 → <b>n</b></li><li>Другий A: N → 2, S → 4 → <b>S</b></li><li>Перший B: n → 5, s → 4 → <b>n</b></li><li>Старт A: N → 0, S → 4 → <b>S</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>Q7:</b> SPE: A = S, B = t. Результат (1, 0).</p>
+<p><b>Q8:</b> SPE: A = N (і N на обох нижніх вузлах), B = b, C = d. Результат (2, 3, 2).</p>
+<p><b>Q9:</b> SPE: A: S, S, N; B: n, n, s. Результат (4, 5).</p></div>
+<p class="empty"><b>Голова порожня?</b> Обведи на кожному кінцевому вузлі число того, хто ходить, і йди вгору.</p></section>
+
+<section class="q"><h3><small>Q10</small>Хто зробить неприємну перевірку</h3>
+<div class="scroll"><table class="g"><tr><th class="who">P1 \ P2</th><th>Check</th><th>Don't</th></tr>
+<tr><th>Check</th><td>2, 2</td><td class="ne"><span class="r">2</span>, <span class="c">10</span></td></tr>
+<tr><th>Don't</th><td class="ne"><span class="r">10</span>, <span class="c">2</span></td><td>0, 0</td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Pure NE: (Check, Don't) і (Don't, Check) — перевіряє рівно один.</p>
+<p><b>(b)</b> p — ймовірність, що інший перевіряє:</p>
+<div class="tex">\[\text{Check}=2,\quad \text{Don't}=10p+0(1-p)\;\Rightarrow\;2=10p\Rightarrow p=0.2\]</div>
+<p>Симетрична змішана NE: кожен перевіряє з імовірністю <b>0.2</b>.</p></div></section>
+
+<!-- ============ WEEK 3-4 ============ -->
+<h2 class="wk" id="w3">Тиждень 3–4</h2>
+<p>Моделювання гри, змішані стратегії, вхід на ринок, стратегії.</p>
+
+<section class="q"><h3><small>Q1</small>Двоє в автобусі: Sit / Stand</h3>
+<p>Ранги комфорту: сидіти самому 3, сидіти поруч 2, стояти 1.</p>
+<div class="scroll"><table class="g"><tr><th class="who">(a) P1 \ P2</th><th>Sit</th><th>Stand</th></tr>
+<tr><th>Sit</th><td class="ne"><span class="r">2</span>, <span class="c">2</span></td><td><span class="r">3</span>, 1</td></tr>
+<tr><th>Stand</th><td>1, <span class="c">3</span></td><td>1, 1</td></tr></table></div>
+<div class="scroll"><table class="g"><tr><th class="who">(b) альтруїсти</th><th>Sit</th><th>Stand</th></tr>
+<tr><th>Sit</th><td>2, 2</td><td>1, <span class="c">3</span></td></tr>
+<tr><th>Stand</th><td><span class="r">3</span>, 1</td><td class="ne"><span class="r">1+</span>, <span class="c">1+</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Кожен дивиться на свій комфорт: Sit dominant (2 &gt; 1, 3 &gt; 1). NE = (Sit, Sit).</p>
+<p><b>(b)</b> Виграш = комфорт іншого; якщо інший стоїть, ввічливо стояти теж (1+ &gt; 1). Stand dominant → NE = (Stand, Stand). Обом гірше, ніж у (a): альтруїзм не гарантує доброго результату.</p></div></section>
+
+<section class="q"><h3><small>Q2</small>Теніс: Serena і Venus</h3>
+<div class="scroll"><table class="g"><tr><th class="who">Serena \ Venus</th><th>DL</th><th>CC</th></tr>
+<tr><th>DL</th><td>50, <span class="c">50</span></td><td><span class="r">80</span>, 20</td></tr>
+<tr><th>CC</th><td><span class="r">90</span>, 10</td><td>20, <span class="c">80</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<div class="tex">\[\text{Serena байдужа: }50q+80(1-q)=90q+20(1-q)\Rightarrow q=0.6\]</div>
+<div class="tex">\[\text{Venus байдужа: }50p+10(1-p)=20p+80(1-p)\Rightarrow p=0.7\]</div>
+<p>Serena б'є DL з імовірністю <b>0.7</b>; Venus стає на DL з імовірністю <b>0.6</b> (CC 0.4).</p>
+<p>Після тренування (15/85 і 70/30):</p>
+<div class="tex">\[50q+70(1-q)=90q+15(1-q)\Rightarrow q=\tfrac{55}{95}=0.579\qquad p=\tfrac{75}{95}=0.789\]</div>
+<p>Venus стає на CC з імовірністю 0.421 замість 0.4 → так, трохи частіше. Головний ефект — у Serena: вона частіше б'є DL (0.789), бо CC тепер для неї гірший.</p></div></section>
+
+<section class="q"><h3><small>Q3</small>Rock, Paper, Scissors</h3>
+<p>Те саме, що Q2 тижня 2–3: чистої NE немає, кожна стратегія з імовірністю <b>1/3</b>, бо тоді суперник байдужий між усіма трьома (кожна дає 0).</p></section>
+
+<section class="q"><h3><small>Q4</small>McDonald's і Burger King: Enter / Don't</h3>
+<div class="scroll"><table class="g"><tr><th class="who">MD \ BK</th><th>Enter</th><th>Don't</th></tr>
+<tr><th>Enter</th><td>−100, −100</td><td class="ne"><span class="r">300</span>, <span class="c">0</span></td></tr>
+<tr><th>Don't</th><td class="ne"><span class="r">0</span>, <span class="c">300</span></td><td>0, 0</td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Pure NE: (Enter, Don't) і (Don't, Enter). Змішана (q — інший заходить):</p>
+<div class="tex">\[-100q+300(1-q)=0\Rightarrow q=0.75\]</div>
+<p>Обидві заходять з імовірністю 0.75.</p>
+<p>Якщо MD сам заробляє 400: чисті NE ті самі. У змішаній BK заходить з імовірністю 0.8 (бо тепер MD має бути байдужим: −100q + 400(1 − q) = 0), а MD — так само 0.75.</p></div>
+<p class="empty"><b>Голова порожня?</b> Змінився виграш MD → змінюється ймовірність BK, не MD.</p></section>
+
+<section class="q"><h3><small>Q5</small>Ярослав і тест</h3>
+<div class="scroll"><table class="g"><tr><th class="who">Ярослав \ Студенти</th><th>Study</th><th>No study</th></tr>
+<tr><th>Test</th><td class="ne"><span class="r">6</span>, <span class="c">6</span></td><td>−1, −4</td></tr>
+<tr><th>No test</th><td>3, −5</td><td class="ne"><span class="r">3</span>, <span class="c">3</span></td></tr></table></div>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>(a)</b> Pure NE: (Test, Study) і (No test, No study). Змішана:</p>
+<div class="tex">\[\text{студенти байдужі: }6p-5(1-p)=-4p+3(1-p)\Rightarrow p=\tfrac49\]</div>
+<div class="tex">\[\text{Ярослав байдужий: }6q-1(1-q)=3\Rightarrow q=\tfrac47\]</div>
+<p><b>(b)</b> Ярослав: 15 · 4/9 ≈ <b>6.7 тижня</b>; студенти: 15 · 4/7 ≈ <b>8.6 тижня</b>.</p>
+<p><b>(c)</b> Позначимо щастя Ярослава від «No test» як h:</p>
+<div class="tex">\[6q-(1-q)=h\Rightarrow q=\frac{h+1}{7}>0.8\Rightarrow h>4.6\]</div></div></section>
+
+<section class="q"><h3><small>Q6</small>Samsung і Apple: R&amp;D</h3>
+<p class="ess"><b>Суть:</b> «ніхто не інвестує» — це NE, якщо кожному не вигідно інвестувати самому.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Якщо інший не інвестує, інвестиція дає очікувано 50p − FC.</p>
+<div class="tex">\[\text{Apple: }50p-20\le0\Rightarrow p\le0.4\qquad \text{Samsung: }50p-25\le0\Rightarrow p\le0.5\]</div>
+<p>Обидва не інвестують, коли <b>p ≤ 0.4</b> (обмежує Apple, бо в неї R&amp;D дешевше).</p></div></section>
+
+<section class="q"><h3><small>Q7</small>British Gas і London Power</h3>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Не атакувати: BG лишає собі не-Лондон, 25 000 · 6 = <b>150 000</b> на день.</p>
+<p>Атакувати: ціна трохи нижче 4 по всій країні (регіонально не можна): ≈ 50 000 · 4 = <b>200 000</b>.</p>
+<p>200 000 &gt; 150 000 → <b>атакує</b>. Обіцянка LP не розширюватись не рятує: маленька частка ринку не робить атаку невигідною.</p></div></section>
+
+<section class="q"><h3><small>Q8–Q10</small>Теоретичні</h3>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>Q8. Pre-emption.</b> Приклад: Walmart першим відкриває великий магазин у маленькому місті. Ринок вміщує лише один такий магазин, тож конкурентові вже невигідно заходити. Механізм: зайняти обмежений ресурс (локацію, нішу, потужність) раніше суперника → його вхід стає збитковим.</p>
+<p><b>Q9. UCU.</b> Відкрите питання. Приклади: цінності й ідентичність, мала спільнота і близькість до викладачів, англійська та міжнародні зв'язки, кампус. Краще наведи свої.</p>
+<p><b>Q10. Porter's 5 forces:</b></p>
+<p>1. <b>Rivalry</b> — наскільки жорстко конкурують наявні фірми.<br>2. <b>Threat of new entrants</b> — як легко зайти новим (бар'єри входу).<br>3. <b>Threat of substitutes</b> — інші товари, що задовольняють ту саму потребу.<br>4. <b>Bargaining power of buyers</b> — чи можуть клієнти тиснути на ціну.<br>5. <b>Bargaining power of suppliers</b> — чи можуть постачальники підняти ціну.</p>
+<p>Чим сильніші сили, тим менш привабливий ринок.</p></div></section>
+
+<!-- ============ WEEK 4-5 ============ -->
+<h2 class="wk" id="w4">Тиждень 4–5</h2>
+<p>Hold-up, торги, поділ витрат, co-opetition.</p>
+
+<section class="q"><h3><small>Q1</small>MIPS і Silicon Graphics (hold-up)</h3>
+<ul class="steps"><li>Якщо MIPS кастомізує, SG пропонує ціну (take-it-or-leave-it)</li><li>MIPS приймає, якщо ціна ≥ 60 (альтернатива) → SG пропонує рівно <b>60</b></li><li>MIPS: 60 − 75 = <b>−15</b> &lt; 0 (не кастомізувати = 0) → <b>не кастомізує</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Дерево: MIPS (Customize / Don't) → SG (price offer) → MIPS (Accept / Reject → 60).</p>
+<p>Backward induction: SG пропонує 60, MIPS погоджується. Тоді кастомізація дає MIPS 60 − 75 = −15 &lt; 0. Рівновага: MIPS не кастомізує, виграші (0, 0). Угоди про кастомізацію не буде, хоча вона створила б 100 − 75 = 25 цінності. Це <b>hold-up problem</b>: після специфічної інвестиції в тебе немає сили в торгах.</p></div></section>
+
+<section class="q"><h3><small>Q2</small>Nash bargaining: брати й долар</h3>
+<p class="ess"><b>Суть:</b> максимізуємо добуток виграшів (понад BATNA = 0).</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<div class="tex">\[\max_z\; z(1-z)\;\Rightarrow\;1-2z=0\;\Rightarrow\;z=\tfrac12\]</div>
+<p>Кожен по 0.5.</p>
+<div class="tex">\[\max_z\;(z+0.5)(1-z)\;\Rightarrow\;(1-z)-(z+0.5)=0\;\Rightarrow\;z=0.25\]</div>
+<p>Старший: 0.25 + 0.5 = <b>0.75</b>, молодший: 1 − 0.25 = <b>0.75</b>. Старший віддає половину бонусу.</p></div></section>
+
+<section class="q"><h3><small>Q3</small>Co-opetition: загальні питання</h3>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>3.1 Value Net</b> — карта гравців навколо компанії: customers і suppliers (вертикально), competitors і complementors (горизонтально). Complementor — той, з чиїм продуктом клієнти цінують твій продукт більше.</p>
+<p><b>3.2 PARTS</b> — що можна змінити: Players, Added values, Rules, Tactics, Scope.</p>
+<p><b>3.3 Price reduction game.</b> Плюси: швидко забрати частку, відлякати новачка. Мінуси: конкуренти відповідають → цінова війна, маржа падає в усіх (prisoner's dilemma), шкода бренду.</p>
+<p><b>3.4 Збільшити added value:</b> зробити продукт кращим/унікальним (якість, бренд, лояльність), знизити витрати, створити дефіцит себе, залучити complementors, зменшити added value інших (більше постачальників, альтернатив).</p>
+<p><b>3.5 Preserving the fog.</b> Плюси: інші не знають твоїх витрат/added value і не можуть точно торгуватися. Мінуси: менше довіри від клієнтів і партнерів; іноді прозорість підвищує твою цінність.</p></div></section>
+
+<section class="q"><h3><small>Q4</small>Peter і Paul ділять 1 млн</h3>
+<p class="ess"><b>Суть:</b> розв'язуємо з останнього раунду; пропонуєш рівно стільки, скільки іншому дасть відмова (з дисконтом).</p>
+<p>Пиріг: 1000 → 900 → 800 тис. (−100 за раунд). δ Paul = 0.8, δ Peter = 0.95.</p>
+<ul class="steps"><li>Раунд 3 (Peter, final): Peter бере все <b>800</b>, Paul 0</li><li>Раунд 2 (Paul): Peter треба 0.95·800 = 760 → Paul собі 900 − 760 = <b>140</b></li><li>Раунд 1 (Peter): Paul треба 0.8·140 = 112 → Peter собі 1000 − 112 = <b>888</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>NE (SPE): Peter одразу пропонує Paul <b>112 тис.</b>, собі <b>888 тис.</b>, і Paul погоджується. Терплячіший (Peter) і той, хто ходить останнім, отримує більше.</p></div></section>
+
+<section class="q"><h3><small>Q5</small>Jack і Jill ділять $20</h3>
+<p>Пиріг не зменшується. δ Jill = 0.8, δ Jack = 0.9.</p>
+<ul class="steps"><li>Раунд 3 (Jill, final): Jill бере <b>20</b></li><li>Раунд 2 (Jack): Jill треба 0.8·20 = 16 → Jack собі <b>4</b></li><li>Раунд 1 (Jill): Jack треба 0.9·4 = 3.6 → Jill собі <b>16.4</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Jill пропонує Jack <b>$3.6</b>, собі <b>$16.4</b>; Jack погоджується одразу.</p></div></section>
+
+<section class="q"><h3><small>Q6</small>Ти і сестра: $3M, −$1M за раунд</h3>
+<ul class="steps"><li>Раунд 3 (ти, final): пиріг 1 → ти береш <b>1</b></li><li>Раунд 2 (сестра): пиріг 2, тобі треба 1 → сестра собі <b>1</b></li><li>Раунд 1 (ти): пиріг 3, сестрі треба 1 → ти собі <b>2</b></li></ul>
+<div class="ex"><h4>Що написати на іспиті</h4><p>Ти пропонуєш сестрі <b>$1M</b>, собі <b>$2M</b>; вона погоджується одразу, гроші на юристів не губляться.</p></div></section>
+
+<section class="q"><h3><small>Q7</small>Фермер, Millbrook і Riverton: поділ витрат</h3>
+<p class="ess"><b>Суть:</b> кожен платить свою окрему вартість мінус половину спільної економії.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p>Окремо: Millbrook 2·137 = 274, Riverton 2·213 = 426. Разом 700.</p>
+<p>Петля: 444. Економія 700 − 444 = 256, навпіл по 128.</p>
+<p>Millbrook платить 274 − 128 = <b>146</b>, Riverton 426 − 128 = <b>298</b> (разом 444).</p></div></section>
+
+<section class="q"><h3><small>Q8</small>Спільна криниця</h3>
+<p class="ess"><b>Суть:</b> BATNA кожної ферми = прибуток від своєї криниці (або 0, якщо вона збиткова); надлишок спільної ділимо навпіл.</p>
+<div class="ex"><h4>Що написати на іспиті</h4>
+<p><b>Вартість 40k:</b> BATNA A = 46 − 40 = 6, B = 70 − 40 = 30. Спільна: 116 − 40 = 76. Надлишок 76 − 36 = 40, по 20.</p>
+<p>A отримує 26 → платить 46 − 26 = <b>20k</b>; B отримує 50 → платить 70 − 50 = <b>20k</b>.</p>
+<p><b>Вартість 52k:</b> A сама не буритиме (46 − 52 &lt; 0) → BATNA A = 0; B = 70 − 52 = 18. Спільна: 116 − 52 = 64. Надлишок 64 − 18 = 46, по 23.</p>
+<p>A платить 46 − 23 = <b>23k</b>; B отримує 41 → платить 70 − 41 = <b>29k</b>.</p></div></section>
+
+<p class="empty" style="margin-top:28px">Q9 тижня 4–5 («коли обговорити додаткові бали») — питання до викладача, розв'язку не має.</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}catch(e){}}</script>
+</body></html>

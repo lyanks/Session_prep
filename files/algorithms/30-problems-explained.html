@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алгоритми: 30 задач з поясненням</title>
+<meta name="claude:search" content="Підготовка до іспиту з алгоритмів: 31 задача з поясненням. Для кожної — суть, аналогія, код на Python, три речення пояснення і задача-двійник з новою легендою для тренування. Є режим тренування, що ховає код.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--card:light-dark(#fff,#0f1b3d);--ink:light-dark(#121a2e,#e8ecf6);--mut:light-dark(#5a6380,#9aa5c4);--band:#0b1f4b;--acc:#e0115f;--blue:#1d6fd6;--ln:light-dark(#d5dae6,#24315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding:36px 16px 26px}
+header .in,main{max-width:900px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,48px)}
+header p{color:#c9d3ef;max-width:64ch;margin:12px 0 0}
+.mode{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mode button{font:600 15px "Red Hat Text",sans-serif;padding:10px 18px;border-radius:99px;border:0;background:var(--acc);color:#fff;cursor:pointer;min-height:44px}
+.mode span{font-size:14px;color:#c9d3ef}
+nav{position:sticky;top:0;z-index:5;background:var(--band);border-top:1px solid #20366e}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:0 auto;padding:8px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:99px;background:#1a3170}
+nav a:hover,nav a:focus-visible{background:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header><div class="in">
+<h1>Алгоритми: кожна задача з двійником</h1>
+<p>На іспиті складність дана в умові, а ти пишеш код і пояснюєш ідею. Для кожної задачі тут суть, аналогія, код, три речення пояснення і нова задача з тією ж ідеєю для тренування.</p>
+<div class="mode"><button id="tg" type="button">Режим тренування: сховати код</button><span>Ховає код, щоб писати самій.</span></div>
+</div></header>
+<nav><div class="scroll"><a href="#p1">П1</a><a href="#p2">П2</a><a href="#p3">П3</a><a href="#p4">П4</a><a href="#p5">П5</a><a href="#p6">П6</a><a href="#p7">П7</a><a href="#p8">П8</a><a href="#p9">П9</a><a href="#p10">П10</a><a href="#p11">П11</a><a href="#p12">П12</a><a href="#p13">П13</a><a href="#p13s">П13*</a><a href="#p14">П14</a><a href="#p15">П15</a><a href="#p16">П16</a><a href="#p17">П17</a><a href="#p18">П18</a><a href="#p19">П19</a><a href="#p20">П20</a><a href="#p21">П21</a><a href="#p22">П22</a><a href="#p23">П23</a><a href="#p24">П24</a><a href="#p25">П25</a><a href="#p26">П26</a><a href="#p27">П27</a><a href="#p28">П28</a><a href="#p29">П29</a><a href="#p30">П30</a></div></nav>
+<style>
+main{padding:8px 16px 60px}
+.q{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:20px;margin:18px 0}
+.hd{display:flex;gap:12px;align-items:baseline}
+.num{font:700 15px "Red Hat Display",sans-serif;color:#fff;background:var(--band);padding:4px 10px;border-radius:8px;flex:none}
+.q h3{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);color:var(--mut)}
+.chip.t{background:var(--blue);border-color:var(--blue);color:#fff}
+.ess{font-size:17px;margin:0 0 8px}.ess b{color:var(--acc)}
+.an{margin:0 0 12px;color:var(--mut)}.an b{color:var(--ink)}
+.code{border-radius:10px;overflow:hidden;background:#0b1430;margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#14214a;color:#c9d3ef;font-size:13px}
+.cp{font:inherit;font-size:13px;background:#24356e;color:#fff;border:0;border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px}
+pre{margin:0;padding:14px;color:#e6ebfa;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}
+body.hide .code pre{filter:blur(7px);user-select:none}
+body.hide .code{cursor:pointer}
+.say{margin:12px 0}
+.say h4,.tw h4{font-size:16px;margin-bottom:6px}
+.say ol{margin:0;padding-left:22px}.say li{margin:3px 0}
+.tw{border-left:4px solid var(--acc);background:light-dark(#fff4f8,#2a1030);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:12px}
+.tw h4{color:var(--acc)}.tw p{margin:4px 0}
+.need{font-size:15px}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:4px 0}
+</style>
+<main>
+<section class="q" id="p1">
+<div class="hd"><span class="num">П1</span><h3>Пошук у циклічно зсунутому масиві</h3></div>
+<div class="chips"><span class="chip t">Двійковий пошук</span><span class="chip">O(log n) час, O(1) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Масив розрізали в одному місці й переставили шматки. Але в будь-якому розрізі навпіл хоча б одна половина лишається впорядкованою, тож щоразу перевіряємо, чи x у ній, і відкидаємо половину.</p>
+<p class="an"><b>Аналогія:</b> Книжки стояли за алфавітом, а кінець полиці переставили на початок: «Ш Я | А Б В … Ц». З одного боку від середини алфавіт завжди йде без стрибка.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def find_in_ring(buf, x):
+    lo, hi = 0, len(buf) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if buf[mid] == x:
+            return mid
+        if buf[lo] &lt;= buf[mid]:              # left half sorted
+            if buf[lo] &lt;= x &lt; buf[mid]: hi = mid - 1
+            else: lo = mid + 1
+        else:                                # right half sorted
+            if buf[mid] &lt; x &lt;= buf[hi]: lo = mid + 1
+            else: hi = mid - 1
+    return -1</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Розріз один, тому в будь-якій точці mid одна половина без розрізу. Ліва впорядкована, якщо buf[lo] ≤ buf[mid].</li><li>У впорядкованій половині досить порівняти x з її кінцями: якщо він там, ідемо туди, інакше в іншу половину.</li><li>Щокроку відкидаємо половину → log n кроків; пам&#x27;ять O(1), бо зберігаємо лише lo, hi, mid.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Нічний журнал камери: моменти руху записані у хвилинах від півночі (0…1439) за зростанням, але камеру ввімкнули о 21:00, тож після 1439 журнал перескакує на 0. Приклад: [1260, 1300, 1395, 10, 45, 300]. Знайти індекс запису з часом t або −1.</p><p class="need">Потрібна складність: <b>O(log n) час, O(1) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Зростає, але потім перескакує на початок» = зсунутий впорядкований масив; O(log n) = двійковий пошук. Код той самий: log замість buf, t замість x.</p></details></div>
+</section>
+<section class="q" id="p2">
+<div class="hd"><span class="num">П2</span><h3>Мінімальна швидкість обробки черг</h3></div>
+<div class="chips"><span class="chip t">Пошук по відповіді</span><span class="chip">O(n log max q) час, O(1) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Не шукаємо відповідь у масиві, а вгадуємо швидкість s двійковим пошуком: чим більша s, тим швидше встигаємо, тож «встигаємо / не встигаємо» змінюється лише раз.</p>
+<p class="an"><b>Аналогія:</b> Підбираєш температуру духовки: занизько — не спеклося, зависоко — згоріло. Ділиш діапазон навпіл, поки не знайдеш межу.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def min_rate(queues, hours):
+    lo, hi = 1, max(queues)
+    while lo &lt; hi:
+        s = (lo + hi) // 2
+        if sum((q + s - 1) // s for q in queues) &lt;= hours: hi = s
+        else: lo = s + 1
+    return lo</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Для фіксованої s час = Σ⌈qᵢ / s⌉ — рахуємо за O(n).</li><li>Цей час спадає зі зростанням s (монотонність), тому мінімальне s, за якого час ≤ H, шукаємо двійковим пошуком на [1, max q].</li><li>log(max q) перевірок по O(n) кожна → O(n log max q).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Принтер друкує з одного документа не більше s сторінок за хвилину; документи мають pᵢ сторінок, за хвилину друкується лише один документ. Знайти мінімальну s, щоб надрукувати все за T хвилин.</p><p class="need">Потрібна складність: <b>O(n log max p) час, O(1) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Мінімальне s, за якого встигаємо» + більше s завжди краще → двійковий пошук по відповіді. Код той самий: pages замість queues, T замість hours.</p></details></div>
+</section>
+<section class="q" id="p3">
+<div class="hd"><span class="num">П3</span><h3>Сортування 0/1/2 за один прохід</h3></div>
+<div class="chips"><span class="chip t">Три вказівники (Dutch flag)</span><span class="chip">O(n) час, O(1) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Тримаємо три зони: нулі зліва, двійки справа, одиниці посередині. Один вказівник i йде по масиву й кидає кожен елемент у потрібну зону.</p>
+<p class="an"><b>Аналогія:</b> Розкладаєш шкарпетки трьох кольорів: білі кидаєш на лівий край, чорні на правий, сірі лишаються посередині.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def sort_by_priority(a):
+    lo, i, hi = 0, 0, len(a) - 1
+    while i &lt;= hi:
+        if a[i] == 0:
+            a[lo], a[i] = a[i], a[lo]; lo += 1; i += 1
+        elif a[i] == 2:
+            a[i], a[hi] = a[hi], a[i]; hi -= 1   # i not advanced!
+        else:
+            i += 1</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>lo — межа нулів, hi — межа двійок, i — поточний.</li><li>0 → обмін з lo, обидва вперед; 2 → обмін з hi, hi − 1, а i не рухаємо, бо прийшов неперевірений елемент; 1 → i + 1.</li><li>Кожен крок або просуває i, або зменшує hi → не більше n кроків, пам&#x27;ять O(1).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Замовлення мають статус 0 = нове, 1 = в роботі, 2 = виконане. Переставити масив статусів на місці так, щоб спершу йшли нові, потім в роботі, потім виконані, за один прохід.</p><p class="need">Потрібна складність: <b>O(n) час, O(1) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>Три значення + «на місці, за один прохід» → Dutch flag. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p4">
+<div class="hd"><span class="num">П4</span><h3>Історія цін з відкатом і мінімумом</h3></div>
+<div class="chips"><span class="chip t">Стек (min-stack)</span><span class="chip">O(1) на операцію, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Разом із кожною ціною кладемо в стек мінімум на цей момент. Тоді undo автоматично «відкочує» й мінімум.</p>
+<p class="an"><b>Аналогія:</b> На кожну тарілку в стопці клеїш стікер «найлегша тарілка під і включно зі мною». Зняв верхню — на наступній уже правильний стікер.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>class PriceHistory:
+    def __init__(self):
+        self.st = []                          # pairs (price, min so far)
+    def push(self, p):
+        m = p if not self.st else min(p, self.st[-1][1])
+        self.st.append((p, m))
+    def undo(self):
+        return self.st.pop()[0]
+    def current(self):
+        return self.st[-1][0]
+    def lowest(self):
+        return self.st[-1][1]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Стек пар (ціна, мінімум до цього моменту включно).</li><li>push: новий мінімум = min(ціна, мінімум попереднього); undo = pop; current і lowest читають верхню пару.</li><li>Кожна операція — дія з вершиною стеку → O(1).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Стопка ящиків на складі: put(вага), take() — зняти верхній, top() — вага верхнього, lightest() — найлегший ящик у стопці. Усе за O(1).</p><p class="need">Потрібна складність: <b>O(1) на операцію, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>Відкат останнього = стек; «мінімум за O(1)» = зберігати мінімум у кожному елементі. Код той самий з іншими назвами методів.</p></details></div>
+</section>
+<section class="q" id="p5">
+<div class="hd"><span class="num">П5</span><h3>Скільки днів чекати на вищу ціну</h3></div>
+<div class="chips"><span class="chip t">Монотонний стек</span><span class="chip">O(n) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Дні, які ще чекають на вищу ціну, тримаємо в стеку. Нова вища ціна «закриває» всі нижчі дні зі стеку разом.</p>
+<p class="an"><b>Аналогія:</b> Черга низеньких людей, які чекають, поки з&#x27;явиться хтось вищий. Прийшов високий — усі нижчі за нього отримали відповідь і пішли.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def days_until_higher(prices):
+    res, st = [0] * len(prices), []           # stack of indices, prices decreasing
+    for i, p in enumerate(prices):
+        while st and prices[st[-1]] &lt; p:
+            j = st.pop(); res[j] = i - j
+        st.append(i)
+    return res</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Стек індексів днів, ціни в ньому спадають.</li><li>Для дня i: поки ціна на вершині &lt; p, знімаємо j і пишемо res[j] = i − j; потім кладемо i.</li><li>Кожен індекс кладемо й знімаємо один раз → O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Щоденні температури: для кожного дня визначити, через скільки днів буде строго тепліше (0, якщо ніколи).</p><p class="need">Потрібна складність: <b>O(n) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Наступний більший справа» для кожного елемента → монотонний стек. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p6">
+<div class="hd"><span class="num">П6</span><h3>Найдовша зростаюча підпослідовність з відновленням</h3></div>
+<div class="chips"><span class="chip t">LIS через двійковий пошук</span><span class="chip">O(n log n) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> tails[k] — найменший можливий кінець зростаючої послідовності довжини k + 1. Кожен новий елемент ставимо на своє місце в tails двійковим пошуком.</p>
+<p class="an"><b>Аналогія:</b> Пасьянс: кладеш карту на найлівішу купку, де верхня карта не менша; кількість купок = довжина відповіді.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def longest_growth(prices):
+    tails, tails_idx, parent = [], [], [-1] * len(prices)
+    for i, p in enumerate(prices):
+        k = bisect.bisect_left(tails, p)      # strict increase -&gt; bisect_left
+        if k == len(tails): tails.append(p); tails_idx.append(i)
+        else: tails[k] = p; tails_idx[k] = i
+        parent[i] = tails_idx[k - 1] if k &gt; 0 else -1
+    res, i = [], tails_idx[-1]
+    while i != -1:
+        res.append(prices[i]); i = parent[i]
+    return res[::-1]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Для ціни p: k = bisect_left(tails, p); якщо k = len(tails) — подовжуємо, інакше замінюємо tails[k] на менший кінець.</li><li>Щоб повернути саму послідовність, зберігаємо індекс кінця для кожної довжини і parent[i] — попередній елемент.</li><li>n разів двійковий пошук → O(n log n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Результати спортсмена в стрибках по змаганнях. Знайти найдовшу послідовність змагань (не обов&#x27;язково поспіль), де результат строго зростав, і повернути самі результати.</p><p class="need">Потрібна складність: <b>O(n log n) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найдовша зростаюча підпослідовність» + O(n log n) → tails + bisect. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p7">
+<div class="hd"><span class="num">П7</span><h3>k-та найменша в BST</h3></div>
+<div class="chips"><span class="chip t">In-order обхід</span><span class="chip">O(h + k) час, O(h) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> In-order обхід BST видає значення за зростанням, тож просто зупиняємось на k-му.</p>
+<p class="an"><b>Аналогія:</b> Книжки на полиці вже стоять за алфавітом — рахуєш зліва до k-ї.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def kth_cheapest(root, k):
+    st, cur = [], root
+    while True:
+        while cur:
+            st.append(cur); cur = cur.left
+        cur = st.pop()
+        k -= 1
+        if k == 0: return cur.val
+        cur = cur.right</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Явний стек: спускаємось вліво, складаючи вузли в стек.</li><li>Знімаємо вузол — це наступне за зростанням значення; k − 1; на нулі повертаємо; потім переходимо вправо.</li><li>Спуск до першого — O(h), далі k кроків → O(h + k); стек тримає один шлях → O(h).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Каталог книжок бібліотеки збережено як BST за роком видання. Знайти рік k-ї найстарішої книжки.</p><p class="need">Потрібна складність: <b>O(h + k) час, O(h) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>BST + «k-те найменше» → in-order з зупинкою. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p8">
+<div class="hd"><span class="num">П8</span><h3>Сума значень BST у діапазоні [lo, hi]</h3></div>
+<div class="chips"><span class="chip t">Обхід BST з відсіканням</span><span class="chip">O(h + m) час, O(h) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Ходимо по дереву, але не заходимо в піддерева, де значень з діапазону точно немає.</p>
+<p class="an"><b>Аналогія:</b> Шукаєш у впорядкованій шафі папки з А до К — у відділ «Л–Я» навіть не заглядаєш.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def revenue_in_range(root, lo, hi):
+    total, st = 0, [root] if root else []
+    while st:
+        node = st.pop()
+        if lo &lt;= node.val &lt;= hi: total += node.val
+        if node.left and node.val &gt; lo: st.append(node.left)
+        if node.right and node.val &lt; hi: st.append(node.right)
+    return total</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Значення вузла в [lo, hi] — додаємо.</li><li>Вліво йдемо, лише якщо val &gt; lo (там можуть бути більші за lo); вправо — лише якщо val &lt; hi.</li><li>Відвідуємо m вузлів діапазону плюс межові шляхи → O(h + m).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Зарплати працівників зберігаються в BST. Знайти суму всіх зарплат у межах [a, b].</p><p class="need">Потрібна складність: <b>O(h + m) час, O(h) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>BST + «сума/кількість у діапазоні» → обхід з відсіканням. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p9">
+<div class="hd"><span class="num">П9</span><h3>Кількість підмасивів із сумою k</h3></div>
+<div class="chips"><span class="chip t">Префіксні суми + хеш</span><span class="chip">O(n) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Сума підмасиву = різниця двох префіксних сум. Отже, для поточної суми s шукаємо, скільки разів раніше була сума s − k.</p>
+<p class="an"><b>Аналогія:</b> Пробіг на машині: відрізок шляху довжиною k — це пара показів одометра, що відрізняються на k.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def count_periods(changes, k):
+    seen, s, cnt = Counter({0: 1}), 0, 0
+    for c in changes:
+        s += c
+        cnt += seen[s - k]
+        seen[s] += 1
+    return cnt</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>s — поточна префіксна сума; Counter seen рахує, скільки разів кожна сума вже була; старт seen[0] = 1.</li><li>Для кожного елемента: s += c; відповідь += seen[s − k]; seen[s] += 1.</li><li>Один прохід, хеш-операції O(1) → O(n). Два вказівники не підходять, бо є від&#x27;ємні числа.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Щоденні зміни ваги (можуть бути + і −). Скільки неперервних періодів днів дали сумарну зміну рівно k?</p><p class="need">Потрібна складність: <b>O(n) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Скільки підмасивів із сумою рівно k» + від&#x27;ємні числа + O(n) → префікси + Counter. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p10">
+<div class="hd"><span class="num">П10</span><h3>Найдовша серія днів поспіль</h3></div>
+<div class="chips"><span class="chip t">Хеш-множина</span><span class="chip">O(n) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Кладемо все в set і починаємо рахувати серію лише з її початку — з d, для якого d − 1 немає.</p>
+<p class="an"><b>Аналогія:</b> Шукаєш найдовший ряд номерів будинків поспіль: починаєш тільки з будинку, перед яким немає сусіда.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def longest_streak(days):
+    s, best = set(days), 0
+    for d in s:
+        if d - 1 not in s:                    # start of a streak
+            e = d
+            while e + 1 in s: e += 1
+            best = max(best, e - d + 1)
+    return best</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>set дає перевірку «є/нема» за O(1).</li><li>Якщо d − 1 немає в set, d — початок серії: ідемо d + 1, d + 2, … і рахуємо довжину.</li><li>Кожне число переглядається в серії лише раз → O(n). Сортування дало б O(n log n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Номери проданих квитків (без порядку). Знайти довжину найдовшого ряду номерів, що йдуть поспіль.</p><p class="need">Потрібна складність: <b>O(n) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найдовша серія послідовних чисел» + O(n) (не можна сортувати) → set + старт серії. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p11">
+<div class="hd"><span class="num">П11</span><h3>Top-k найчастіших запитів</h3></div>
+<div class="chips"><span class="chip t">Counter + купа розміру k</span><span class="chip">O(n + m log k) час, O(m) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Рахуємо частоти, а потім тримаємо в купі лише k найкращих: щойно в купі k + 1 елемент, викидаємо найгірший.</p>
+<p class="an"><b>Аналогія:</b> Відбір у команду на k місць: щойно прийшов кращий, найслабшого з команди відправляєш додому.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>class _Rev:                                   # reverse string order for the heap
+    def __init__(self, s): self.s = s
+    def __lt__(self, o): return self.s &gt; o.s
+def top_queries(queries, k):
+    cnt, h = Counter(queries), []
+    for q, c in cnt.items():
+        heapq.heappush(h, (c, _Rev(q)))       # min-heap: &quot;worst&quot; on top
+        if len(h) &gt; k: heapq.heappop(h)
+    res = []
+    while h: res.append(heapq.heappop(h)[1].s)
+    return res[::-1]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Counter — частота кожного запиту за O(n).</li><li>Min-купа розміру k, на вершині «найгірший» (менша частота; при рівній — більший рядок, тому обгортка _Rev). Більше k → pop.</li><li>m унікальних по log k → O(n + m log k); наприкінці дістаємо й перевертаємо.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Список хештегів з постів. Повернути k найпопулярніших; за рівної кількості — той, що раніше за алфавітом.</p><p class="need">Потрібна складність: <b>O(n + m log k) час, O(m) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«k найчастіших» + log k у складності → купа розміру k. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p12">
+<div class="hd"><span class="num">П12</span><h3>Множина з random pick за O(1)</h3></div>
+<div class="chips"><span class="chip t">list + dict</span><span class="chip">O(1) на операцію, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> list дає випадковий елемент за O(1), dict — де він лежить. Видаляючи, ставимо на місце дірки останній елемент, щоб не зсувати список.</p>
+<p class="an"><b>Аналогія:</b> Ряд крісел без порожніх місць: хтось пішов — на його крісло пересаджуєш людину з краю ряду.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>class ParticipantPool:
+    def __init__(self):
+        self.arr, self.pos = [], {}
+    def add(self, u):
+        if u in self.pos: return False
+        self.pos[u] = len(self.arr); self.arr.append(u); return True
+    def remove(self, u):
+        if u not in self.pos: return False
+        i, last = self.pos[u], self.arr[-1]
+        self.arr[i], self.pos[last] = last, i  # move last into the hole
+        self.arr.pop(); del self.pos[u]; return True
+    def pick(self):
+        return self.arr[random.randrange(len(self.arr))]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>arr — список елементів, pos — словник елемент → індекс.</li><li>remove: беремо останній, ставимо на місце видаленого, оновлюємо його індекс, pop() з кінця (O(1)).</li><li>pick: arr[random index]; усі операції O(1).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Розіграш: додати учасника, прибрати учасника, обрати випадкового переможця з рівною ймовірністю — кожна дія за O(1).</p><p class="need">Потрібна складність: <b>O(1) на операцію, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Випадковий елемент» + «видалення» за O(1) → list + dict + обмін з останнім. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p13">
+<div class="hd"><span class="num">П13</span><h3>Кількість підмножин з точною сумою (n ≤ 20)</h3></div>
+<div class="chips"><span class="chip t">Бітові маски</span><span class="chip">O(2ⁿ) час і пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Перебираємо всі 2ⁿ підмножин як маски, а суму кожної беремо з уже порахованої маски без одного біта — за O(1).</p>
+<p class="an"><b>Аналогія:</b> Кожна підмножина — ряд вимикачів «бере/не бере». Сума нового ряду = сума ряду без одного вимикача + ціна цього предмета.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def count_bundles(prices, budget):
+    n = len(prices)
+    sums = [0] * (1 &lt;&lt; n)
+    cnt = 0
+    for mask in range(1, 1 &lt;&lt; n):
+        low = mask &amp; -mask                    # lowest set bit
+        sums[mask] = sums[mask ^ low] + prices[low.bit_length() - 1]
+        if sums[mask] == budget: cnt += 1
+    return cnt</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>n ≤ 20 → 2²⁰ ≈ 10⁶ підмножин, перебір можливий.</li><li>low = mask &amp; −mask — молодший біт; sums[mask] = sums[mask ^ low] + ціна цього біта.</li><li>Кожна маска за O(1) → O(2ⁿ) (а не 2ⁿ · n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>n ≤ 20 гир різної ваги. Скільки різних наборів гир важать рівно W?</p><p class="need">Потрібна складність: <b>O(2ⁿ) час і пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>n ≤ 20 і O(2ⁿ) → маски. Код той самий: ваги замість цін, W замість budget.</p></details></div>
+</section>
+<section class="q" id="p13s">
+<div class="hd"><span class="num">П13*</span><h3>Те саме для n ≤ 40</h3></div>
+<div class="chips"><span class="chip t">Meet-in-the-middle</span><span class="chip">O(2^(n/2)) час і пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> 2⁴⁰ забагато. Ділимо предмети навпіл, рахуємо всі суми кожної половини (по 2²⁰), а потім для лівої суми s шукаємо праві з сумою budget − s.</p>
+<p class="an"><b>Аналогія:</b> Дві групи шукають пару «разом рівно 100»: одна група вивішує свої числа на дошці, друга лише дивиться, чи є там 100 − своє.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def _all_sums(arr):
+    sums = [0]
+    for p in arr:
+        sums += [s + p for s in sums]         # doubles each step: O(2^len)
+    return sums
+def count_bundles_large(prices, budget):
+    h = len(prices) // 2
+    left, right = _all_sums(prices[:h]), Counter(_all_sums(prices[h:]))
+    return sum(right[budget - s] for s in left)   # budget &gt;= 1, empty set never counted</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>_all_sums будує всі суми підмножин половини: з кожним предметом список подвоюється.</li><li>Праві суми — у Counter; для кожної лівої s додаємо right[budget − s].</li><li>Дві половини по 2^(n/2) → O(2^(n/2)).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Те саме з гирями, але n ≤ 40.</p><p class="need">Потрібна складність: <b>O(2^(n/2)) час і пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>n ≤ 40 і 2^(n/2) → meet-in-the-middle. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p14">
+<div class="hd"><span class="num">П14</span><h3>Розбиття рядка на слова</h3></div>
+<div class="chips"><span class="chip t">DP на префіксах</span><span class="chip">O(n·L²) час, O(n + Σ|words|) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> ok[i] — чи можна розбити перші i символів. Префікс розбивається, якщо якийсь коротший розбивається, а решта до i — слово зі словника.</p>
+<p class="an"><b>Аналогія:</b> Будуєш доріжку з плиток-слів: дійти до клітинки i можна, якщо дійшов до j і плитка від j до i є в наборі.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def can_split(tag, words):
+    ws, L, n = set(words), max(map(len, words)), len(tag)
+    ok = [True] + [False] * n                 # ok[i]: prefix tag[:i] can be split
+    for i in range(1, n + 1):
+        for j in range(max(0, i - L), i):
+            if ok[j] and tag[j:i] in ws:
+                ok[i] = True; break
+    return ok[n]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>ok[0] = True (порожній префікс).</li><li>ok[i] = True, якщо є j ∈ [i − L, i) з ok[j] і tag[j:i] у set; L — найдовше слово, тож далі назад не дивимось.</li><li>n позицій × L варіантів × зріз/хеш довжини L → O(n·L²).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Хештег без пробілів (наприклад «#найкращийденьлітом») і словник. Чи можна розбити його на слова зі словника?</p><p class="need">Потрібна складність: <b>O(n·L²) час, O(n + Σ|words|) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Чи можна розбити рядок на слова зі словника» → DP ok[i]. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p15">
+<div class="hd"><span class="num">П15</span><h3>Кільцевий маршрут (gas station)</h3></div>
+<div class="chips"><span class="chip t">Жадібний</span><span class="chip">O(n) час, O(1) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Якщо сумарно заряду менше, ніж витрат, — неможливо. Інакше їдемо й щойно бак стає від&#x27;ємним на i, жоден старт до i не годиться, тож стартуємо з i + 1.</p>
+<p class="an"><b>Аналогія:</b> Ти позичаєш гроші в кожному місті: якщо до міста i пішла в мінус, то з будь-якого старту між ними теж пішла б у мінус.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def start_station(charge, cost):
+    total = tank = start = 0
+    for i in range(len(charge)):
+        d = charge[i] - cost[i]
+        total += d; tank += d
+        if tank &lt; 0:                          # cannot reach i+1 from any start in [start..i]
+            start, tank = i + 1, 0
+    return start if total &gt;= 0 else -1</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>d = charge[i] − cost[i]; total — сума всіх d, tank — від поточного старту.</li><li>tank &lt; 0 → start = i + 1, tank = 0.</li><li>Наприкінці: total ≥ 0 → start, інакше −1. Один прохід → O(n), O(1) пам&#x27;яті.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Електросамокат їде кільцевим маршрутом: на станції i можна зарядити aᵢ, до наступної станції витрачає bᵢ. З якої станції стартувати, щоб проїхати коло? −1, якщо ніяк.</p><p class="need">Потрібна складність: <b>O(n) час, O(1) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>Коло + «звідки стартувати, щоб не піти в мінус» → жадібний з одним проходом. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p16">
+<div class="hd"><span class="num">П16</span><h3>Максимізувати мінімальну відстань між k точками</h3></div>
+<div class="chips"><span class="chip t">Пошук по відповіді + жадібний</span><span class="chip">O(n log n + n log(max − min)) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Вгадуємо відстань d двійковим пошуком і жадібно перевіряємо, чи влазить k точок з кроком ≥ d.</p>
+<p class="an"><b>Аналогія:</b> Розсаджуєш k людей у ряд: перевіряєш «чи можна так, щоб між будь-якими двома було ≥ d місць?» і підбираєш найбільше d.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def max_min_gap(pos, k):
+    pos = sorted(pos)
+    def fits(d):
+        cnt, last = 1, pos[0]
+        for x in pos[1:]:
+            if x - last &gt;= d: cnt += 1; last = x
+        return cnt &gt;= k
+    lo, hi = 1, pos[-1] - pos[0]
+    while lo &lt; hi:                            # largest d with fits(d)
+        mid = (lo + hi + 1) // 2
+        if fits(mid): lo = mid
+        else: hi = mid - 1
+    return lo</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Сортуємо позиції.</li><li>fits(d): беремо першу позицію, далі кожну, що на ≥ d від останньої взятої; вийшло ≥ k → так.</li><li>fits монотонна (менше d — легше), тож шукаємо найбільше d двійковим пошуком: log(max − min) перевірок по O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Уздовж дороги є n можливих місць для вишок зв&#x27;язку. Поставити k вишок так, щоб мінімальна відстань між двома вишками була якомога більшою. Повернути цю відстань.</p><p class="need">Потрібна складність: <b>O(n log n + n log(max − min)) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Максимізувати мінімальну відстань» → пошук по відповіді + жадібна перевірка. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p17">
+<div class="hd"><span class="num">П17</span><h3>Максимум у ковзному вікні</h3></div>
+<div class="chips"><span class="chip t">Монотонний дек</span><span class="chip">O(n) час, O(k) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Тримаємо в деку лише тих, хто ще може стати максимумом: новий елемент викидає з хвоста всіх менших, а голова — завжди максимум вікна.</p>
+<p class="an"><b>Аналогія:</b> Черга на конкурс: прийшов сильніший і молодший — старших слабших можна відпустити, вони вже ніколи не виграють.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def window_max(a, k):
+    dq, res = deque(), []                     # indices, values decreasing
+    for i, x in enumerate(a):
+        while dq and a[dq[-1]] &lt;= x: dq.pop()
+        dq.append(i)
+        if dq[0] &lt;= i - k: dq.popleft()
+        if i &gt;= k - 1: res.append(a[dq[0]])
+    return res</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Дек індексів, значення в ньому спадають.</li><li>Новий x: з хвоста знімаємо всі ≤ x; з голови — індекс, що вийшов за вікно (≤ i − k).</li><li>Голова — максимум; кожен індекс входить і виходить раз → O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Поточне навантаження сервера записують щохвилини. Для кожного проміжку з k послідовних хвилин знайти максимальне навантаження.</p><p class="need">Потрібна складність: <b>O(n) час, O(k) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Максимум (мінімум) у кожному вікні довжини k» + O(n) → монотонний дек. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p18">
+<div class="hd"><span class="num">П18</span><h3>Найбільший прямокутник у гістограмі</h3></div>
+<div class="chips"><span class="chip t">Монотонний стек</span><span class="chip">O(n) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Для кожного стовпця шукаємо, наскільки широко він може «розтягнутися» вліво й вправо, поки не впреться в нижчий. Монотонний стек дає ці межі за один прохід.</p>
+<p class="an"><b>Аналогія:</b> Натягуєш банер висотою як стовпчик j: тягнеш його в боки, поки не зачепиш нижчий дах.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def largest_banner(h):
+    st, best = [], 0                          # indices, heights increasing
+    for i, x in enumerate(h + [0]):           # sentinel 0 flushes the stack
+        while st and h[st[-1]] &gt;= x:
+            j = st.pop()
+            left = st[-1] + 1 if st else 0
+            best = max(best, h[j] * (i - left))
+        st.append(i)
+    return best</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Стек індексів із зростаючими висотами; наприкінці додаємо 0, щоб усе зняти.</li><li>Прийшов нижчий i → знімаємо j: права межа i, ліва — новий верх стеку + 1; площа h[j] · (i − left).</li><li>Кожен індекс один раз у стеку → O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Ряд будинків шириною 1 і висотою hᵢ стоїть впритул. Знайти найбільшу площу прямокутного білборда, який можна повісити на фасади (не вище за будь-який будинок під ним).</p><p class="need">Потрібна складність: <b>O(n) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найбільший прямокутник під стовпцями» + O(n) → монотонний стек із сентинелом. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p19">
+<div class="hd"><span class="num">П19</span><h3>Найкоротше вікно з усіма символами need</h3></div>
+<div class="chips"><span class="chip t">Два вказівники</span><span class="chip">O(|log| + |need|) час, O(Σ) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Розширюємо вікно вправо, поки не зберемо все потрібне, а потім стискаємо зліва, поки воно ще валідне. Так знаходимо найкоротше.</p>
+<p class="an"><b>Аналогія:</b> Збираєш у кошик продукти зі списку: ідеш уздовж полиці, а коли все зібрала, викидаєш зайве з початку кошика.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def shortest_fragment(log, need):
+    want, missing = Counter(need), len(need)
+    best, l = (float(&#x27;inf&#x27;), 0, 0), 0
+    for r, ch in enumerate(log):
+        if want[ch] &gt; 0: missing -= 1
+        want[ch] -= 1
+        while missing == 0:
+            if r - l + 1 &lt; best[0]: best = (r - l + 1, l, r + 1)
+            want[log[l]] += 1
+            if want[log[l]] &gt; 0: missing += 1
+            l += 1
+    return log[best[1]:best[2]] if best[0] != float(&#x27;inf&#x27;) else &quot;&quot;</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>want — скільки кожного символу ще бракує, missing — скільки бракує загалом.</li><li>Додаємо log[r]: якщо він був потрібен, missing − 1. Коли missing = 0 — оновлюємо найкраще й зсуваємо l, повертаючи символ у want.</li><li>l і r кожен проходять рядок раз → O(|log| + |need|).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Плейлист — рядок, де кожна буква — жанр треку. Знайти найкоротший неперервний фрагмент плейлиста, що містить усі жанри зі списку need (з урахуванням кількості).</p><p class="need">Потрібна складність: <b>O(|s| + |need|) час, O(Σ) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найкоротший підрядок, що містить усі символи» → ковзне вікно з want/missing. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p20">
+<div class="hd"><span class="num">П20</span><h3>Пара в межах k позицій з різницею ≤ t</h3></div>
+<div class="chips"><span class="chip t">Кошики (bucketing)</span><span class="chip">O(n) час, O(k) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Розкладаємо числа по кошиках ширини t + 1: два числа в одному кошику точно відрізняються ≤ t, а перевіряти треба лише сусідні кошики.</p>
+<p class="an"><b>Аналогія:</b> Пакуєш речі за вагою в коробки по 1 кг: два предмети в одній коробці точно різняться менше ніж на кілограм.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def suspicious_pair(amounts, k, t):
+    w, buckets = t + 1, {}
+    for i, x in enumerate(amounts):
+        b = x // w                            # floor works for negatives too
+        if b in buckets: return True
+        if b - 1 in buckets and x - buckets[b - 1] &lt;= t: return True
+        if b + 1 in buckets and buckets[b + 1] - x &lt;= t: return True
+        buckets[b] = x
+        if i &gt;= k: del buckets[amounts[i - k] // w]
+    return False</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Кошик b = x // (t + 1); тримаємо лише останні k елементів (старий видаляємо).</li><li>Той самий кошик → True; у сусідніх (b − 1, b + 1) перевіряємо різницю явно.</li><li>У кожному кошику максимум одне число, усі дії O(1) → O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Датчик температури дає n вимірювань. Чи є два вимірювання, що відстоять не більше ніж на k позицій і відрізняються не більше ніж на t градусів?</p><p class="need">Потрібна складність: <b>O(n) час, O(k) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Близькі за позицією (≤ k) і за значенням (≤ t)» + O(n) → кошики ширини t + 1. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p21">
+<div class="hd"><span class="num">П21</span><h3>Кількість компонент після кожного ввімкнення</h3></div>
+<div class="chips"><span class="chip t">DSU (Union-Find)</span><span class="chip">O(q·α(q)) час, O(q) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Кожна нова клітинка — окрема компонента (+1). З кожним увімкненим сусідом з іншої компоненти зливаємось (−1).</p>
+<p class="an"><b>Аналогія:</b> Краплі води на склі: нова крапля — нова калюжа, але якщо торкається сусідньої, вони зливаються в одну.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def zones_after_each(m, n, cells):
+    parent, res, zones = {}, [], 0
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]     # path halving
+            x = parent[x]
+        return x
+    for r, c in cells:
+        if (r, c) not in parent:
+            parent[(r, c)] = (r, c); zones += 1
+            for nb in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if nb in parent:
+                    a, b = find((r, c)), find(nb)
+                    if a != b: parent[a] = b; zones -= 1
+        res.append(zones)
+    return res</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>parent — dict для ввімкнених клітинок; find зі скороченням шляху.</li><li>Нова клітинка: zones + 1; для 4 сусідів: якщо ввімкнений і find різний — union, zones − 1.</li><li>Кожна операція майже O(1) (α — дуже повільна функція) → O(q·α(q)).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>На карті m × n по одній з&#x27;являються ділянки суходолу (острови з моря). Після кожної нової ділянки вивести кількість островів (сусідство по 4 сторонах).</p><p class="need">Потрібна складність: <b>O(q·α(q)) час, O(q) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Додаємо по одному й після кожного — кількість зв&#x27;язних груп» → DSU. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p22">
+<div class="hd"><span class="num">П22</span><h3>Задача комівояжера, n ≤ 15</h3></div>
+<div class="chips"><span class="chip t">DP по масках</span><span class="chip">O(2ⁿ·n²) час, O(2ⁿ·n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Стан = (які точки вже відвідали, де стоїмо зараз). Порядок відвідування всередині маски вже не важливий — важить лише найкращий час.</p>
+<p class="an"><b>Аналогія:</b> Кур&#x27;єр із чеклистом: важливо лише, які адреси вже закреслені і де він зараз, а не в якому порядку закреслював.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def shortest_tour(d):
+    n, INF = len(d), float(&#x27;inf&#x27;)
+    if n == 1: return 0
+    dp = [[INF] * n for _ in range(1 &lt;&lt; n)]   # dp[mask][v]: start 0, visited mask, now at v
+    dp[1][0] = 0
+    for mask in range(1 &lt;&lt; n):
+        if not mask &amp; 1: continue
+        for v in range(n):
+            cur = dp[mask][v]
+            if cur == INF: continue
+            for u in range(n):
+                if mask &gt;&gt; u &amp; 1: continue
+                nm = mask | 1 &lt;&lt; u
+                if cur + d[v][u] &lt; dp[nm][u]: dp[nm][u] = cur + d[v][u]
+    full = (1 &lt;&lt; n) - 1
+    return min(dp[full][v] + d[v][0] for v in range(1, n))</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>dp[mask][v] — мінімальний час, якщо відвідали mask і стоїмо у v; dp[1][0] = 0.</li><li>Перехід: з (mask, v) в невідвідану u: dp[mask | 1≪u][u] = min(…, dp[mask][v] + d[v][u]).</li><li>Відповідь: min dp[full][v] + d[v][0]. Станів 2ⁿ·n, переходів n → O(2ⁿ·n²).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Дрон стартує з бази 0, має облетіти n ≤ 15 точок по одному разу й повернутися. Дано матрицю часів перельоту. Мінімальний час маршруту.</p><p class="need">Потрібна складність: <b>O(2ⁿ·n²) час, O(2ⁿ·n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>n ≤ 15 + «обійти всі і повернутися» + 2ⁿ·n² → DP по масках. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p23">
+<div class="hd"><span class="num">П23</span><h3>Час поширення алерта</h3></div>
+<div class="chips"><span class="chip t">Дейкстра</span><span class="chip">O((n + m) log n) час, O(n + m) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Знаходимо найкоротший час до кожного сервера Дейкстрою; усі дізнаються тоді, коли дізнається найдальший — максимум відстаней.</p>
+<p class="an"><b>Аналогія:</b> Чутка розходиться від однієї людини: кожен передає далі, щойно почув; питання — коли почує останній.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def alert_time(n, links, src):
+    g = [[] for _ in range(n)]
+    for u, v, w in links: g[u].append((v, w))
+    dist, pq = [float(&#x27;inf&#x27;)] * n, [(0, src)]
+    dist[src] = 0
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d &gt; dist[u]: continue              # stale entry
+        for v, w in g[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w; heapq.heappush(pq, (dist[v], v))
+    ans = max(dist)
+    return ans if ans &lt; float(&#x27;inf&#x27;) else -1</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Граф списками суміжності, dist = ∞, dist[src] = 0, min-купа (відстань, вершина).</li><li>Дістаємо найближчу; застарілий запис (d &gt; dist[u]) пропускаємо; оновлюємо сусідів, кладемо в купу.</li><li>Відповідь max(dist), або −1, якщо є ∞. Кожне ребро → одна операція купи → O((n + m) log n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Новина поширюється в соцмережі від користувача src: зв&#x27;язок u → v означає, що v дізнається через wᵤᵥ хвилин після u. Коли новину знатимуть усі? −1, якщо хтось ніколи.</p><p class="need">Потрібна складність: <b>O((n + m) log n) час, O(n + m) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>Невід&#x27;ємні ваги + «найшвидше дістатися з одного джерела» → Дейкстра. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p24">
+<div class="hd"><span class="num">П24</span><h3>Відстань редагування</h3></div>
+<div class="chips"><span class="chip t">DP на двох рядках</span><span class="chip">O(|a|·|b|) час, O(min(|a|, |b|)) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> D[i][j] — скільки операцій треба, щоб a[:i] стало b[:j]. Останні букви рівні — безкоштовно, інакше 1 + найкраща з трьох операцій.</p>
+<p class="an"><b>Аналогія:</b> Виправляєш слово з кінця: якщо останні букви збігаються, їх лишаєш; ні — або видаляєш, або вставляєш, або міняєш.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def edit_distance(a, b):
+    if len(a) &lt; len(b): a, b = b, a           # b is the shorter -&gt; O(min) memory
+    prev = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]: cur[j] = prev[j - 1]
+            else: cur[j] = 1 + min(prev[j], cur[j - 1], prev[j - 1])
+        prev = cur
+    return prev[-1]</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Рівні символи: D[i][j] = D[i−1][j−1].</li><li>Інакше 1 + min(D[i−1][j] — видалити, D[i][j−1] — вставити, D[i−1][j−1] — замінити).</li><li>Таблиця |a|·|b|; кожен рядок залежить лише від попереднього → тримаємо один рядок, O(min) пам&#x27;яті.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Користувач набрав слово з помилкою. Знайти мінімальну кількість операцій (вставити, видалити, замінити букву), щоб перетворити набране слово на правильне.</p><p class="need">Потрібна складність: <b>O(|a|·|b|) час, O(min(|a|, |b|)) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Мінімум вставок/видалень/замін» → edit distance. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p25">
+<div class="hd"><span class="num">П25</span><h3>Найбільший квадрат з одиниць</h3></div>
+<div class="chips"><span class="chip t">DP на сітці</span><span class="chip">O(nm) час, O(m) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> side у клітинці = сторона найбільшого квадрата з правим нижнім кутом тут. Він обмежений найменшим із трьох сусідів: зверху, зліва, по діагоналі.</p>
+<p class="an"><b>Аналогія:</b> Квадратну плитку можна збільшити, лише якщо зверху, зліва й по діагоналі теж є місце — найвужчий напрям обмежує.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def largest_free_square(grid):
+    m, best = len(grid[0]), 0
+    dp = [0] * (m + 1)                        # dp[j+1]: side of square ending at (i, j)
+    for row in grid:
+        diag = 0                              # dp of (i-1, j-1)
+        for j in range(m):
+            tmp = dp[j + 1]
+            dp[j + 1] = min(dp[j], dp[j + 1], diag) + 1 if row[j] == 1 else 0
+            diag = tmp
+            best = max(best, dp[j + 1])
+    return best * best</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>side[i][j] = 1 + min(зверху, зліва, діагональ), якщо клітинка 1; інакше 0.</li><li>Зберігаємо один рядок dp і окремо diag — старе значення зліва-зверху.</li><li>Кожна клітинка за O(1) → O(nm); пам&#x27;ять — рядок O(m). Відповідь best².</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Карта ділянки землі: 1 — рівне місце, 0 — каміння. Знайти площу найбільшого квадрата лише з рівних клітинок під будинок.</p><p class="need">Потрібна складність: <b>O(nm) час, O(m) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найбільший квадрат з 1» → DP min з трьох сусідів. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p26">
+<div class="hd"><span class="num">П26</span><h3>Мінімум слотів з паузою n між однаковими</h3></div>
+<div class="chips"><span class="chip t">Формула / жадібний</span><span class="chip">O(N) час, O(Σ) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Усе визначає найчастіший тип: його f копій треба розставити з проміжками по n, тобто (f − 1) блоків по n + 1, плюс останній ряд із k найчастіших.</p>
+<p class="an"><b>Аналогія:</b> Найнудніший предмет у розкладі має бути не частіше ніж раз на n + 1 пар — він і задає мінімальну довжину тижня.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def min_slots(types, n):
+    cnt = Counter(types)
+    f = max(cnt.values())
+    k = sum(1 for c in cnt.values() if c == f)
+    return max(len(types), (f - 1) * (n + 1) + k)</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>f — максимальна частота, k — скільки типів її мають.</li><li>Каркас: (f − 1)·(n + 1) + k слотів; решта типів заповнюють проміжки.</li><li>Якщо типів багато й проміжків не вистачає — відповідь просто кількість сповіщень. Тож max(len, формула). Один прохід Counter → O(N).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Процесор виконує задачі різних типів, кожна займає 1 такт. Між двома задачами одного типу мають пройти щонайменше n тактів (можна простоювати). Мінімальна кількість тактів на всі задачі.</p><p class="need">Потрібна складність: <b>O(N) час, O(Σ) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Між однаковими ≥ n, мінімум слотів» → формула з max частотою. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p27">
+<div class="hd"><span class="num">П27</span><h3>Плейлист без двох однакових поспіль</h3></div>
+<div class="chips"><span class="chip t">Жадібний з купою</span><span class="chip">O(n log a) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Щоразу ставимо найчастішого виконавця, крім того, що щойно грав. Той «відпочиває» один крок і повертається в купу.</p>
+<p class="an"><b>Аналогія:</b> Роздаєш цукерки по колу: першому даєш тому, в кого найбільше в черзі, але не двічі поспіль тому самому.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def arrange(artists):
+    h = [(-c, a) for a, c in Counter(artists).items()]
+    heapq.heapify(h)
+    res, prev = [], None                      # prev: item that cooled down for one step
+    while h:
+        c, a = heapq.heappop(h)
+        res.append(a)
+        if prev: heapq.heappush(h, prev)
+        prev = (c + 1, a) if c + 1 &lt; 0 else None
+    return res if len(res) == len(artists) else []</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Max-купа (−частота, виконавець).</li><li>Дістаємо найчастішого, додаємо в результат; попереднього (prev) повертаємо в купу; поточного з частотою − 1 робимо prev.</li><li>Якщо купа спорожніла, а треки лишилися — неможливо (повертаємо []). n кроків по log a → O(n log a).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Гостей з різних компаній треба посадити в ряд так, щоб двоє з однієї компанії не сиділи поруч. Повернути розсадку або порожній список, якщо неможливо.</p><p class="need">Потрібна складність: <b>O(n log a) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Жодних двох однакових поспіль» → купа частот + prev. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p28">
+<div class="hd"><span class="num">П28</span><h3>Заміна слів на найкоротшу основу</h3></div>
+<div class="chips"><span class="chip t">Trie</span><span class="chip">O(Σ|stems| + Σ|words|) час</span></div>
+<p class="ess"><b>Суть:</b> Складаємо основи в префіксне дерево; для слова йдемо по ньому буква за буквою і зупиняємось на першому кінці основи — це найкоротша.</p>
+<p class="an"><b>Аналогія:</b> Словник із закладками на кожну букву: гортаєш за буквами слова і зупиняєшся, щойно побачила позначку «тут закінчується корінь».</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def to_stems(stems, words):
+    root = {}
+    for s in stems:
+        node = root
+        for ch in s:
+            node = node.setdefault(ch, {})
+        node[&#x27;$&#x27;] = s                         # end of a stem
+    res = []
+    for w in words:
+        node, rep = root, w
+        for ch in w:
+            if ch not in node: break
+            node = node[ch]
+            if &#x27;$&#x27; in node: rep = node[&#x27;$&#x27;]; break
+        res.append(rep)
+    return res</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Trie — вкладені dict; кінець основи позначаємо &#x27;$&#x27;.</li><li>Для слова: йдемо по буквах; якщо букви немає — слово без змін; зустріли &#x27;$&#x27; — замінюємо на основу.</li><li>Кожну букву основ і слів проходимо раз → лінійний час.</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Є список коротких назв міст-префіксів (наприклад «Лв», «Ки»). Кожну адресу в списку замінити на найкоротший префікс зі списку, з якого вона починається; якщо такого немає — лишити як є.</p><p class="need">Потрібна складність: <b>O(Σ|prefixes| + Σ|words|) час</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найкоротший префікс зі словника» → trie з позначкою кінця. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p29">
+<div class="hd"><span class="num">П29</span><h3>Мінімальний період рядка</h3></div>
+<div class="chips"><span class="chip t">Префікс-функція</span><span class="chip">O(n) час і пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> π[n−1] — найдовший префікс, що є й суфіксом. Тоді p = n − π[n−1] — кандидат на період; він справжній, якщо n ділиться на p.</p>
+<p class="an"><b>Аналогія:</b> Шпалери з візерунком: якщо початок рулону збігається з кінцем на довжину π, то візерунок повторюється з кроком n − π.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def signal_period(s):
+    n, pi = len(s), [0] * len(s)
+    for i in range(1, n):
+        k = pi[i - 1]
+        while k and s[i] != s[k]: k = pi[k - 1]
+        if s[i] == s[k]: k += 1
+        pi[i] = k
+    p = n - pi[-1]
+    return p if n % p == 0 else n</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Префікс-функція: π[i] — довжина найдовшого власного префікса s[:i+1], що є його суфіксом (стандартний цикл з відкатом k = π[k−1]).</li><li>p = n − π[n−1].</li><li>n % p == 0 → p, інакше n. Префікс-функція рахується за O(n).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>Сигнал датчика записано рядком символів. Знайти довжину найменшого блоку, повторенням якого (цілу кількість разів) утворено весь сигнал; якщо такого немає — довжину сигналу.</p><p class="need">Потрібна складність: <b>O(n) час і пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Найменший блок, що повторюється» + O(n) → префікс-функція. Код той самий.</p></details></div>
+</section>
+<section class="q" id="p30">
+<div class="hd"><span class="num">П30</span><h3>Повторювані фрагменти довжини L</h3></div>
+<div class="chips"><span class="chip t">Rolling hash (Рабін–Карп)</span><span class="chip">Очікувано O(n + r·L) час, O(n) пам&#x27;ять</span></div>
+<p class="ess"><b>Суть:</b> Рахуємо хеш кожного вікна довжини L за O(1), зсуваючи попередній. Однакові хеші — кандидати на повтор, перевіряємо їх посимвольно.</p>
+<p class="an"><b>Аналогія:</b> Відбитки пальців фрагментів: замість порівнювати фрагменти цілком, порівнюєш короткі відбитки й лише при збігу дивишся уважно.</p>
+<div class="code"><div class="bar"><span>Код</span><button class="cp" type="button">Копіювати</button></div><pre><code>def repeated_fragments(s, L):
+    B, M = 911382323, (1 &lt;&lt; 61) - 1
+    pw, h = pow(B, L, M), 0
+    for ch in s[:L]: h = (h * B + ord(ch)) % M
+    first, checked, found = {h: 0}, set(), set()
+    for i in range(1, len(s) - L + 1):
+        h = (h * B - ord(s[i - 1]) * pw + ord(s[i + L - 1])) % M
+        if h not in first: first[h] = i
+        elif h not in checked:                # verify once per hash: O(L)
+            checked.add(h)
+            j = first[h]
+            if s[j:j + L] == s[i:i + L]: found.add(s[i:i + L])
+    return sorted(found)</code></pre></div>
+<div class="say"><h4>Як пояснити викладачеві</h4><ol><li>Хеш першого вікна; далі h = h·B − s[i−1]·B^L + s[i+L−1] (mod M).</li><li>first — перша позиція для кожного хешу; при повторі перевіряємо рядки (захист від колізій) і додаємо у found.</li><li>n вікон по O(1) + перевірки по O(L) → очікувано O(n + r·L).</li></ol></div>
+<div class="tw"><h4>Двійник: та сама задача в новій легенді</h4><p>ДНК-послідовність із букв A, C, G, T. Знайти всі фрагменти довжини L, що трапляються в ній більше одного разу.</p><p class="need">Потрібна складність: <b>Очікувано O(n + r·L) час, O(n) пам&#x27;ять</b></p>
+<details><summary>Як упізнати і розв'язати</summary><p>«Усі підрядки довжини L, що повторюються» + лінійний час → rolling hash. Код той самий.</p></details></div>
+</section>
+</main>
+<script>{
+const b=document.body,tg=document.getElementById('tg');
+try{if(localStorage.getItem('adsHide')==='1')b.classList.add('hide')}catch(e){}
+const lab=()=>tg.textContent=b.classList.contains('hide')?'Показати код':'Режим тренування: сховати код';lab();
+tg.addEventListener('click',()=>{b.classList.toggle('hide');lab();try{localStorage.setItem('adsHide',b.classList.contains('hide')?'1':'0')}catch(e){}});
+document.addEventListener('click',e=>{const c=e.target.closest('.code');if(c&&b.classList.contains('hide')&&!e.target.closest('.cp')){c.querySelector('pre').style.filter='none'}
+ if(e.target.classList.contains('cp')){const t=e.target.closest('.code').querySelector('code').textContent;navigator.clipboard.writeText(t).then(()=>{e.target.textContent='Скопійовано'},()=>{e.target.textContent='Не вдалося'});setTimeout(()=>e.target.textContent='Копіювати',1500)}});
+}</script>
+</body></html>
